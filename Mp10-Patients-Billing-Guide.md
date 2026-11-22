@@ -119,8 +119,48 @@ A few habits are the same on every grid in Mp10:
 - **The Filter panel on the left hides rows.** It works only while the filter
   is switched on: click the LED or the word *Filter* to turn it on and off.
 - **Enter or F7 opens** the highlighted row. **Insert or F5 adds** a new one.
-- **Right-click a grid** for printing, *Excel*, *Change Font*, and *Save
-  Current Grid State*, which keeps your column widths and order for next time.
+- **Right-click a grid** for printing, *Excel* (see [Exporting a grid to
+  Excel](#exporting-a-grid-to-excel)), *Change Font*, and *Save Current Grid
+  State*, which keeps your column widths and order for next time.
+
+## Exporting a grid to Excel
+
+*Excel*, on the menu you get by right-clicking a grid, saves what the grid
+shows as a spreadsheet file (*.xlsx*) and opens it.
+
+- **What goes in it.** The columns you see, in the order you see them, and
+  the rows the grid shows, in its current order and with its filter. If you
+  have selected several rows, only those rows go. The first row holds the
+  column names. A column that shows a total on the grid gets a total at the
+  bottom of the sheet.
+- **Excel does not have to be installed** to make the file. It opens in
+  whatever program the computer uses for spreadsheets.
+- **Numbers that are really text stay as they are.** Account numbers, record
+  numbers, claim numbers and codes keep their leading zeros, and long numbers
+  keep every digit.
+- **The Signature column** of the encounters list shows *Signed* for a signed
+  encounter, because a signature picture cannot go in a cell.
+- **The file opens read-only.** To keep it, use *Save As* in your spreadsheet
+  program and save it somewhere else: your documents or a shared folder.
+- **Save copies you want to keep somewhere else.** Everything in the export
+  folder is deleted automatically after 24 hours. Mp10 deletes every file
+  there that is more than 24 hours old when the program starts, when it
+  closes and each time you export. That includes any file you saved into that
+  folder yourself. This keeps patient information from piling up on the
+  computer.
+- **Where the file is.** In a folder named *Mp10Export* inside the Windows
+  temporary folder. To open it, type `%TEMP%\Mp10Export` in the address bar of
+  File Explorer and press Enter. The file is named after the window and the
+  date and time, for example *Claims_20261121_143012.xlsx*.
+- **On a computer with no program for .xlsx files**, a message shows where the
+  file was saved and offers to open its folder, so you can copy the file to a
+  computer that has one.
+- **While it runs** the status bar shows how far it has got, and the grid does
+  not respond to clicks until it is done.
+- **A very long list.** A sheet holds at most 1,048,575 rows. A longer list is
+  not exported; a message asks you to narrow it and export again.
+- **If the file cannot be saved**, a message says why, and Mp10 then tries
+  the older way of sending the grid to Excel, which needs Excel installed.
 
 # Part I — Patients and encounters {.unnumbered}
 

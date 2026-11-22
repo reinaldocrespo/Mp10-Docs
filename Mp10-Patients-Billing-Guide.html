@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-11-20" />
+  <meta name="dcterms.date" content="2026-11-22" />
   <title>Mp10 Patients, Billing and Payments — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -149,7 +149,7 @@ Guide</h1>
 <p class="subtitle">From the patient at the front desk to the payment on
 the claim</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">20 November 2026</p>
+<p class="date">22 November 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -164,6 +164,7 @@ what</a></li>
 <li><a href="#for-the-administrator-updating-the-data-dictionary" id="toc-for-the-administrator-updating-the-data-dictionary">For the
 administrator: updating the data dictionary</a></li>
 <li><a href="#how-the-screens-behave" id="toc-how-the-screens-behave">How the screens behave</a></li>
+<li><a href="#exporting-a-grid-to-excel" id="toc-exporting-a-grid-to-excel">Exporting a grid to Excel</a></li>
 </ul></li>
 <li><a href="#part-i-patients-and-encounters" id="toc-part-i-patients-and-encounters">Part I — Patients and
 encounters</a></li>
@@ -659,9 +660,55 @@ only while the filter is switched on: click the LED or the word
 <em>Filter</em> to turn it on and off.</li>
 <li><strong>Enter or F7 opens</strong> the highlighted row.
 <strong>Insert or F5 adds</strong> a new one.</li>
-<li><strong>Right-click a grid</strong> for printing, <em>Excel</em>,
-<em>Change Font</em>, and <em>Save Current Grid State</em>, which keeps
-your column widths and order for next time.</li>
+<li><strong>Right-click a grid</strong> for printing, <em>Excel</em>
+(see <a href="#exporting-a-grid-to-excel">Exporting a grid to
+Excel</a>), <em>Change Font</em>, and <em>Save Current Grid State</em>,
+which keeps your column widths and order for next time.</li>
+</ul>
+<h2 id="exporting-a-grid-to-excel">Exporting a grid to Excel</h2>
+<p><em>Excel</em>, on the menu you get by right-clicking a grid, saves
+what the grid shows as a spreadsheet file (<em>.xlsx</em>) and opens
+it.</p>
+<ul>
+<li><strong>What goes in it.</strong> The columns you see, in the order
+you see them, and the rows the grid shows, in its current order and with
+its filter. If you have selected several rows, only those rows go. The
+first row holds the column names. A column that shows a total on the
+grid gets a total at the bottom of the sheet.</li>
+<li><strong>Excel does not have to be installed</strong> to make the
+file. It opens in whatever program the computer uses for
+spreadsheets.</li>
+<li><strong>Numbers that are really text stay as they are.</strong>
+Account numbers, record numbers, claim numbers and codes keep their
+leading zeros, and long numbers keep every digit.</li>
+<li><strong>The Signature column</strong> of the encounters list shows
+<em>Signed</em> for a signed encounter, because a signature picture
+cannot go in a cell.</li>
+<li><strong>The file opens read-only.</strong> To keep it, use <em>Save
+As</em> in your spreadsheet program and save it somewhere else: your
+documents or a shared folder.</li>
+<li><strong>Save copies you want to keep somewhere else.</strong>
+Everything in the export folder is deleted automatically after 24 hours.
+Mp10 deletes every file there that is more than 24 hours old when the
+program starts, when it closes and each time you export. That includes
+any file you saved into that folder yourself. This keeps patient
+information from piling up on the computer.</li>
+<li><strong>Where the file is.</strong> In a folder named
+<em>Mp10Export</em> inside the Windows temporary folder. To open it,
+type <code>%TEMP%\Mp10Export</code> in the address bar of File Explorer
+and press Enter. The file is named after the window and the date and
+time, for example <em>Claims_20261121_143012.xlsx</em>.</li>
+<li><strong>On a computer with no program for .xlsx files</strong>, a
+message shows where the file was saved and offers to open its folder, so
+you can copy the file to a computer that has one.</li>
+<li><strong>While it runs</strong> the status bar shows how far it has
+got, and the grid does not respond to clicks until it is done.</li>
+<li><strong>A very long list.</strong> A sheet holds at most 1,048,575
+rows. A longer list is not exported; a message asks you to narrow it and
+export again.</li>
+<li><strong>If the file cannot be saved</strong>, a message says why,
+and Mp10 then tries the older way of sending the grid to Excel, which
+needs Excel installed.</li>
 </ul>
 <h1 class="unnumbered" id="part-i-patients-and-encounters">Part I —
 Patients and encounters</h1>
