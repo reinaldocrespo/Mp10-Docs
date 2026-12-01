@@ -373,6 +373,7 @@ checked when someone opens and saves them.
 | Bilateral CPT, One-Side ICD10 | A surgical code with modifier 50 and diagnoses for one side only |
 | ICD10 Excludes1 Conflict | Two diagnoses ICD-10-CM says are never coded together |
 | ICD10 Sequence | Diagnoses in an order a "code first" instruction contradicts |
+| ICD10 Not Found | A diagnosis that is not an ICD-10-CM code at all |
 | Modifier 50 Not Allowed | Modifier 50 on a code the fee schedule does not allow it on |
 | Modifier 50, Units Over 1 | Modifier 50 on a line with more than one unit |
 | Modifier 50 With RT/LT | Modifier 50 and RT or LT on the same line |
@@ -466,6 +467,18 @@ should come first.
 
 Clicking the tag says which code should come first. Reorder the diagnoses and
 save. The order on the claim is the order sent to the payer.
+
+### ICD10 Not Found
+
+A diagnosis on the claim is not in the ICD-10-CM table under any spelling:
+a number typed into the code cell, a code with a character too many, or an
+old ICD-9 code. Dots do not count, because the claim is sent without them:
+`M545` is the real M54.5 and is not tagged.
+
+The tag does not stop the claim from being sent. Correct the diagnosis on the
+claim's ICD10 tab and save. The tag is checked each time the claim is saved,
+in the claim window and in MpWeb. Claims saved before this check existed are
+not tagged until they are saved again.
 
 ## Modifiers and the CMS fee schedule
 

@@ -30,7 +30,8 @@ every day:
   responses and acknowledgements — and posting them into Mp10,
 - reading **remittance PDFs** downloaded from insurer portals,
 - asking insurers whether a patient's **coverage is active**,
-- texting patients an **appointment reminder** they can reply to,
+- texting patients an **appointment reminder** with a link to confirm or cancel,
+- texting patients a **birthday greeting**, if you switch it on,
 - keeping a **modality worklist** in step with the schedule, so imaging
   equipment can be told who its next patient is,
 - keeping the **CMS reference data** behind the claim checks current — the
@@ -1241,7 +1242,7 @@ calendar is covered without extra configuration.
         v
    patient's mobile
         |
-        |  (3) patient replies to confirm
+        |  (3) patient opens the link in the message
         v
    appointment marked confirmed
 ```
@@ -1258,7 +1259,7 @@ that cannot be sent stays in the queue and is retried.
 | `SMS` | `APPREMINDER-TEXT` | see below | *(blank)* | The message itself |
 | `SMS` | `COOLING_PERIOD` | `1` | `1` | Hours to wait after an appointment is changed before texting about it |
 | `SMS` | `MAX-DAILY-SMS` | `100` | `100` | Most messages to send in one day, as a spend guard |
-| `SMS` | `SMS_STATUS_CALLBACK_URL` | *(a web address)* | *(blank)* | Where Twilio reports delivery status. Blank = no delivery reporting |
+| `SMS` | `SMS_STATUS_CALLBACK_URL` | | | **No longer used.** AutoTasks ignores it; see *Finding out a text was not delivered* below |
 
 The Twilio account lives in its own section — **IT task**:
 
@@ -1282,8 +1283,14 @@ replaced as each message is built:
 For example:
 
 ```
-Reminder: your appointment is on [date]. Reply C to confirm or R to reschedule.
+Reminder: your appointment is on [date]. Confirm or cancel: https://your-practice.example/cnf.prg?guid=[guid]
 ```
+
+**Replies are not read.** A patient confirms or cancels with the link in the
+message. A patient who replies to the text instead gets no answer, and the
+reply changes nothing in Mp10 — it does not confirm and it does not cancel.
+If your patients tend to reply, say in the message that the number does not
+take replies and give the office telephone number.
 
 > Keep it short. Long messages are split and billed as more than one.
 
@@ -1315,6 +1322,290 @@ Maximum number of SMS reached.  Total used: 100  Maximum set to: 100
 If reminders stop partway through a busy day, this is the first thing to check.
 The messages are not lost — they stay queued and go out the following day, by
 which time the appointment may have passed.
+
+Birthday greetings (next chapter) are not counted against `MAX-DAILY-SMS`. They
+have a limit of their own.
+
+## Finding out a text was not delivered — IT task
+
+Twilio answers in two stages. When AutoTasks hands a text over, Twilio either
+refuses it on the spot — a number that cannot take texts (`21614`), a patient
+who replied STOP (`21610`), a number that is not valid (`21211`) — or accepts
+it. AutoTasks writes a refusal into `SMSMessages` (`ErrorCode`, `ErrorText`)
+straight away; no web page is involved.
+
+A text Twilio accepted can still fail to reach the phone minutes later
+(`30003` unreachable handset, `30005` unknown handset, `30006` landline,
+`30007` filtered by the carrier, ...). Twilio can only report that by calling a
+web page on the practice's server, and Mp10 has two such pages. Both are
+mod_harbour pages in `ModHarbour/source/`, copied into the document root of the
+practice's Apache, and both write `ErrorCode` and `ErrorText` onto the
+`SMSMessages` row whose `sid` is Twilio's message id:
+
+| Page | Who tells Twilio to call it | What Twilio posts |
+|---|---|---|
+| `TwilioErrorWebhook.prg` | The Twilio console, once for the whole account: the **Debugger webhook** (under *Monitor*; the menu has moved between console versions), set to `https://<practice-server>/TwilioErrorWebhook.prg` | `Level`, `PayloadType`, and `Payload` — JSON with `resource_sid` (the message id) and `error_code` |
+| `SMSStatusCallBack.prg` | Nobody, today. Older AutoTasks builds asked for it on every text, from `SMS / SMS_STATUS_CALLBACK_URL` | `MessageSid`, `MessageStatus`, and `ErrorCode` when the status is `undelivered` or `failed` |
+
+**The Debugger webhook is the one Mp10 relies on.** It is set once in the
+Twilio console and covers every text the account sends. AutoTasks no longer
+asks Twilio for a per-text status callback: it used to pass the address as
+`statusCallback`, Twilio's parameter is `StatusCallback`, and on the one site
+checked the status page had received nothing in months while the Debugger
+webhook received every failure. `SMSStatusCallBack.prg` is kept, corrected, for
+a site that wants per-text status later.
+
+To set a new site up:
+
+1. Copy `TwilioErrorWebhook.prg` into the document root of the Apache that runs
+   mod_harbour, and make the site reachable from the internet over HTTPS.
+2. In the page, `Connect2DD()` holds the dictionary path and the database
+   login it uses (`PteConfirmations`). Set them for the site; the login needs
+   UPDATE on `SMSMessages` only.
+3. In the Twilio console, set the account's Debugger webhook to
+   `https://<practice-server>/TwilioErrorWebhook.prg`.
+4. Check it: the page appends to `TwilioErrorWebhook.prg.log` in the Apache
+   folder on every call, and Apache's `access.log` shows the POSTs. A failed
+   text shows its error in **File → Text Messages Sent** within a few minutes.
+
+`TwilioUsageTriggerWH.prg` is a third page, for Twilio usage triggers
+(spending alerts): it only logs what it is sent and writes nothing.
+
+## Numbers that cannot take texts
+
+Texting a landline, a disconnected number or a patient who replied STOP is
+futile, and Twilio still bills for the texts it accepts. Mp10 therefore
+remembers which numbers have failed, and stops texting them.
+
+There is nothing to set up and no list to keep. The record of texts already
+sent is the list: a number is treated as **unable to take texts** when a text
+to it failed, in the last 12 months, for one of these reasons, and no text to
+it has gone through since.
+
+| Twilio code | What it means |
+|---|---|
+| `21211` | Not a valid phone number |
+| `21614`, `21635` | Not a mobile number |
+| `21610` | The patient replied STOP |
+| `30005` | Unknown or disconnected number |
+| `30006` | Landline or unreachable carrier |
+
+A phone that was switched off (`30003`) or a text the carrier filtered
+(`30007`) does not count: those say nothing about the number.
+
+What happens with such a number:
+
+- **AutoTasks does not text it.** Any text waiting for it — an appointment
+  reminder, a questionnaire link sent from the calendar — is closed without
+  being sent. **File → Text Messages Sent** shows it as
+  `Not sent: this number cannot take texts - ...` with the reason and the date
+  of the failure. The log says how many were closed:
+  `Texts not sent, the number cannot take texts (it failed before): 2`.
+- **Birthday greetings leave the patient out**, without using up one of the
+  day's greetings.
+- **The calendar says so when the appointment is saved**: *Text messages to
+  (787) 555-0101 have failed: Unknown or disconnected number (30005),
+  10/27/2026.* The appointment is saved all the same. This is the moment to ask
+  the patient for a mobile number — otherwise no reminder reaches them.
+- **The patient's record shows a tag**, `Texts fail: ...`, for as long as the
+  number on the record is one that fails.
+
+A number clears itself: when a later text to it goes through, or 12 months
+after its last failure, when it is tried once more. Correcting the number on
+the appointment or on the patient's record is all the front desk has to do.
+There is no way to clear a number by hand before that.
+
+The delivery failures (codes starting `30`) are only known where the Debugger
+webhook above is set up. Without it, only the numbers Twilio refuses outright
+are caught.
+
+# Birthday greetings by text message
+
+AutoTasks can text a short greeting to each patient on their birthday. It is
+switched off until you turn it on, and it uses the same Twilio account as
+appointment reminders. It works whether or not appointment reminders are on.
+
+## The settings
+
+| Section | Entry | Example | Default | What it means |
+|---|---|---|---|---|
+| `SMS` | `SEND_BIRTHDAY_GREETINGS` | `YES` | `NO` | The on/off switch |
+| `SMS` | `BIRTHDAY-TEXT` | see below | `¡Feliz cumpleaños, [name]! Le deseamos mucha salud.` | The message itself |
+| `SMS` | `MAX-DAILY-BIRTHDAY-SMS` | `150` | `100` | Most greetings to send in one day |
+| `SMS` | `LAST_BIRTHDAY_RUN` | `20261122` | *(blank)* | Written by AutoTasks: the last day it prepared greetings. Do not edit |
+
+The entries appear in the settings list the first time AutoTasks runs after the
+update; you do not have to create them.
+
+The `TWILIO` section (`ACCOUNT_SID`, `AUTH_TOKEN`, `TEL_FROM`) must be filled
+in. If it is not, nothing is sent and the log says so.
+
+## Who gets a greeting
+
+A patient is texted when **all** of these are true:
+
+- today is their birthday
+- their record has a mobile number of 10 digits
+- they have an **encounter in the last 24 months**
+- none of their encounters records a death
+- they have not already had a greeting this year
+- texts to their number are not known to fail (see *Numbers that cannot take
+  texts*, in the appointment reminders chapter)
+
+The 24-month rule is there on purpose. A practice keeps every patient it has
+ever registered, including people who moved away years ago and people who have
+died. Only patients seen recently are greeted.
+
+A patient is also left out when any of their encounters — however old — says
+they died: the death field on the encounter, or a discharge disposition of
+`20`, `40`, `41` or `42` (expired) or `DOA`. The patient record itself has no
+"deceased" box, so a death that was never entered on an encounter is not known
+to Mp10. The 24-month rule is what covers those.
+
+**One greeting per phone number per day.** If two patients share a mobile
+number and a birthday, one of them is greeted.
+
+A patient born on 29 February is greeted on 28 February in years that have no
+29th.
+
+A patient who does not want texts replies STOP to any message from the
+practice's number. Twilio then blocks that number for you.
+
+## When it is sent
+
+At **8:00 in the morning**, by the clock of the computer AutoTasks runs on. If
+AutoTasks was not running at 8:00, the greetings go out when it starts, up to
+8:00 in the evening. After that the day is skipped: a greeting is never sent a
+day late.
+
+If Twilio cannot be reached, AutoTasks keeps trying through the day, until
+8:00 in the evening. The same goes for a blank `BIRTHDAY-TEXT` or a database
+error in the morning: once it is put right, the greetings go out on the next
+cycle.
+
+The day's list is made once. If you raise `MAX-DAILY-BIRTHDAY-SMS` after the
+greetings have gone out, the patients who were left out today stay left out;
+the new limit applies from tomorrow.
+
+## Writing the message
+
+`BIRTHDAY-TEXT` is the text the patient receives. `[name]` is replaced with the
+patient's first name, written with a capital first letter (`MARIA DEL CARMEN`
+becomes `Maria Del Carmen`).
+
+The default does not say who it is from. Put the practice's name in it:
+
+```
+¡Feliz cumpleaños, [name]! Le desea su equipo de (name of the practice).
+```
+
+> Keep it short. Long messages are split and billed as more than one.
+
+If `BIRTHDAY-TEXT` is blank, nothing is sent.
+
+**Patients reply to birthday greetings** — "thank you" is common. Replies are
+not read and nobody is texted back, the same as for appointment reminders.
+
+## Keeping the cost under control
+
+`MAX-DAILY-BIRTHDAY-SMS` is the most greetings sent in one day. It is separate
+from `MAX-DAILY-SMS`: greetings never use up the appointment reminders'
+allowance, and reminders never use up the greetings'.
+
+When more patients have a birthday than the limit allows, the patients seen
+most recently are greeted and the rest are left out. The log gives both
+numbers:
+
+```
+Birthday greetings queued: 100 of 112 patients. Left out by SMS/MAX-DAILY-BIRTHDAY-SMS (100): 12
+```
+
+To choose the limit, see how many patients would be greeted today (next
+section) on a few different days, and set it comfortably above the largest.
+Blank, `0` or anything that is not a number means `100`.
+
+## Seeing today's list without sending anything
+
+Before turning greetings on — **IT task** — run this from the AutoTasks folder:
+
+```
+AutoTasks --birthday-dump
+```
+
+It prints the settings, then every patient who would be greeted today with the
+exact text each would get. **It sends nothing**, whatever
+`SEND_BIRTHDAY_GREETINGS` says. For another day, add the date:
+
+```
+AutoTasks --birthday-dump 20270214
+```
+
+On an institutional installation the program is `MpAutoTasks`.
+
+## Seeing what was sent
+
+There are two ways in.
+
+- **The dashboard of the billing program.** When birthday greetings are switched
+  on, the *System health* tile has a line such as
+  `Birthday greetings: 83 sent today, 2 refused by Twilio`. The line is a link:
+  click it.
+- **File → Text Messages Sent**, in the billing program and in the patients
+  program.
+
+Both open the same list. It starts on **today**: the *From* and *Thru* dates at
+the top are both today's date. Change either date and the list is read again
+as you leave the field (or press *Show*). The *Show* box chooses birthday
+greetings, appointment reminders, or all texts. The newest text is first, and
+a line under the list counts them.
+
+The dashboard line counts the same texts the list shows for today, so the two
+always agree. A greeting counts as *sent* once Twilio has accepted it.
+
+Each row shows when the text was queued and sent, the patient, the mobile
+number, the **Result**, how many **tries** it took, **Twilio's message id**
+(the SID, which is what to quote to Twilio about one text), and the message
+itself.
+
+The **Result** column says what is known about each text. It is built from
+what Twilio answered when the text was handed over — the error code and the
+error text are Twilio's own:
+
+| Result | What it means |
+|---|---|
+| `Accepted by Twilio` | Twilio took the text. This is the normal result |
+| `Error 21610: ...` | Twilio refused it, and why. `21610` is a patient who replied STOP; `21614` is a number that cannot receive texts; `21211` is a number that is not valid |
+| `Error 30003: ...` | Twilio accepted it but the phone never got it. Codes starting `30` arrive later, through the error webhook (see *Finding out a text was not delivered*) |
+| `Waiting to be sent` | Queued, not handed to Twilio yet. It goes on the next cycle |
+| `Not sent: ...` | Given up. A greeting that could not go out on the birthday is never sent late. `Not sent: this number cannot take texts - ...` is a text AutoTasks did not send because texts to that number have failed before |
+
+`Accepted by Twilio` is not the same as *delivered*. Twilio accepts a text at
+once and learns later whether the phone received it. A later failure turns the
+row into an `Error 30...` result, but only when the site has the error webhook
+set up; a successful delivery is not recorded. For one text you doubt, use
+Twilio's message id on its row to look it up in the Twilio console.
+
+If the list cannot be read at all — a database error, or a user who is not
+allowed to see the texts — the window says so under the list, with the error.
+An empty list is only "nothing was sent" when that line is not there.
+
+Nothing can be changed from this window.
+
+## What the developers are told without being asked
+
+A problem that is not about one patient is written to the system error log,
+which reaches the developers by e-mail: Twilio cannot be reached, Twilio
+refuses the account or the sending number, every text of a batch is refused,
+not one text of a cycle gets through, or the day's greetings could not be
+prepared. Each problem is reported once a
+day. A single patient's bad number is not reported; it is in the list above.
+
+## Calendars
+
+Sending a birthday greeting does not refresh the appointment calendars. This
+takes full effect with the next **Update Data Dictionary**; until then the
+calendar program itself ignores the notification, as long as it is the version
+delivered with this feature.
 
 # Electronic remittances (EOB / ERA PDFs)
 
@@ -2713,6 +3004,21 @@ Work down the list; the first thing that is wrong is usually the whole answer.
 | A patient with two appointments got one text | Working as designed — one reminder per patient per day |
 | An appointment just entered was skipped | It is inside the `COOLING_PERIOD` — it is texted on a later cycle |
 | Nothing for a specific patient | No mobile number on the appointment, a number under 10 digits, no time on the appointment, or it is already confirmed |
+
+## Birthday greetings are not going out
+
+Run `AutoTasks --birthday-dump` first (see *Seeing today's list without sending
+anything*). It shows every setting below and today's list in one place.
+
+| Symptom | Likely cause |
+|---|---|
+| Were they sent? | File → Text Messages Sent, in billing or patients, shows each one and what Twilio answered |
+| No greetings at all | `SMS` / `SEND_BIRTHDAY_GREETINGS` is not `YES` |
+| On, but nothing sent | The `TWILIO` account settings are not filled in. The log says so |
+| On, but nothing sent | `SMS` / `BIRTHDAY-TEXT` is blank. The log says so |
+| Some patients were left out | `MAX-DAILY-BIRTHDAY-SMS` reached. The log gives the number left out |
+| Nothing for a specific patient | No encounter in the last 24 months, a death recorded on one of their encounters, no mobile number, a number that is not 10 digits, or another patient with the same mobile number and birthday |
+| Nothing today, and AutoTasks was started in the evening | Greetings are only sent between 8:00 in the morning and 8:00 in the evening |
 
 ## A scheduled report did not arrive
 

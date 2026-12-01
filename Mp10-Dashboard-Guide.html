@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-11-22" />
+  <meta name="dcterms.date" content="2026-12-01" />
   <title>Mp10 Dashboard — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">The cards on the Billing and Patients main windows,
 and what to do about what they show</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">22 November 2026</p>
+<p class="date">01 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -211,6 +211,8 @@ ICD10</a></li>
 <li><a href="#icd10-excludes1-conflict" id="toc-icd10-excludes1-conflict">ICD10 Excludes1 Conflict</a></li>
 <li><a href="#icd10-sequence" id="toc-icd10-sequence">ICD10
 Sequence</a></li>
+<li><a href="#icd10-not-found" id="toc-icd10-not-found">ICD10 Not
+Found</a></li>
 </ul></li>
 <li><a href="#modifiers-and-the-cms-fee-schedule" id="toc-modifiers-and-the-cms-fee-schedule">Modifiers and the CMS fee
 schedule</a>
@@ -711,6 +713,10 @@ only</td>
 <td>Diagnoses in an order a “code first” instruction contradicts</td>
 </tr>
 <tr>
+<td>ICD10 Not Found</td>
+<td>A diagnosis that is not an ICD-10-CM code at all</td>
+</tr>
+<tr>
 <td>Modifier 50 Not Allowed</td>
 <td>Modifier 50 on a code the fee schedule does not allow it on</td>
 </tr>
@@ -848,6 +854,15 @@ associated spinal cord injury, which should come first.</p>
 <p>Clicking the tag says which code should come first. Reorder the
 diagnoses and save. The order on the claim is the order sent to the
 payer.</p>
+<h3 id="icd10-not-found">ICD10 Not Found</h3>
+<p>A diagnosis on the claim is not in the ICD-10-CM table under any
+spelling: a number typed into the code cell, a code with a character too
+many, or an old ICD-9 code. Dots do not count, because the claim is sent
+without them: <code>M545</code> is the real M54.5 and is not tagged.</p>
+<p>The tag does not stop the claim from being sent. Correct the
+diagnosis on the claim’s ICD10 tab and save. The tag is checked each
+time the claim is saved, in the claim window and in MpWeb. Claims saved
+before this check existed are not tagged until they are saved again.</p>
 <h2 id="modifiers-and-the-cms-fee-schedule">Modifiers and the CMS fee
 schedule</h2>
 <p>These checks compare a line’s modifiers with the <strong>bilateral

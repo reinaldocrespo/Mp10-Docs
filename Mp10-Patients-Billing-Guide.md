@@ -162,6 +162,27 @@ shows as a spreadsheet file (*.xlsx*) and opens it.
 - **If the file cannot be saved**, a message says why, and Mp10 then tries
   the older way of sending the grid to Excel, which needs Excel installed.
 
+## Saving a print preview as Word or PDF
+
+The print preview, for example the one *Print* opens from a scanned image,
+can save what it shows as a Word document or a PDF, and e-mail it as a PDF.
+
+- **Word.** *Save to DOC/PDF*, then *DOC Format*, asks where to save and
+  writes a *.docx* file. The *Export to MS Word* button writes the file into
+  the export folder described above and opens it.
+- **Word does not have to be installed** to make the file. It opens in
+  whatever program the computer uses for documents. On a computer with none, a
+  message shows where the file was saved and offers to open its folder.
+- **Each page is a picture of the printed page.** The document looks like the
+  printout. Its text cannot be edited in Word.
+- **The file from the Word button opens read-only** and is deleted after 24
+  hours with everything else in the export folder. To keep a copy, use
+  *DOC Format* and choose where to save it.
+- **PDF and e-mail.** *PDF Format*, *Export to PDF* and *Send by email as PDF*
+  use Word to make the PDF when the computer has it. If Word cannot do it,
+  Mp10 makes the PDF itself. That PDF is a picture of each page on A4 paper,
+  so on Letter paper it can look slightly stretched.
+
 # Part I — Patients and encounters {.unnumbered}
 
 Finding and registering the patient, their ID, signature and insurance

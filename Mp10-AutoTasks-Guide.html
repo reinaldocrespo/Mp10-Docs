@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-11-22" />
+  <meta name="dcterms.date" content="2026-12-01" />
   <title>Mp10 AutoTasks — Administrator’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">Backups, electronic remittances, modality worklist,
 and automated reports</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">22 November 2026</p>
+<p class="date">01 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -283,6 +283,30 @@ the message</a></li>
 reminder</a></li>
 <li><a href="#keeping-the-cost-under-control" id="toc-keeping-the-cost-under-control">Keeping the cost under
 control</a></li>
+<li><a href="#finding-out-a-text-was-not-delivered-it-task" id="toc-finding-out-a-text-was-not-delivered-it-task">Finding out a text
+was not delivered — IT task</a></li>
+<li><a href="#numbers-that-cannot-take-texts" id="toc-numbers-that-cannot-take-texts">Numbers that cannot take
+texts</a></li>
+</ul></li>
+<li><a href="#birthday-greetings-by-text-message" id="toc-birthday-greetings-by-text-message">Birthday greetings by text
+message</a>
+<ul>
+<li><a href="#the-settings-1" id="toc-the-settings-1">The
+settings</a></li>
+<li><a href="#who-gets-a-greeting" id="toc-who-gets-a-greeting">Who gets
+a greeting</a></li>
+<li><a href="#when-it-is-sent" id="toc-when-it-is-sent">When it is
+sent</a></li>
+<li><a href="#writing-the-message-1" id="toc-writing-the-message-1">Writing the message</a></li>
+<li><a href="#keeping-the-cost-under-control-1" id="toc-keeping-the-cost-under-control-1">Keeping the cost under
+control</a></li>
+<li><a href="#seeing-todays-list-without-sending-anything" id="toc-seeing-todays-list-without-sending-anything">Seeing today’s list
+without sending anything</a></li>
+<li><a href="#seeing-what-was-sent" id="toc-seeing-what-was-sent">Seeing
+what was sent</a></li>
+<li><a href="#what-the-developers-are-told-without-being-asked" id="toc-what-the-developers-are-told-without-being-asked">What the
+developers are told without being asked</a></li>
+<li><a href="#calendars" id="toc-calendars">Calendars</a></li>
 </ul></li>
 <li><a href="#electronic-remittances-eob-era-pdfs" id="toc-electronic-remittances-eob-era-pdfs">Electronic remittances (EOB
 / ERA PDFs)</a>
@@ -318,7 +342,7 @@ reference data current</a>
 <ul>
 <li><a href="#turning-it-off" id="toc-turning-it-off">Turning it
 off</a></li>
-<li><a href="#the-settings-1" id="toc-the-settings-1">The settings</a>
+<li><a href="#the-settings-2" id="toc-the-settings-2">The settings</a>
 <ul>
 <li><a href="#when-the-look-happens" id="toc-when-the-look-happens">When
 the look happens</a></li>
@@ -348,7 +372,7 @@ per year</a></li>
 <li><a href="#turning-it-on-1" id="toc-turning-it-on-1">Turning it
 on</a>
 <ul>
-<li><a href="#the-settings-2" id="toc-the-settings-2">The
+<li><a href="#the-settings-3" id="toc-the-settings-3">The
 settings</a></li>
 </ul></li>
 <li><a href="#no-price-changes-unless-somebody-can-be-told" id="toc-no-price-changes-unless-somebody-can-be-told">No price changes
@@ -409,7 +433,7 @@ are already there, set to <code>NO</code></a></li>
 <li><a href="#step-2-turn-the-reconcile-on" id="toc-step-2-turn-the-reconcile-on">Step 2 — turn the reconcile
 on</a></li>
 </ul></li>
-<li><a href="#the-settings-3" id="toc-the-settings-3">The settings</a>
+<li><a href="#the-settings-4" id="toc-the-settings-4">The settings</a>
 <ul>
 <li><a href="#modality-worklist-whether-the-table-exists" id="toc-modality-worklist-whether-the-table-exists"><code>MODALITY-WORKLIST</code>
 — whether the table exists</a></li>
@@ -454,6 +478,8 @@ is empty or wrong</a></li>
 not updating</a></li>
 <li><a href="#appointment-reminders-are-not-going-out" id="toc-appointment-reminders-are-not-going-out">Appointment reminders
 are not going out</a></li>
+<li><a href="#birthday-greetings-are-not-going-out" id="toc-birthday-greetings-are-not-going-out">Birthday greetings are not
+going out</a></li>
 <li><a href="#a-scheduled-report-did-not-arrive" id="toc-a-scheduled-report-did-not-arrive">A scheduled report did not
 arrive</a></li>
 <li><a href="#getting-help" id="toc-getting-help">Getting help</a></li>
@@ -474,8 +500,10 @@ them into Mp10,</li>
 portals,</li>
 <li>asking insurers whether a patient’s <strong>coverage is
 active</strong>,</li>
-<li>texting patients an <strong>appointment reminder</strong> they can
-reply to,</li>
+<li>texting patients an <strong>appointment reminder</strong> with a
+link to confirm or cancel,</li>
+<li>texting patients a <strong>birthday greeting</strong>, if you switch
+it on,</li>
 <li>keeping a <strong>modality worklist</strong> in step with the
 schedule, so imaging equipment can be told who its next patient is,</li>
 <li>keeping the <strong>CMS reference data</strong> behind the claim
@@ -2343,7 +2371,7 @@ covered without extra configuration.</p>
         v
    patient&#39;s mobile
         |
-        |  (3) patient replies to confirm
+        |  (3) patient opens the link in the message
         v
    appointment marked confirmed</code></pre>
 <p>Queueing and sending are separate steps, both on every service cycle.
@@ -2407,10 +2435,10 @@ it</td>
 <tr>
 <td><code>SMS</code></td>
 <td><code>SMS_STATUS_CALLBACK_URL</code></td>
-<td><em>(a web address)</em></td>
-<td><em>(blank)</em></td>
-<td>Where Twilio reports delivery status. Blank = no delivery
-reporting</td>
+<td></td>
+<td></td>
+<td><strong>No longer used.</strong> AutoTasks ignores it; see
+<em>Finding out a text was not delivered</em> below</td>
 </tr>
 </tbody>
 </table>
@@ -2474,7 +2502,13 @@ link</td>
 </tbody>
 </table>
 <p>For example:</p>
-<pre><code>Reminder: your appointment is on [date]. Reply C to confirm or R to reschedule.</code></pre>
+<pre><code>Reminder: your appointment is on [date]. Confirm or cancel: https://your-practice.example/cnf.prg?guid=[guid]</code></pre>
+<p><strong>Replies are not read.</strong> A patient confirms or cancels
+with the link in the message. A patient who replies to the text instead
+gets no answer, and the reply changes nothing in Mp10 — it does not
+confirm and it does not cancel. If your patients tend to reply, say in
+the message that the number does not take replies and give the office
+telephone number.</p>
 <blockquote>
 <p>Keep it short. Long messages are split and billed as more than
 one.</p>
@@ -2508,6 +2542,400 @@ records why:</p>
 <p>If reminders stop partway through a busy day, this is the first thing
 to check. The messages are not lost — they stay queued and go out the
 following day, by which time the appointment may have passed.</p>
+<p>Birthday greetings (next chapter) are not counted against
+<code>MAX-DAILY-SMS</code>. They have a limit of their own.</p>
+<h2 id="finding-out-a-text-was-not-delivered-it-task">Finding out a text
+was not delivered — IT task</h2>
+<p>Twilio answers in two stages. When AutoTasks hands a text over,
+Twilio either refuses it on the spot — a number that cannot take texts
+(<code>21614</code>), a patient who replied STOP (<code>21610</code>), a
+number that is not valid (<code>21211</code>) — or accepts it. AutoTasks
+writes a refusal into <code>SMSMessages</code> (<code>ErrorCode</code>,
+<code>ErrorText</code>) straight away; no web page is involved.</p>
+<p>A text Twilio accepted can still fail to reach the phone minutes
+later (<code>30003</code> unreachable handset, <code>30005</code>
+unknown handset, <code>30006</code> landline, <code>30007</code>
+filtered by the carrier, …). Twilio can only report that by calling a
+web page on the practice’s server, and Mp10 has two such pages. Both are
+mod_harbour pages in <code>ModHarbour/source/</code>, copied into the
+document root of the practice’s Apache, and both write
+<code>ErrorCode</code> and <code>ErrorText</code> onto the
+<code>SMSMessages</code> row whose <code>sid</code> is Twilio’s message
+id:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Page</th>
+<th>Who tells Twilio to call it</th>
+<th>What Twilio posts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TwilioErrorWebhook.prg</code></td>
+<td>The Twilio console, once for the whole account: the <strong>Debugger
+webhook</strong> (under <em>Monitor</em>; the menu has moved between
+console versions), set to
+<code>https://&lt;practice-server&gt;/TwilioErrorWebhook.prg</code></td>
+<td><code>Level</code>, <code>PayloadType</code>, and
+<code>Payload</code> — JSON with <code>resource_sid</code> (the message
+id) and <code>error_code</code></td>
+</tr>
+<tr>
+<td><code>SMSStatusCallBack.prg</code></td>
+<td>Nobody, today. Older AutoTasks builds asked for it on every text,
+from <code>SMS / SMS_STATUS_CALLBACK_URL</code></td>
+<td><code>MessageSid</code>, <code>MessageStatus</code>, and
+<code>ErrorCode</code> when the status is <code>undelivered</code> or
+<code>failed</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Debugger webhook is the one Mp10 relies on.</strong> It
+is set once in the Twilio console and covers every text the account
+sends. AutoTasks no longer asks Twilio for a per-text status callback:
+it used to pass the address as <code>statusCallback</code>, Twilio’s
+parameter is <code>StatusCallback</code>, and on the one site checked
+the status page had received nothing in months while the Debugger
+webhook received every failure. <code>SMSStatusCallBack.prg</code> is
+kept, corrected, for a site that wants per-text status later.</p>
+<p>To set a new site up:</p>
+<ol type="1">
+<li>Copy <code>TwilioErrorWebhook.prg</code> into the document root of
+the Apache that runs mod_harbour, and make the site reachable from the
+internet over HTTPS.</li>
+<li>In the page, <code>Connect2DD()</code> holds the dictionary path and
+the database login it uses (<code>PteConfirmations</code>). Set them for
+the site; the login needs UPDATE on <code>SMSMessages</code> only.</li>
+<li>In the Twilio console, set the account’s Debugger webhook to
+<code>https://&lt;practice-server&gt;/TwilioErrorWebhook.prg</code>.</li>
+<li>Check it: the page appends to
+<code>TwilioErrorWebhook.prg.log</code> in the Apache folder on every
+call, and Apache’s <code>access.log</code> shows the POSTs. A failed
+text shows its error in <strong>File → Text Messages Sent</strong>
+within a few minutes.</li>
+</ol>
+<p><code>TwilioUsageTriggerWH.prg</code> is a third page, for Twilio
+usage triggers (spending alerts): it only logs what it is sent and
+writes nothing.</p>
+<h2 id="numbers-that-cannot-take-texts">Numbers that cannot take
+texts</h2>
+<p>Texting a landline, a disconnected number or a patient who replied
+STOP is futile, and Twilio still bills for the texts it accepts. Mp10
+therefore remembers which numbers have failed, and stops texting
+them.</p>
+<p>There is nothing to set up and no list to keep. The record of texts
+already sent is the list: a number is treated as <strong>unable to take
+texts</strong> when a text to it failed, in the last 12 months, for one
+of these reasons, and no text to it has gone through since.</p>
+<table>
+<thead>
+<tr>
+<th>Twilio code</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>21211</code></td>
+<td>Not a valid phone number</td>
+</tr>
+<tr>
+<td><code>21614</code>, <code>21635</code></td>
+<td>Not a mobile number</td>
+</tr>
+<tr>
+<td><code>21610</code></td>
+<td>The patient replied STOP</td>
+</tr>
+<tr>
+<td><code>30005</code></td>
+<td>Unknown or disconnected number</td>
+</tr>
+<tr>
+<td><code>30006</code></td>
+<td>Landline or unreachable carrier</td>
+</tr>
+</tbody>
+</table>
+<p>A phone that was switched off (<code>30003</code>) or a text the
+carrier filtered (<code>30007</code>) does not count: those say nothing
+about the number.</p>
+<p>What happens with such a number:</p>
+<ul>
+<li><strong>AutoTasks does not text it.</strong> Any text waiting for it
+— an appointment reminder, a questionnaire link sent from the calendar —
+is closed without being sent. <strong>File → Text Messages Sent</strong>
+shows it as <code>Not sent: this number cannot take texts - ...</code>
+with the reason and the date of the failure. The log says how many were
+closed:
+<code>Texts not sent, the number cannot take texts (it failed before): 2</code>.</li>
+<li><strong>Birthday greetings leave the patient out</strong>, without
+using up one of the day’s greetings.</li>
+<li><strong>The calendar says so when the appointment is saved</strong>:
+*Text messages to
+<ol start="787" type="1">
+<li>555-0101 have failed: Unknown or disconnected number (30005),
+10/27/2026.* The appointment is saved all the same. This is the moment
+to ask the patient for a mobile number — otherwise no reminder reaches
+them.</li>
+</ol></li>
+<li><strong>The patient’s record shows a tag</strong>,
+<code>Texts fail: ...</code>, for as long as the number on the record is
+one that fails.</li>
+</ul>
+<p>A number clears itself: when a later text to it goes through, or 12
+months after its last failure, when it is tried once more. Correcting
+the number on the appointment or on the patient’s record is all the
+front desk has to do. There is no way to clear a number by hand before
+that.</p>
+<p>The delivery failures (codes starting <code>30</code>) are only known
+where the Debugger webhook above is set up. Without it, only the numbers
+Twilio refuses outright are caught.</p>
+<h1 id="birthday-greetings-by-text-message">Birthday greetings by text
+message</h1>
+<p>AutoTasks can text a short greeting to each patient on their
+birthday. It is switched off until you turn it on, and it uses the same
+Twilio account as appointment reminders. It works whether or not
+appointment reminders are on.</p>
+<h2 id="the-settings-1">The settings</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Section</th>
+<th>Entry</th>
+<th>Example</th>
+<th>Default</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMS</code></td>
+<td><code>SEND_BIRTHDAY_GREETINGS</code></td>
+<td><code>YES</code></td>
+<td><code>NO</code></td>
+<td>The on/off switch</td>
+</tr>
+<tr>
+<td><code>SMS</code></td>
+<td><code>BIRTHDAY-TEXT</code></td>
+<td>see below</td>
+<td><code>¡Feliz cumpleaños, [name]! Le deseamos mucha salud.</code></td>
+<td>The message itself</td>
+</tr>
+<tr>
+<td><code>SMS</code></td>
+<td><code>MAX-DAILY-BIRTHDAY-SMS</code></td>
+<td><code>150</code></td>
+<td><code>100</code></td>
+<td>Most greetings to send in one day</td>
+</tr>
+<tr>
+<td><code>SMS</code></td>
+<td><code>LAST_BIRTHDAY_RUN</code></td>
+<td><code>20261122</code></td>
+<td><em>(blank)</em></td>
+<td>Written by AutoTasks: the last day it prepared greetings. Do not
+edit</td>
+</tr>
+</tbody>
+</table>
+<p>The entries appear in the settings list the first time AutoTasks runs
+after the update; you do not have to create them.</p>
+<p>The <code>TWILIO</code> section (<code>ACCOUNT_SID</code>,
+<code>AUTH_TOKEN</code>, <code>TEL_FROM</code>) must be filled in. If it
+is not, nothing is sent and the log says so.</p>
+<h2 id="who-gets-a-greeting">Who gets a greeting</h2>
+<p>A patient is texted when <strong>all</strong> of these are true:</p>
+<ul>
+<li>today is their birthday</li>
+<li>their record has a mobile number of 10 digits</li>
+<li>they have an <strong>encounter in the last 24 months</strong></li>
+<li>none of their encounters records a death</li>
+<li>they have not already had a greeting this year</li>
+<li>texts to their number are not known to fail (see <em>Numbers that
+cannot take texts</em>, in the appointment reminders chapter)</li>
+</ul>
+<p>The 24-month rule is there on purpose. A practice keeps every patient
+it has ever registered, including people who moved away years ago and
+people who have died. Only patients seen recently are greeted.</p>
+<p>A patient is also left out when any of their encounters — however old
+— says they died: the death field on the encounter, or a discharge
+disposition of <code>20</code>, <code>40</code>, <code>41</code> or
+<code>42</code> (expired) or <code>DOA</code>. The patient record itself
+has no “deceased” box, so a death that was never entered on an encounter
+is not known to Mp10. The 24-month rule is what covers those.</p>
+<p><strong>One greeting per phone number per day.</strong> If two
+patients share a mobile number and a birthday, one of them is
+greeted.</p>
+<p>A patient born on 29 February is greeted on 28 February in years that
+have no 29th.</p>
+<p>A patient who does not want texts replies STOP to any message from
+the practice’s number. Twilio then blocks that number for you.</p>
+<h2 id="when-it-is-sent">When it is sent</h2>
+<p>At <strong>8:00 in the morning</strong>, by the clock of the computer
+AutoTasks runs on. If AutoTasks was not running at 8:00, the greetings
+go out when it starts, up to 8:00 in the evening. After that the day is
+skipped: a greeting is never sent a day late.</p>
+<p>If Twilio cannot be reached, AutoTasks keeps trying through the day,
+until 8:00 in the evening. The same goes for a blank
+<code>BIRTHDAY-TEXT</code> or a database error in the morning: once it
+is put right, the greetings go out on the next cycle.</p>
+<p>The day’s list is made once. If you raise
+<code>MAX-DAILY-BIRTHDAY-SMS</code> after the greetings have gone out,
+the patients who were left out today stay left out; the new limit
+applies from tomorrow.</p>
+<h2 id="writing-the-message-1">Writing the message</h2>
+<p><code>BIRTHDAY-TEXT</code> is the text the patient receives.
+<code>[name]</code> is replaced with the patient’s first name, written
+with a capital first letter (<code>MARIA DEL CARMEN</code> becomes
+<code>Maria Del Carmen</code>).</p>
+<p>The default does not say who it is from. Put the practice’s name in
+it:</p>
+<pre><code>¡Feliz cumpleaños, [name]! Le desea su equipo de (name of the practice).</code></pre>
+<blockquote>
+<p>Keep it short. Long messages are split and billed as more than
+one.</p>
+</blockquote>
+<p>If <code>BIRTHDAY-TEXT</code> is blank, nothing is sent.</p>
+<p><strong>Patients reply to birthday greetings</strong> — “thank you”
+is common. Replies are not read and nobody is texted back, the same as
+for appointment reminders.</p>
+<h2 id="keeping-the-cost-under-control-1">Keeping the cost under
+control</h2>
+<p><code>MAX-DAILY-BIRTHDAY-SMS</code> is the most greetings sent in one
+day. It is separate from <code>MAX-DAILY-SMS</code>: greetings never use
+up the appointment reminders’ allowance, and reminders never use up the
+greetings’.</p>
+<p>When more patients have a birthday than the limit allows, the
+patients seen most recently are greeted and the rest are left out. The
+log gives both numbers:</p>
+<pre><code>Birthday greetings queued: 100 of 112 patients. Left out by SMS/MAX-DAILY-BIRTHDAY-SMS (100): 12</code></pre>
+<p>To choose the limit, see how many patients would be greeted today
+(next section) on a few different days, and set it comfortably above the
+largest. Blank, <code>0</code> or anything that is not a number means
+<code>100</code>.</p>
+<h2 id="seeing-todays-list-without-sending-anything">Seeing today’s list
+without sending anything</h2>
+<p>Before turning greetings on — <strong>IT task</strong> — run this
+from the AutoTasks folder:</p>
+<pre><code>AutoTasks --birthday-dump</code></pre>
+<p>It prints the settings, then every patient who would be greeted today
+with the exact text each would get. <strong>It sends nothing</strong>,
+whatever <code>SEND_BIRTHDAY_GREETINGS</code> says. For another day, add
+the date:</p>
+<pre><code>AutoTasks --birthday-dump 20270214</code></pre>
+<p>On an institutional installation the program is
+<code>MpAutoTasks</code>.</p>
+<h2 id="seeing-what-was-sent">Seeing what was sent</h2>
+<p>There are two ways in.</p>
+<ul>
+<li><strong>The dashboard of the billing program.</strong> When birthday
+greetings are switched on, the <em>System health</em> tile has a line
+such as
+<code>Birthday greetings: 83 sent today, 2 refused by Twilio</code>. The
+line is a link: click it.</li>
+<li><strong>File → Text Messages Sent</strong>, in the billing program
+and in the patients program.</li>
+</ul>
+<p>Both open the same list. It starts on <strong>today</strong>: the
+<em>From</em> and <em>Thru</em> dates at the top are both today’s date.
+Change either date and the list is read again as you leave the field (or
+press <em>Show</em>). The <em>Show</em> box chooses birthday greetings,
+appointment reminders, or all texts. The newest text is first, and a
+line under the list counts them.</p>
+<p>The dashboard line counts the same texts the list shows for today, so
+the two always agree. A greeting counts as <em>sent</em> once Twilio has
+accepted it.</p>
+<p>Each row shows when the text was queued and sent, the patient, the
+mobile number, the <strong>Result</strong>, how many
+<strong>tries</strong> it took, <strong>Twilio’s message id</strong>
+(the SID, which is what to quote to Twilio about one text), and the
+message itself.</p>
+<p>The <strong>Result</strong> column says what is known about each
+text. It is built from what Twilio answered when the text was handed
+over — the error code and the error text are Twilio’s own:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Accepted by Twilio</code></td>
+<td>Twilio took the text. This is the normal result</td>
+</tr>
+<tr>
+<td><code>Error 21610: ...</code></td>
+<td>Twilio refused it, and why. <code>21610</code> is a patient who
+replied STOP; <code>21614</code> is a number that cannot receive texts;
+<code>21211</code> is a number that is not valid</td>
+</tr>
+<tr>
+<td><code>Error 30003: ...</code></td>
+<td>Twilio accepted it but the phone never got it. Codes starting
+<code>30</code> arrive later, through the error webhook (see <em>Finding
+out a text was not delivered</em>)</td>
+</tr>
+<tr>
+<td><code>Waiting to be sent</code></td>
+<td>Queued, not handed to Twilio yet. It goes on the next cycle</td>
+</tr>
+<tr>
+<td><code>Not sent: ...</code></td>
+<td>Given up. A greeting that could not go out on the birthday is never
+sent late. <code>Not sent: this number cannot take texts - ...</code> is
+a text AutoTasks did not send because texts to that number have failed
+before</td>
+</tr>
+</tbody>
+</table>
+<p><code>Accepted by Twilio</code> is not the same as
+<em>delivered</em>. Twilio accepts a text at once and learns later
+whether the phone received it. A later failure turns the row into an
+<code>Error 30...</code> result, but only when the site has the error
+webhook set up; a successful delivery is not recorded. For one text you
+doubt, use Twilio’s message id on its row to look it up in the Twilio
+console.</p>
+<p>If the list cannot be read at all — a database error, or a user who
+is not allowed to see the texts — the window says so under the list,
+with the error. An empty list is only “nothing was sent” when that line
+is not there.</p>
+<p>Nothing can be changed from this window.</p>
+<h2 id="what-the-developers-are-told-without-being-asked">What the
+developers are told without being asked</h2>
+<p>A problem that is not about one patient is written to the system
+error log, which reaches the developers by e-mail: Twilio cannot be
+reached, Twilio refuses the account or the sending number, every text of
+a batch is refused, not one text of a cycle gets through, or the day’s
+greetings could not be prepared. Each problem is reported once a day. A
+single patient’s bad number is not reported; it is in the list
+above.</p>
+<h2 id="calendars">Calendars</h2>
+<p>Sending a birthday greeting does not refresh the appointment
+calendars. This takes full effect with the next <strong>Update Data
+Dictionary</strong>; until then the calendar program itself ignores the
+notification, as long as it is the version delivered with this
+feature.</p>
 <h1 id="electronic-remittances-eob-era-pdfs">Electronic remittances (EOB
 / ERA PDFs)</h1>
 <p>Insurers publish payment advices — remittance notices, ERAs, EOBs —
@@ -2981,7 +3409,7 @@ Admin10 remain available for loading a file by hand.</p>
 loaded is skipped automatically for those two — the related claim checks
 then simply place no tags — so leaving FETCH_CMS on is harmless
 everywhere.</p>
-<h2 id="the-settings-1">The settings</h2>
+<h2 id="the-settings-2">The settings</h2>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -3428,7 +3856,7 @@ rates load and nothing is repriced until a factor is saved; with no
 address, nothing is repriced either. Settle the addresses with the owner
 first anyway, because the first update that changes a price is mailed to
 them.</p>
-<h3 id="the-settings-2">The settings</h3>
+<h3 id="the-settings-3">The settings</h3>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -4163,7 +4591,7 @@ on</h3>
 </table>
 <p>That takes effect on the next cycle, a couple of minutes later;
 settings are re-read every cycle and nothing needs restarting.</p>
-<h2 id="the-settings-3">The settings</h2>
+<h2 id="the-settings-4">The settings</h2>
 <table>
 <colgroup>
 <col style="width: 20%" />
@@ -5051,6 +5479,61 @@ later cycle</td>
 <td>Nothing for a specific patient</td>
 <td>No mobile number on the appointment, a number under 10 digits, no
 time on the appointment, or it is already confirmed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="birthday-greetings-are-not-going-out">Birthday greetings are not
+going out</h2>
+<p>Run <code>AutoTasks --birthday-dump</code> first (see <em>Seeing
+today’s list without sending anything</em>). It shows every setting
+below and today’s list in one place.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Were they sent?</td>
+<td>File → Text Messages Sent, in billing or patients, shows each one
+and what Twilio answered</td>
+</tr>
+<tr>
+<td>No greetings at all</td>
+<td><code>SMS</code> / <code>SEND_BIRTHDAY_GREETINGS</code> is not
+<code>YES</code></td>
+</tr>
+<tr>
+<td>On, but nothing sent</td>
+<td>The <code>TWILIO</code> account settings are not filled in. The log
+says so</td>
+</tr>
+<tr>
+<td>On, but nothing sent</td>
+<td><code>SMS</code> / <code>BIRTHDAY-TEXT</code> is blank. The log says
+so</td>
+</tr>
+<tr>
+<td>Some patients were left out</td>
+<td><code>MAX-DAILY-BIRTHDAY-SMS</code> reached. The log gives the
+number left out</td>
+</tr>
+<tr>
+<td>Nothing for a specific patient</td>
+<td>No encounter in the last 24 months, a death recorded on one of their
+encounters, no mobile number, a number that is not 10 digits, or another
+patient with the same mobile number and birthday</td>
+</tr>
+<tr>
+<td>Nothing today, and AutoTasks was started in the evening</td>
+<td>Greetings are only sent between 8:00 in the morning and 8:00 in the
+evening</td>
 </tr>
 </tbody>
 </table>
