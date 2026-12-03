@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-01" />
+  <meta name="dcterms.date" content="2026-12-03" />
   <title>Mp10 AutoTasks — Administrator’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">Backups, electronic remittances, modality worklist,
 and automated reports</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">01 December 2026</p>
+<p class="date">03 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -4215,6 +4215,11 @@ ignores the dates on the <strong>Dates</strong> tab:</p>
 <td>The whole previous calendar month</td>
 </tr>
 <tr>
+<td><strong>Monthly, on day</strong></td>
+<td>On the day of the month typed beside it (1 to 28)</td>
+<td>The whole previous month</td>
+</tr>
+<tr>
 <td><strong>Scheduled Date</strong></td>
 <td>Once, on that date</td>
 <td>The dates you set on the <strong>Dates</strong> tab</td>
@@ -4229,6 +4234,13 @@ ignores the dates on the <strong>Dates</strong> tab:</p>
 <p><strong>End of Each Period</strong> uses the day of the month set in
 <code>BILLING</code> / <code>DAYS_INTO_MONTH_BEFORE_CLOSING</code>. If
 that setting is <code>0</code> or missing, these reports never run.</p>
+<p>Use <strong>Monthly, on day</strong> when the previous month is not
+finished on the 1st, for example when the last day’s work is still being
+entered that morning. Tick it and type the day, such as <code>2</code>;
+the report then goes out on the 2nd of every month and covers the whole
+previous month. Each report keeps its own day, and the billing closing
+day is not affected. The day stops at 28 so the report goes out in
+February too.</p>
 <p><strong>Scheduled Date</strong> is the only way to send a fixed date
 range, such as a one-off report for last quarter. Set the range on the
 <strong>Dates</strong> tab first, then pick the date it should go

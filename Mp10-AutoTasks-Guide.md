@@ -2438,12 +2438,20 @@ tab:
 | **First day of month** | On the 1st | The whole previous month |
 | **Last day of month** | On the last day of the month | The current month |
 | **End of Each Period** | On your billing period's closing day | The whole previous calendar month |
+| **Monthly, on day** | On the day of the month typed beside it (1 to 28) | The whole previous month |
 | **Scheduled Date** | Once, on that date | The dates you set on the **Dates** tab |
 | **Suspend** | Not at all (see *Stopping a report*) | — |
 
 **End of Each Period** uses the day of the month set in `BILLING` /
 `DAYS_INTO_MONTH_BEFORE_CLOSING`. If that setting is `0` or missing, these
 reports never run.
+
+Use **Monthly, on day** when the previous month is not finished on the 1st,
+for example when the last day's work is still being entered that morning.
+Tick it and type the day, such as `2`; the report then goes out on the 2nd of
+every month and covers the whole previous month. Each report keeps its own
+day, and the billing closing day is not affected. The day stops at 28 so the
+report goes out in February too.
 
 **Scheduled Date** is the only way to send a fixed date range, such as a
 one-off report for last quarter. Set the range on the **Dates** tab first,
