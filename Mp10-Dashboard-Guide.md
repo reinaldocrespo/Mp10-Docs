@@ -659,6 +659,35 @@ Refusals that are not really a refusal of the service are ignored: patient
 responsibility, duplicates, coordination of benefits, contractual
 adjustments and reporting-only codes. Remark codes never count on their own.
 
+**Correcting the diagnosis can clear the tag.** A payer that refuses a code
+because of the diagnosis has usually paid the same code with other diagnoses.
+Mp10 remembers those as well: each paid remittance line is recorded with the
+payer, the code and the diagnosis its claim line pointed at.
+
+When the payer's reason was about the diagnosis, the tag is not placed on a
+claim whose lines for that code point **only at diagnoses this payer has paid
+that code with**. So when you correct the diagnosis on a tagged claim, point
+the line at it and save, the tag goes away if the payer has paid the code with
+the new diagnosis.
+
+The reasons that count as being about the diagnosis are denial reason codes
+**11** (the diagnosis is inconsistent with the procedure), **50** (not
+medically necessary) and **167** (the diagnosis is not covered).
+
+The tag stays when:
+
+- the payer refused the code for another reason, such as the fee, a modifier,
+  a prior authorization or eligibility. Changing the diagnosis cannot fix
+  those;
+- a line with that code has no diagnosis pointer, or also points at a
+  diagnosis the payer has not paid the code with in the last 24 months. A
+  diagnosis the payer has never seen is not evidence either way;
+- the payer has refused the code with the very diagnosis the line points at.
+
+A payment counts from the moment its remittance is posted. One case teaches
+nothing: a code billed on two lines of the same claim that point at different
+diagnoses, because the remittance does not say which line it paid.
+
 This tag is evidence, not a rule. The claim may be entirely right this time.
 Check that the diagnosis supports the procedure, attach documentation if the
 payer usually asks for it, and send the claim.
@@ -667,8 +696,11 @@ The thresholds are System Registry settings under **BILLING**, named
 **DENIAL-MIN-COUNT**, **DENIAL-MIN-DATES**, **DENIAL-MIN-RATE**,
 **DENIAL-RECENT-MONTHS**, **DENIAL-MONTHS** and **DENIAL-IGNORE-CODES**.
 **DENIAL-REASONCODES** narrows the warning to a list of denial reason codes;
-empty, the default, counts every reason. A site that has not built its
-denial history never sees this tag.
+empty, the default, counts every reason. **DENIAL-DX-REASONS** lists the
+reason codes that are about the diagnosis (`11,50,167` by default); stored
+empty, a paid diagnosis no longer clears anything. **DENIAL-PAID-MIN** is how
+many paid lines a diagnosis needs before it counts (1 by default). A site that
+has not built its denial history never sees this tag.
 
 ### Missing Performing Physician
 
@@ -830,7 +862,7 @@ nothing when the claim is right. Where a site can turn one off or narrow it:
 | NCCI Pair, Never Together / Needs Modifier | Per payer, **off by default**: tick **Check NCCI PTP pairs** on the X12 tab of the insurance company's record |
 | Units Over MUE, the modifier-50 checks | No switch once the tables are loaded. **AUTOTASKS / FETCH_CMS = NO** stops future quarters from loading |
 | The three side checks | **BILLING / ICD10-LATERALITY-EXCLUDE**: diagnosis-code prefixes to leave alone (claim window only) |
-| Denied Before | The **BILLING / DENIAL-...** thresholds above; a very high DENIAL-MIN-DATES silences it, DENIAL-REASONCODES narrows it |
+| Denied Before | The **BILLING / DENIAL-...** thresholds above; a very high DENIAL-MIN-DATES silences it, DENIAL-REASONCODES narrows it, an empty DENIAL-DX-REASONS stops paid diagnoses from clearing it |
 | Refused For This Patient | No switch. **BILLING / DENIAL-MONTHS** shortens how far back it looks; **DENIAL-IGNORE-CODES** names reasons that never count |
 | Missing Performing Physician | **BILLING / DENIAL-PERFPHYS-CODES** empty switches it off; DENIAL-MIN-COUNT and DENIAL-MONTHS set how many refusals it takes |
 | Prior Auth Missing | Only what your **Prior Auth Rules** table says: no rows, no tag |

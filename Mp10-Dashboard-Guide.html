@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-03" />
+  <meta name="dcterms.date" content="2026-12-04" />
   <title>Mp10 Dashboard — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">The cards on the Billing and Patients main windows,
 and what to do about what they show</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">03 December 2026</p>
+<p class="date">04 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -1046,6 +1046,36 @@ code</td>
 patient responsibility, duplicates, coordination of benefits,
 contractual adjustments and reporting-only codes. Remark codes never
 count on their own.</p>
+<p><strong>Correcting the diagnosis can clear the tag.</strong> A payer
+that refuses a code because of the diagnosis has usually paid the same
+code with other diagnoses. Mp10 remembers those as well: each paid
+remittance line is recorded with the payer, the code and the diagnosis
+its claim line pointed at.</p>
+<p>When the payer’s reason was about the diagnosis, the tag is not
+placed on a claim whose lines for that code point <strong>only at
+diagnoses this payer has paid that code with</strong>. So when you
+correct the diagnosis on a tagged claim, point the line at it and save,
+the tag goes away if the payer has paid the code with the new
+diagnosis.</p>
+<p>The reasons that count as being about the diagnosis are denial reason
+codes <strong>11</strong> (the diagnosis is inconsistent with the
+procedure), <strong>50</strong> (not medically necessary) and
+<strong>167</strong> (the diagnosis is not covered).</p>
+<p>The tag stays when:</p>
+<ul>
+<li>the payer refused the code for another reason, such as the fee, a
+modifier, a prior authorization or eligibility. Changing the diagnosis
+cannot fix those;</li>
+<li>a line with that code has no diagnosis pointer, or also points at a
+diagnosis the payer has not paid the code with in the last 24 months. A
+diagnosis the payer has never seen is not evidence either way;</li>
+<li>the payer has refused the code with the very diagnosis the line
+points at.</li>
+</ul>
+<p>A payment counts from the moment its remittance is posted. One case
+teaches nothing: a code billed on two lines of the same claim that point
+at different diagnoses, because the remittance does not say which line
+it paid.</p>
 <p>This tag is evidence, not a rule. The claim may be entirely right
 this time. Check that the diagnosis supports the procedure, attach
 documentation if the payer usually asks for it, and send the claim.</p>
@@ -1055,8 +1085,12 @@ documentation if the payer usually asks for it, and send the claim.</p>
 <strong>DENIAL-RECENT-MONTHS</strong>, <strong>DENIAL-MONTHS</strong>
 and <strong>DENIAL-IGNORE-CODES</strong>.
 <strong>DENIAL-REASONCODES</strong> narrows the warning to a list of
-denial reason codes; empty, the default, counts every reason. A site
-that has not built its denial history never sees this tag.</p>
+denial reason codes; empty, the default, counts every reason.
+<strong>DENIAL-DX-REASONS</strong> lists the reason codes that are about
+the diagnosis (<code>11,50,167</code> by default); stored empty, a paid
+diagnosis no longer clears anything. <strong>DENIAL-PAID-MIN</strong> is
+how many paid lines a diagnosis needs before it counts (1 by default). A
+site that has not built its denial history never sees this tag.</p>
 <h3 id="missing-performing-physician">Missing Performing Physician</h3>
 <p>The claim has no <strong>performing physician</strong>, and this
 payer has refused claims sent without one. Without it the claim goes out
@@ -1269,7 +1303,8 @@ prefixes to leave alone (claim window only)</td>
 <tr>
 <td>Denied Before</td>
 <td>The <strong>BILLING / DENIAL-…</strong> thresholds above; a very
-high DENIAL-MIN-DATES silences it, DENIAL-REASONCODES narrows it</td>
+high DENIAL-MIN-DATES silences it, DENIAL-REASONCODES narrows it, an
+empty DENIAL-DX-REASONS stops paid diagnoses from clearing it</td>
 </tr>
 <tr>
 <td>Refused For This Patient</td>
