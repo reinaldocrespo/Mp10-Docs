@@ -3031,6 +3031,13 @@ The **Remittance Info** panel on the left describes the check:
 | *PLB Rsn* | Why the payer made the *PLB Adj* |
 | *Diff.* | *Claims Pd* less what the lines below add up to. **It should be zero before you post** |
 
+**The dates are checked when you save or post.** A date with a mistyped year
+puts the payment outside every report by date. *Chk Date*, *Rcvd On* and
+*Dep On* are refused when the year is before 2000 or the date is more than 31
+days ahead: correct the date and save again. A date more than two years old
+is allowed, but Mp10 asks first. The check applies to a remittance you are
+entering or loading from a file; one already saved opens as it is.
+
 ## The claims
 
 Below, each claim on the check is a bold row, and its procedure lines are
@@ -3326,6 +3333,9 @@ Date* (they are remembered for the next claim), then, on each procedure line:
 | *PSubstct* | The patient write-off |
 | *CoIns* | What to bill to the complementary payer |
 | *AdjReason* | Why, from your list of adjustment reasons |
+
+Neither date can be in the future, and **Save** refuses a date whose year is
+before 2000.
 
 The buttons above the grid fill columns for you: the deductible as paid, the
 expected as paid, the insurance balance as coinsurance. The cell buttons do

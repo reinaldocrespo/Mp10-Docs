@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-04" />
+  <meta name="dcterms.date" content="2026-12-05" />
   <title>Mp10 Patients, Billing and Payments — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -149,7 +149,7 @@ Guide</h1>
 <p class="subtitle">From the patient at the front desk to the payment on
 the claim</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">04 December 2026</p>
+<p class="date">05 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -4489,6 +4489,13 @@ should be zero before you post</strong></td>
 </tr>
 </tbody>
 </table>
+<p><strong>The dates are checked when you save or post.</strong> A date
+with a mistyped year puts the payment outside every report by date.
+<em>Chk Date</em>, <em>Rcvd On</em> and <em>Dep On</em> are refused when
+the year is before 2000 or the date is more than 31 days ahead: correct
+the date and save again. A date more than two years old is allowed, but
+Mp10 asks first. The check applies to a remittance you are entering or
+loading from a file; one already saved opens as it is.</p>
 <h2 id="the-claims">The claims</h2>
 <p>Below, each claim on the check is a bold row, and its procedure lines
 are underneath. F9 opens every claim, F10 closes them.</p>
@@ -4887,6 +4894,8 @@ the next claim), then, on each procedure line:</p>
 </tr>
 </tbody>
 </table>
+<p>Neither date can be in the future, and <strong>Save</strong> refuses
+a date whose year is before 2000.</p>
 <p>The buttons above the grid fill columns for you: the deductible as
 paid, the expected as paid, the insurance balance as coinsurance. The
 cell buttons do the same line by line.</p>
