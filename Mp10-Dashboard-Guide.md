@@ -385,7 +385,7 @@ checked when someone opens and saves them.
 | Insurance DOB Mismatch | A date of birth different from the one the payer reported |
 | Insurance Sex Mismatch | A sex different from the one the payer reported, or none at all |
 | Medicare Part B Inactive | A claim to Medicare Part B for a patient whose last Medicare eligibility says Part B is not active |
-| Denied Before | Codes this payer has refused often and recently |
+| Denied Before | Codes this payer has refused often and recently, or a diagnosis it refused and never paid |
 | Missing Performing Physician | No performing physician, to a payer that has refused claims sent without one |
 | Refused For This Patient | A code this payer refused for this same patient, with nothing paid for it since |
 | Prior Auth Missing | A code your rules say this payer wants a prior authorization for, and no authorization on the claim |
@@ -659,6 +659,21 @@ Refusals that are not really a refusal of the service are ignored: patient
 responsibility, duplicates, coordination of benefits, contractual
 adjustments and reporting-only codes. Remark codes never count on their own.
 
+**A diagnosis the payer refused and has never paid.** Some codes are paid
+almost every time and refused only with the wrong diagnosis. Their refusal
+rate is far below 20%, so the rules above never place the tag. For refusals
+about the diagnosis there is a second, narrower rule. The tag is placed when a
+line points at a diagnosis that this payer:
+
+- has refused that code with, for a reason about the diagnosis, and
+- has **never paid** that code with, in the last 24 months.
+
+One such refusal is enough, and the code's overall refusal rate does not
+matter. Clicking the tag says so: the line ends with *has not paid 77066 with
+this diagnosis in the last 24 months*. As soon as the payer pays the code with
+that diagnosis, this rule stops applying to it. The line must point at the
+diagnosis: a line with no diagnosis pointer never places the tag this way.
+
 **Correcting the diagnosis can clear the tag.** A payer that refuses a code
 because of the diagnosis has usually paid the same code with other diagnoses.
 Mp10 remembers those as well: each paid remittance line is recorded with the
@@ -682,7 +697,14 @@ The tag stays when:
 - a line with that code has no diagnosis pointer, or also points at a
   diagnosis the payer has not paid the code with in the last 24 months. A
   diagnosis the payer has never seen is not evidence either way;
-- the payer has refused the code with the very diagnosis the line points at.
+- the payer has refused the code with the very diagnosis the line points at
+  and has never paid it with that diagnosis.
+
+**The history remembers the claim as the payer saw it.** When you correct a
+refused claim, the refusal stays recorded against the diagnosis and the code
+that were refused, not against the corrected ones. The same holds for
+payments: each is recorded with the diagnosis the claim carried when it was
+paid.
 
 A payment counts from the moment its remittance is posted. One case teaches
 nothing: a code billed on two lines of the same claim that point at different
@@ -699,8 +721,10 @@ The thresholds are System Registry settings under **BILLING**, named
 empty, the default, counts every reason. **DENIAL-DX-REASONS** lists the
 reason codes that are about the diagnosis (`11,50,167` by default); stored
 empty, a paid diagnosis no longer clears anything. **DENIAL-PAID-MIN** is how
-many paid lines a diagnosis needs before it counts (1 by default). A site that
-has not built its denial history never sees this tag.
+many paid lines a diagnosis needs before it counts (1 by default).
+**DENIAL-DX-MIN** is how many refusals of a diagnosis the payer never paid
+place the tag (1 by default; 0 turns that rule off). A site that has not built
+its denial history never sees this tag.
 
 ### Missing Performing Physician
 
@@ -862,7 +886,7 @@ nothing when the claim is right. Where a site can turn one off or narrow it:
 | NCCI Pair, Never Together / Needs Modifier | Per payer, **off by default**: tick **Check NCCI PTP pairs** on the X12 tab of the insurance company's record |
 | Units Over MUE, the modifier-50 checks | No switch once the tables are loaded. **AUTOTASKS / FETCH_CMS = NO** stops future quarters from loading |
 | The three side checks | **BILLING / ICD10-LATERALITY-EXCLUDE**: diagnosis-code prefixes to leave alone (claim window only) |
-| Denied Before | The **BILLING / DENIAL-...** thresholds above; a very high DENIAL-MIN-DATES silences it, DENIAL-REASONCODES narrows it, an empty DENIAL-DX-REASONS stops paid diagnoses from clearing it |
+| Denied Before | The **BILLING / DENIAL-...** thresholds above; a very high DENIAL-MIN-DATES silences it, DENIAL-REASONCODES narrows it, an empty DENIAL-DX-REASONS stops paid diagnoses from clearing it, DENIAL-DX-MIN 0 stops a refused, never-paid diagnosis from placing it |
 | Refused For This Patient | No switch. **BILLING / DENIAL-MONTHS** shortens how far back it looks; **DENIAL-IGNORE-CODES** names reasons that never count |
 | Missing Performing Physician | **BILLING / DENIAL-PERFPHYS-CODES** empty switches it off; DENIAL-MIN-COUNT and DENIAL-MONTHS set how many refusals it takes |
 | Prior Auth Missing | Only what your **Prior Auth Rules** table says: no rows, no tag |

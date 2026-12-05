@@ -3393,6 +3393,9 @@ the payer already refused it for this patient. The dashboard's rejected
 claims list explains each remittance denial with its reason codes. **All of
 this reads the remittances only.** A denial typed into the payment window is
 invisible to it, and the next claim goes out with the same mistake.
+Each refusal is recorded against the claim as it was when the payer answered:
+correcting the diagnosis afterwards does not move the refusal to the corrected
+one.
 When a new version of Mp10 learns something new from the history, the
 administration module's **Update Data Dictionary** rebuilds it, with a
 progress bar, and skips the rebuild when there is nothing new to learn.

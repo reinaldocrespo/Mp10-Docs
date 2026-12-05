@@ -764,7 +764,8 @@ eligibility says Part B is not active</td>
 </tr>
 <tr>
 <td>Denied Before</td>
-<td>Codes this payer has refused often and recently</td>
+<td>Codes this payer has refused often and recently, or a diagnosis it
+refused and never paid</td>
 </tr>
 <tr>
 <td>Missing Performing Physician</td>
@@ -1046,6 +1047,24 @@ code</td>
 patient responsibility, duplicates, coordination of benefits,
 contractual adjustments and reporting-only codes. Remark codes never
 count on their own.</p>
+<p><strong>A diagnosis the payer refused and has never paid.</strong>
+Some codes are paid almost every time and refused only with the wrong
+diagnosis. Their refusal rate is far below 20%, so the rules above never
+place the tag. For refusals about the diagnosis there is a second,
+narrower rule. The tag is placed when a line points at a diagnosis that
+this payer:</p>
+<ul>
+<li>has refused that code with, for a reason about the diagnosis,
+and</li>
+<li>has <strong>never paid</strong> that code with, in the last 24
+months.</li>
+</ul>
+<p>One such refusal is enough, and the code’s overall refusal rate does
+not matter. Clicking the tag says so: the line ends with <em>has not
+paid 77066 with this diagnosis in the last 24 months</em>. As soon as
+the payer pays the code with that diagnosis, this rule stops applying to
+it. The line must point at the diagnosis: a line with no diagnosis
+pointer never places the tag this way.</p>
 <p><strong>Correcting the diagnosis can clear the tag.</strong> A payer
 that refuses a code because of the diagnosis has usually paid the same
 code with other diagnoses. Mp10 remembers those as well: each paid
@@ -1070,8 +1089,13 @@ cannot fix those;</li>
 diagnosis the payer has not paid the code with in the last 24 months. A
 diagnosis the payer has never seen is not evidence either way;</li>
 <li>the payer has refused the code with the very diagnosis the line
-points at.</li>
+points at and has never paid it with that diagnosis.</li>
 </ul>
+<p><strong>The history remembers the claim as the payer saw it.</strong>
+When you correct a refused claim, the refusal stays recorded against the
+diagnosis and the code that were refused, not against the corrected
+ones. The same holds for payments: each is recorded with the diagnosis
+the claim carried when it was paid.</p>
 <p>A payment counts from the moment its remittance is posted. One case
 teaches nothing: a code billed on two lines of the same claim that point
 at different diagnoses, because the remittance does not say which line
@@ -1089,7 +1113,9 @@ denial reason codes; empty, the default, counts every reason.
 <strong>DENIAL-DX-REASONS</strong> lists the reason codes that are about
 the diagnosis (<code>11,50,167</code> by default); stored empty, a paid
 diagnosis no longer clears anything. <strong>DENIAL-PAID-MIN</strong> is
-how many paid lines a diagnosis needs before it counts (1 by default). A
+how many paid lines a diagnosis needs before it counts (1 by default).
+<strong>DENIAL-DX-MIN</strong> is how many refusals of a diagnosis the
+payer never paid place the tag (1 by default; 0 turns that rule off). A
 site that has not built its denial history never sees this tag.</p>
 <h3 id="missing-performing-physician">Missing Performing Physician</h3>
 <p>The claim has no <strong>performing physician</strong>, and this
@@ -1304,7 +1330,9 @@ prefixes to leave alone (claim window only)</td>
 <td>Denied Before</td>
 <td>The <strong>BILLING / DENIAL-…</strong> thresholds above; a very
 high DENIAL-MIN-DATES silences it, DENIAL-REASONCODES narrows it, an
-empty DENIAL-DX-REASONS stops paid diagnoses from clearing it</td>
+empty DENIAL-DX-REASONS stops paid diagnoses from clearing it,
+DENIAL-DX-MIN 0 stops a refused, never-paid diagnosis from placing
+it</td>
 </tr>
 <tr>
 <td>Refused For This Patient</td>
