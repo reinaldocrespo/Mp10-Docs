@@ -1342,6 +1342,10 @@ diagnosis is the principal one** — the reason for the visit.
 - **New** adds a row. Delete removes the highlighted one.
 - **Move up** and **Move Down** change the order.
 - **Run Analizer** checks every code on the claim (see *Run Analizer* below).
+- The blue **?** button checks every diagnosis on the claim against the claim
+  checks and the CMS coverage lists, and shows what it finds in one window.
+  No row has to be selected, and the claim does not have to be saved first.
+  When nothing is wrong it says *No problems found*. It changes nothing.
 
 The diagnoses belong to the **encounter**, not to one claim: if an encounter
 has more than one claim, they share the list. Up to twelve are sent on the
@@ -1905,8 +1909,10 @@ the price fills in, check the modifiers are still on the line.
 In the Claims grid, select claims and click **Analyze 837** in the side panel.
 Mp10 reviews them all and prints a list of warnings: missing or invalid
 codes, duplicate diagnoses, codes that need a seventh character or a side,
-missing place of service, the tags each claim carries. Nothing is changed or
-sent.
+missing place of service, the tags each claim carries, and what the CMS
+diagnosis lists say about each line (the same sentences as the *ICD10 Not On
+NCD List*, *ICD10 Not Valid As Primary* and *Sex Conflict* tags). Nothing is
+changed or sent.
 
 # Coding the encounter in Patients10 (institutional)
 
@@ -2251,6 +2257,22 @@ the claim has none and this payer has refused claims sent without one.
 
 **Prior Auth Missing** does not learn anything: it follows the **Prior Auth Rules**
 table your supervisors keep. See the chapter *Prior authorizations*.
+
+Three tags come from lists that CMS publishes, and say in one sentence which
+line and which code they are about:
+
+- **ICD10 Not On NCD List** — a mammogram or bone density line points at
+  diagnoses that are not on the CMS coverage list for that study. Usually the
+  line points at the wrong diagnosis; the explanation names the line it
+  belongs to.
+- **ICD10 Not Valid As Primary** — a line points only at diagnoses Medicare
+  does not accept as the first diagnosis. Add or point at the condition that
+  was examined.
+- **Sex Conflict** — a diagnosis or a procedure belongs to one sex and the
+  patient is recorded as the other. Check the patient's record first.
+
+The Dashboard guide, chapter *The claim checks*, describes each one. To check
+a claim's diagnoses without saving, click the blue **?** on the ICD10 tab.
 
 **POA Missing** (institutional) is placed on an inpatient claim when a
 diagnosis of the encounter has no POA answer. Answer it
@@ -3561,6 +3583,7 @@ Print or export it from the preview, like any report.
 | Code | ICD10 tab: pick a suggestion, or type words in *Description*. First code = principal |
 | Point lines at diagnoses | *Diag*: `1`, `1,2`… Recheck after reordering |
 | Read a tag | Hover it; click for the full explanation |
+| Check a claim's diagnoses | ICD10 tab → the blue **?** button |
 | Say a payer wants a prior auth | Tables → Prior Auth Rules → New → payer, codes, start date → Save |
 | Find the claims missing one | Tables → Prior Auth Rules → highlight the rule → Show Matching Claims |
 | Quote a patient | Patient browser → Quote Serv (or Tables → Patient Quote; Patients10: Actions → Patient Quote) → plan, share, deductible, codes → Print (Print saves it) |
@@ -3568,6 +3591,7 @@ Print or export it from the preview, like any report.
 | Code an encounter (institutional) | Patients10 → Encounters Table → highlight → **Coding** → Icd10s, then Cpts (ambulatory) or ICD-Procs (inpatient) → Save |
 | Find an ICD-10-PCS procedure code | ICD-Procs tab → type part of the code or keywords in *Description*; or the *IcdProc* cell's button |
 | Load the ICD-10-PCS codes | MpAdmin10 → File → Code Sets → Download ICD-10-PCS Procedure Codes from CMS |
+| Load the CMS diagnosis lists | Update Data Dictionary does it. By hand: Admin10 → File → Code Sets → Download CMS Diagnosis Lists from CMS |
 | Send | Claims grid → select one payer's claims → Outbound 837 |
 | Reprint a transmission receipt | Actions → 837 Transmission Receipts → Show → Reprint |
 | See a claim's history | F9 on the claim |

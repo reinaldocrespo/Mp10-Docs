@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-05" />
+  <meta name="dcterms.date" content="2026-12-08" />
   <title>Mp10 AutoTasks — Administrator’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">Backups, electronic remittances, modality worklist,
 and automated reports</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">05 December 2026</p>
+<p class="date">08 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -354,6 +354,10 @@ ICD-10 release, and its April update</a></li>
 Diseases (searching diagnoses by words)</a></li>
 <li><a href="#icd-10-pcs-procedure-codes-institutional" id="toc-icd-10-pcs-procedure-codes-institutional">ICD-10-PCS procedure
 codes (institutional)</a></li>
+<li><a href="#the-cms-diagnosis-lists" id="toc-the-cms-diagnosis-lists">The CMS diagnosis lists</a>
+<ul>
+<li><a href="#when-cms-changes-a-page" id="toc-when-cms-changes-a-page">When CMS changes a page</a></li>
+</ul></li>
 <li><a href="#diagnosis-suggestions-by-procedure" id="toc-diagnosis-suggestions-by-procedure">Diagnosis suggestions by
 procedure</a></li>
 <li><a href="#procedure-code-search-counts" id="toc-procedure-code-search-counts">Procedure code search
@@ -3377,13 +3381,16 @@ against reference data that CMS publishes:</p>
 <li>the <strong>Medicare Physician Fee Schedule</strong> (the
 modifier-50 checks), updated every quarter,</li>
 <li>the <strong>NCCI tables</strong> (code pairs and unit limits),
-updated every quarter, and</li>
+updated every quarter,</li>
 <li>the <strong>ICD-10-CM code set</strong> (every diagnosis check),
 updated every October 1st, with a smaller update on April 1st in the
-years CMS publishes one.</li>
+years CMS publishes one, and</li>
+<li>the <strong>CMS diagnosis lists</strong> (the <em>ICD10 Not On NCD
+List</em>, <em>ICD10 Not Valid As Primary</em> and <em>Sex Conflict</em>
+checks), revised a few times a year.</li>
 </ul>
-<p>AutoTasks keeps all three current on its own. Once a night it looks
-at the CMS website; when a new quarter, a new ICD-10 year or an April
+<p>AutoTasks keeps all four current on its own. Once a night it looks at
+the CMS website; when a new quarter, a new ICD-10 year or an April
 update has been published, it downloads the files and imports them into
 your data. Nothing needs to be remembered, and the import menus in
 Admin10 remain available for loading a file by hand.</p>
@@ -3569,6 +3576,153 @@ does the same step and writes the same two entries, so AutoTasks does
 not repeat it.</p>
 <p>One case is not caught: CMS replacing a file without renaming it. Run
 the menu item, which offers to load the release again.</p>
+<h2 id="the-cms-diagnosis-lists">The CMS diagnosis lists</h2>
+<p>Three claim checks compare a claim’s diagnoses with lists CMS
+publishes:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check</th>
+<th>The list</th>
+<th>Where CMS publishes it</th>
+<th>How often it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICD10 Not On NCD List</td>
+<td>The diagnoses that justify a mammogram (NCD 220.4) and a bone
+density study (NCD 150.3)</td>
+<td>A spreadsheet with each <em>change request</em> that revises a
+National Coverage Determination</td>
+<td>A few times a year</td>
+</tr>
+<tr>
+<td>ICD10 Not Valid As Primary</td>
+<td>The diagnoses Medicare does not accept as the first diagnosis</td>
+<td>The <em>Medicare Code Editor</em> definitions that come with each
+year’s inpatient final rule</td>
+<td>Once a year: posted in August, in force October 1st</td>
+</tr>
+<tr>
+<td>Sex Conflict</td>
+<td>Female-only and male-only diagnoses</td>
+<td>Version 41.1 of the same definitions, the last one that carried
+these lists</td>
+<td>Not any more</td>
+</tr>
+</tbody>
+</table>
+<p>The Dashboard guide explains each check and what the biller does
+about its tag.</p>
+<p><strong>How the lists are loaded the first time.</strong> The lists
+live in two tables that <strong>Update Data Dictionary</strong> creates
+(version 11.00). At its end the update downloads the three lists from
+CMS and says what it loaded, so the checks work from the first claim. If
+the computer running the update cannot reach the CMS website it says
+which list failed; AutoTasks then loads it at its next nightly
+check.</p>
+<p><strong>How they stay current.</strong> At each nightly check
+AutoTasks:</p>
+<ul>
+<li>reads the CMS page that lists the change requests, and loads every
+one newer than the last it loaded that carries either list;</li>
+<li>from August on, reads the CMS page that offers the Medicare Code
+Editor definitions, and loads a newer version when there is one;</li>
+<li>loads the female-only and male-only lists once, if they are still
+empty.</li>
+</ul>
+<p>A list is always replaced whole, and only by a file that looks right.
+A file with far fewer codes than the list already loaded, or whose
+layout AutoTasks does not recognise, is refused: the loaded list stays,
+the e-mail says so, and AutoTasks tries again the next night.</p>
+<p>Two entries under <strong>CMSFETCH</strong> record what is loaded:
+<code>NCD_LAST_CR</code> (the newest change request AutoTasks has gone
+through) and <code>MCE_VERSION</code> (the version of the Medicare Code
+Editor list). Other entries there whose names end in <code>_NOTE</code>
+or <code>_SINCE</code>, and <code>NCD_ADDR_CR</code>, record the
+warnings already mailed. All are written by the service; leave them
+alone.</p>
+<p><strong>By hand.</strong> In <strong>Admin10 → File → Code
+Sets</strong>:</p>
+<ul>
+<li><strong>Download CMS Diagnosis Lists from CMS</strong> does what the
+update does: it downloads and loads every list that is empty. When none
+is, it offers to download and load them all again.</li>
+<li><strong>NCD Diagnosis Lists</strong>, <strong>MCE Unacceptable
+Principal Dx</strong> and <strong>MCE Sex-Specific Diagnoses</strong>
+each load a file you downloaded yourself. They are for the day CMS has
+moved a file and the download cannot find it.</li>
+</ul>
+<h3 id="when-cms-changes-a-page">When CMS changes a page</h3>
+<p>AutoTasks finds each new file by reading a CMS web page. If CMS
+rearranges that page, nothing fails: AutoTasks would find “nothing new”
+every night and the lists would grow old with nobody the wiser. So the
+e-mail also carries a warning when:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>The warning says</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A CMS page <em>has not answered since</em> a date</td>
+<td>The page could not be read seven nights in a row. One bad night is
+not mentioned</td>
+</tr>
+<tr>
+<td>The page of change requests <em>no longer shows any ICD-10 coding
+revision</em></td>
+<td>CMS changed the page’s layout or wording</td>
+</tr>
+<tr>
+<td>That page <em>shows no ICD-10 coding revision issued in the last
+twelve months</em></td>
+<td>CMS issues several a year, so the page has probably moved or is no
+longer kept</td>
+</tr>
+<tr>
+<td>A change request <em>has been on the CMS list since</em> a date
+<em>but its file is not at the address AutoTasks expects</em></td>
+<td>Either CMS published no lists with it, or it now names the files
+differently. Said once for each change request; two in a row means the
+address changed</td>
+</tr>
+<tr>
+<td>The CMS page <em>no longer links a final rule Medicare Code Editor
+file</em></td>
+<td>CMS changed the page or the file’s name</td>
+</tr>
+<tr>
+<td>The newest Medicare Code Editor file <em>is still fiscal year</em>
+…</td>
+<td>From November 1st, the page does not offer the file for the year
+that began October 1st</td>
+</tr>
+</tbody>
+</table>
+<p>Each warning is mailed <strong>at most once a week</strong> and
+written to the log every night, and it stops by itself when the page
+reads normally again. In every case the lists already loaded stay in
+use, so the claim checks keep working with the last good list.</p>
+<p>What to do: open the address the warning gives. If CMS has published
+a newer list, download it and load it with the matching <strong>Code
+Sets</strong> entry above, then tell your Mp10 support contact, because
+the page AutoTasks reads has to be updated in the program.</p>
+<p>One case cannot be detected: CMS keeping the page as it is and
+leaving a change request off it.</p>
 <h2 id="diagnosis-suggestions-by-procedure">Diagnosis suggestions by
 procedure</h2>
 <p>The ICD10 tab also suggests the diagnoses most often billed with the
@@ -3720,8 +3874,10 @@ change is normal and can last weeks — CMS publishes on its own schedule,
 and no e-mail is sent for it.</li>
 <li>The downloaded files are under the CMSFETCH_PATH folder.</li>
 <li>In the Billing module, the dashboard’s claim checks that depend on
-this data (the modifier-50, NCCI and MUE tags) only work where the data
-has been loaded.</li>
+this data (the modifier-50, NCCI and MUE tags, and the three that use
+the CMS diagnosis lists) only work where the data has been loaded. For
+the diagnosis lists, the blue <strong>?</strong> button on a claim’s
+ICD10 tab says when one is not loaded.</li>
 </ul>
 <h1 id="surgery-center-asc-fee-schedule">Surgery center (ASC) fee
 schedule</h1>

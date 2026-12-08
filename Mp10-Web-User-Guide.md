@@ -450,6 +450,73 @@ group. That group grants only the adjustment permission, so an operator who
 posts adjustments needs BillingUsers as well — AdjustmentAuthUsers on its own
 does not open the Claims page.
 
+### Tags
+
+A tag is a short label on a claim. Most are raised by a **check** that read the
+claim and found something a payer is likely to refuse: a diagnosis that does
+not match the side billed, two procedures CMS does not pay together, a
+diagnosis that is not on the CMS coverage list for the procedure. The rest are
+labels your own staff put on a claim from the desktop.
+
+**When the checks run.** Each time a claim is saved here, whether it is a new
+one raised from an encounter or an existing one you edited, the checks run on
+what was just stored and bring the claim's tags up to date: a tag whose
+problem is gone comes off, and a new finding adds its tag. Diagnoses belong to
+the encounter, so changing them re-checks the encounter's other claims too.
+The desktop runs these checks under the same tag names, so a claim tagged
+there shows its tags here and the other way round. **A tag never stops a
+save.** It is a note to look at the claim before the payer does.
+
+**On a claim.** Open a claim that carries tags and a **Tags** row appears
+under the tab buttons. A tag a check raised is amber; one a person added is
+grey.
+
+- **Hover** over a tag to read its first finding.
+- **Click** it to open a panel with every finding: which line, which
+  procedure and which diagnosis the check objects to, and why. **Close**, or a
+  second click on the tag, puts the panel away.
+
+Two answers in that panel are worth knowing:
+
+| The panel says | It means |
+|---|---|
+| The check behind this tag finds nothing on the claim as it is now; the tag clears the next time the claim is saved. | The problem was fixed after the tag was set, for instance the patient's record was corrected. Save the claim and the tag goes. |
+| Added by hand; no automatic check stands behind this tag. | A person put it there. The panel adds who last saved the claim's tags and when. These are added and removed on the desktop, not here. |
+
+**Auto-created - review** marks a claim the system raised by itself. If you may
+edit claims, it has a small **x** beside it: select it once you have checked
+the claim, and the tag shows struck through until you **Save**, which removes
+it. Removing it is how you say the claim has been looked at. **undo** keeps
+it.
+
+**Before you save.** One check answers while you are still typing. When a
+line's RT, LT or 50 modifier disagrees with the diagnosis it points at, an
+amber notice under the tab buttons names the lines and says which tag saving
+will set.
+You can still save. The other checks answer once the claim is saved.
+
+**Finding tagged claims.** On the Claims page, the list beside the dates
+filters by tag:
+
+| Choice | Shows |
+|---|---|
+| All claims | no tag filter |
+| Any tag | every claim that carries a tag |
+| Any tag a check raises | only claims a check has flagged, leaving out the ones that carry nothing but your site's own tags |
+| a tag's name | claims carrying that tag, listed under **Raised by a check** or **The site's own tags** |
+
+The choice works together with the dates and the other filters, and it is
+remembered with them.
+
+**What each tag means.** The *Mp10 Dashboard — User's Guide* lists every check
+with its rule, the sentence it writes and what to do about it. Three of them
+compare the claim with lists CMS publishes: `ICD10 Not On NCD List`,
+`ICD10 Not Valid As Primary` and `Sex Conflict`. They can judge a diagnosis
+only once those lists are loaded in your database, which the *Mp10 AutoTasks —
+Administrator's Guide* describes. The desktop claim window also has a **?**
+button that checks every diagnosis at once; here, clicking the tag gives the
+same findings.
+
 ### Payments
 
 Select a claim and press **Payments**. The top grid is every payment posted

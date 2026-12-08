@@ -306,6 +306,34 @@ when the tag was added. So:
   claim is saved**.
 - If the explanation still describes a problem, the claim still has it.
 
+## Checking all the diagnoses at once
+
+The claim's **ICD10** tab has a small blue **?** button. Click it at any time,
+saved or not, with or without a row selected: it runs every diagnosis check on
+the claim as it stands and shows the result in one window.
+
+- **A diagnosis with a problem** comes under its own heading, with every
+  finding about it below: the name of the tag, then the same sentence the tag
+  itself gives.
+- **When nothing is wrong** it says so in plain words:
+
+  > No problems found.
+  >
+  > Diagnosis codes checked: I10, E78.5.
+  > None of them fails a claim check, and no CMS coverage rule restricts them
+  > for the procedures on this claim.
+  >
+  > A payer can still refuse a claim for reasons these checks do not cover.
+
+- **A diagnosis no procedure line points at** is named: *No procedure line
+  points at: ...*. Such a diagnosis is sent on the claim but justifies no line.
+- **When a CMS list is not loaded** the window says which one, and that those
+  rules were not checked. See **The reference data keeps itself current**
+  below for how the lists get loaded.
+
+The button changes nothing on the claim. It is the quickest way to check a
+diagnosis you have just typed, before saving.
+
 ## Clearing a tag
 
 1. Read the explanation (hover or click the tag).
@@ -348,8 +376,8 @@ what the tag means and what to do about it.
 - **Tags you add by hand are different.** No check removes them. They stay
   until you remove them, and clicking one says it was added by a user.
 - **Some checks need reference data**: the ICD-10 code set, the CMS fee
-  schedule, the NCCI tables, and the denial history. The first three keep
-  themselves current -- AutoTasks downloads each new release from CMS and
+  schedule, the NCCI tables, the CMS diagnosis lists, and the denial history.
+  The first four keep themselves current -- AutoTasks downloads each new release from CMS and
   imports it (see **The reference data keeps itself current** below). The
   denial history is built from your own remittances: each posted remittance
   adds to it, and the administration module's **Update Data Dictionary**
@@ -374,6 +402,8 @@ checked when someone opens and saves them.
 | ICD10 Excludes1 Conflict | Two diagnoses ICD-10-CM says are never coded together |
 | ICD10 Sequence | Diagnoses in an order a "code first" instruction contradicts |
 | ICD10 Not Found | A diagnosis that is not an ICD-10-CM code at all |
+| ICD10 Not On NCD List | A mammogram or bone density line whose diagnoses are not on the CMS coverage list for that study |
+| ICD10 Not Valid As Primary | A line whose only diagnoses are ones Medicare does not accept as the first diagnosis |
 | Modifier 50 Not Allowed | Modifier 50 on a code the fee schedule does not allow it on |
 | Modifier 50, Units Over 1 | Modifier 50 on a line with more than one unit |
 | Modifier 50 With RT/LT | Modifier 50 and RT or LT on the same line |
@@ -384,6 +414,7 @@ checked when someone opens and saves them.
 | Payer Not On Patient | A payer that is not on the patient's insurance record |
 | Insurance DOB Mismatch | A date of birth different from the one the payer reported |
 | Insurance Sex Mismatch | A sex different from the one the payer reported, or none at all |
+| Sex Conflict | A diagnosis or a procedure that belongs to one sex, on a patient recorded as the other |
 | Medicare Part B Inactive | A claim to Medicare Part B for a patient whose last Medicare eligibility says Part B is not active |
 | Denied Before | Codes this payer has refused often and recently, or a diagnosis it refused and never paid |
 | Missing Performing Physician | No performing physician, to a payer that has refused claims sent without one |
@@ -479,6 +510,64 @@ The tag does not stop the claim from being sent. Correct the diagnosis on the
 claim's ICD10 tab and save. The tag is checked each time the claim is saved,
 in the claim window and in MpWeb. Claims saved before this check existed are
 not tagged until they are saved again.
+
+### ICD10 Not On NCD List
+
+For some studies CMS publishes the complete list of diagnoses that justify
+them, in a **National Coverage Determination** (NCD). Medicare refuses a line
+whose diagnosis is not on the list, and Medicare Advantage plans follow the
+same lists. Mp10 holds the lists for these procedures:
+
+| Procedure codes | CMS list |
+|---|---|
+| 77065, 77066, G0279 (diagnostic mammography) | NCD 220.4, the diagnostic part |
+| 77067 (screening mammography) | NCD 220.4, the screening part: the diagnosis must be Z12.31 |
+| 77080, 77081, 77085, 77078, 76977, G0130 (bone density) | NCD 150.3 |
+
+The tag is placed when a line with one of those codes points at diagnoses and
+**none of them** is on the list for that study. A line that points at no
+diagnosis is left to *ICD10 Relation* and *Missing ICD10s*.
+
+Most of the time the diagnosis is right and the **pointer** is wrong. On a
+claim with a mammogram and a bone density study, the mammogram line points at
+the bone diagnosis, or the other way round. The explanation says so when it
+sees it:
+
+> Line 1, 77066 points at M85.89. CMS NCD 220.4 (diagnostic mammography) lists
+> none of its codes. M85.89 is on NCD 150.3, the list for 77080 on line 2:
+> check the line's pointer.
+
+Correct the line's *Diag* pointer, or the diagnosis, and save. For a screening
+mammogram the explanation names the code the line needs: *A screening
+mammogram needs Z12.31*.
+
+The check runs for every payer, each time the claim is saved, in the claim
+window, on claims Mp10 creates automatically, and in MpWeb. **Analyze 837**
+prints the same sentences. It needs the CMS lists loaded (see **The reference
+data keeps itself current**); without them it places no tag.
+
+### ICD10 Not Valid As Primary
+
+Medicare's claim editor keeps a list of diagnoses it does not accept as the
+**first** diagnosis of a service: codes that describe a circumstance or a
+consequence rather than the illness or injury itself, and so are expected
+after another diagnosis. A line that points only at such codes is refused.
+
+The tag is placed when a line points at one or more diagnoses, **every one of
+them** is on that list, and the first is not a Z code. Z codes are left alone:
+many of them are the correct first diagnosis for a screening or a follow-up
+visit.
+
+> Line 1, 72040 points only at M40.12. Medicare's code editor does not accept
+> M40.12 as the first diagnosis. Add or point at the condition that was
+> examined first.
+
+Add the diagnosis for the condition that was examined, or point the line at
+it if it is already on the claim, and save. As soon as the line points at one
+diagnosis that is not on the list, the tag clears.
+
+The check runs for every payer and every procedure, in the same places as
+*ICD10 Not On NCD List*, and needs its CMS list loaded.
 
 ## Modifiers and the CMS fee schedule
 
@@ -613,6 +702,45 @@ eligibility request leaves out the patient's date of birth too.
 When you save, Mp10 asks whether to use the payer's answer. If you answer
 **Yes**, the patient record is updated, because both claims and eligibility
 requests take the sex from there.
+
+### Sex Conflict
+
+A diagnosis or a procedure on the claim belongs to one sex, and the patient's
+record says the other. Payers refuse these outright. The check compares the
+patient's record with the codes on the claim, so it needs no eligibility
+response:
+
+- **A diagnosis.** A line points at a diagnosis that CMS lists as female-only
+  (3,431 codes) or male-only (529 codes).
+- **A procedure.** The line's procedure code belongs to one sex, whatever
+  diagnosis it points at, and even when it points at none:
+
+| Procedure codes | Belongs to |
+|---|---|
+| 54000-55899 (male genital system) | Male |
+| 56405-58999 (female genital system) | Female |
+| 59000-59899 (maternity care) | Female |
+| 76801-76828, 76830, 76831 (obstetric or transvaginal ultrasound) | Female |
+| 77067, 77063 (screening mammography) | Female |
+
+> Line 1, 76856 points at N83.201, a female-only diagnosis, and the patient is
+> recorded as male. Check the patient's sex and the diagnosis.
+
+> Line 1, 77067 is a female-only procedure (screening mammography), and the
+> patient is recorded as male. Check the patient's sex and the procedure.
+
+Nearly always the **patient's record** is what is wrong. Double-click the
+*MedRec* column to open the patient, correct the sex, and save the claim
+again. Otherwise the diagnosis or the procedure was entered on the wrong
+patient.
+
+This is not the same check as *Insurance Sex Mismatch*, which compares the
+patient's record with what the payer reported. On save Mp10 asks that question
+first; if you accept the payer's answer, *Sex Conflict* is judged with the
+corrected sex. A patient whose record has no sex is left to *Insurance Sex
+Mismatch*.
+
+The diagnosis half needs the CMS lists loaded; the procedure half does not.
 
 ### Medicare Part B Inactive
 
@@ -857,6 +985,22 @@ writes a report of every code that changed next to the downloaded files.
 Nobody has to remember a quarter or a year again; the MpAdmin import menus
 remain for loading a file by hand.
 
+The **CMS diagnosis lists** behind *ICD10 Not On NCD List*, *ICD10 Not Valid
+As Primary* and *Sex Conflict* are kept the same way, and are loaded for the
+first time by the administration module itself: **Update Data Dictionary**
+downloads them from CMS at its end whenever one of them is empty, and says
+what it loaded. If the CMS website cannot be reached at that moment,
+AutoTasks loads them at its next nightly check, and **File → Code Sets →
+Download CMS Diagnosis Lists from CMS** loads them on request. After that
+AutoTasks picks up each revision CMS publishes: the coverage lists a few
+times a year, the Medicare list every autumn.
+
+CMS rearranges its web pages from time to time. If a page AutoTasks reads
+stops answering for a week, or no longer shows what it used to, AutoTasks
+says so in the same e-mail instead of quietly finding "nothing new". The
+lists already loaded stay in use, and a newer one can be loaded by hand from
+the same menu. The AutoTasks guide lists these warnings.
+
 After any check that imported, downloaded or failed something, AutoTasks
 sends an **email** saying exactly what it did -- a new ICD-10 year arriving
 included. A quiet check, when CMS has published nothing new, never sends
@@ -891,6 +1035,7 @@ nothing when the claim is right. Where a site can turn one off or narrow it:
 | Missing Performing Physician | **BILLING / DENIAL-PERFPHYS-CODES** empty switches it off; DENIAL-MIN-COUNT and DENIAL-MONTHS set how many refusals it takes |
 | Prior Auth Missing | Only what your **Prior Auth Rules** table says: no rows, no tag |
 | Physical Status Missing | No switch. It only speaks for a payer whose anesthesia lines carry P1-P6 at least 20% of the time |
+| ICD10 Not On NCD List, ICD10 Not Valid As Primary, Sex Conflict | No switch. Each needs its CMS list loaded: where a list is not loaded that check places no tag, and the **?** button on the ICD10 tab says which list is missing. The procedure half of Sex Conflict needs no list |
 | Medicare Part B Inactive | **BILLING / MEDICARE-PARTB-PAYERIDS** names the Medicare Part B payer ids (default 00973); empty switches it off. It only speaks when a Medicare eligibility response exists |
 | Everything else | Always on. The DOB and sex checks only speak when an eligibility response exists to compare against |
 
@@ -1034,6 +1179,7 @@ access to it.
 | You see | Do this |
 |---|---|
 | Claims with error tags above zero | Click the line, double-click each claim, hover or click each tag, correct, save |
+| A diagnosis you are not sure about | On the claim's ICD10 tab, click the blue **?**: it checks every diagnosis on the claim |
 | Unbilled encounters above zero | Click the line; bill the visits that happened, inactivate the no-shows |
 | Old "Oldest unbilled since" date | Work that encounter first: its filing deadline is closest |
 | Rejected claims above zero | Click the line, read the reason, double-click to correct and resubmit |

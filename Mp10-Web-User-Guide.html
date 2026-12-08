@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-05" />
+  <meta name="dcterms.date" content="2026-12-08" />
   <title>Mp10 Web — User Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">Finding patients, working encounters, and everything
 the browser can do</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">05 December 2026</p>
+<p class="date">08 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -185,6 +185,7 @@ column</a></li>
 column</a></li>
 <li><a href="#what-you-can-do-with-a-claim" id="toc-what-you-can-do-with-a-claim">What you can do with a
 claim</a></li>
+<li><a href="#tags" id="toc-tags">Tags</a></li>
 <li><a href="#payments" id="toc-payments">Payments</a></li>
 </ul></li>
 <li><a href="#remittances" id="toc-remittances">Remittances</a>
@@ -761,6 +762,116 @@ the four money columns) additionally need the AdjustmentAuthUsers group.
 That group grants only the adjustment permission, so an operator who
 posts adjustments needs BillingUsers as well — AdjustmentAuthUsers on
 its own does not open the Claims page.</p>
+<h3 id="tags">Tags</h3>
+<p>A tag is a short label on a claim. Most are raised by a
+<strong>check</strong> that read the claim and found something a payer
+is likely to refuse: a diagnosis that does not match the side billed,
+two procedures CMS does not pay together, a diagnosis that is not on the
+CMS coverage list for the procedure. The rest are labels your own staff
+put on a claim from the desktop.</p>
+<p><strong>When the checks run.</strong> Each time a claim is saved
+here, whether it is a new one raised from an encounter or an existing
+one you edited, the checks run on what was just stored and bring the
+claim’s tags up to date: a tag whose problem is gone comes off, and a
+new finding adds its tag. Diagnoses belong to the encounter, so changing
+them re-checks the encounter’s other claims too. The desktop runs these
+checks under the same tag names, so a claim tagged there shows its tags
+here and the other way round. <strong>A tag never stops a save.</strong>
+It is a note to look at the claim before the payer does.</p>
+<p><strong>On a claim.</strong> Open a claim that carries tags and a
+<strong>Tags</strong> row appears under the tab buttons. A tag a check
+raised is amber; one a person added is grey.</p>
+<ul>
+<li><strong>Hover</strong> over a tag to read its first finding.</li>
+<li><strong>Click</strong> it to open a panel with every finding: which
+line, which procedure and which diagnosis the check objects to, and why.
+<strong>Close</strong>, or a second click on the tag, puts the panel
+away.</li>
+</ul>
+<p>Two answers in that panel are worth knowing:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>The panel says</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The check behind this tag finds nothing on the claim as it is now;
+the tag clears the next time the claim is saved.</td>
+<td>The problem was fixed after the tag was set, for instance the
+patient’s record was corrected. Save the claim and the tag goes.</td>
+</tr>
+<tr>
+<td>Added by hand; no automatic check stands behind this tag.</td>
+<td>A person put it there. The panel adds who last saved the claim’s
+tags and when. These are added and removed on the desktop, not
+here.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Auto-created - review</strong> marks a claim the system
+raised by itself. If you may edit claims, it has a small
+<strong>x</strong> beside it: select it once you have checked the claim,
+and the tag shows struck through until you <strong>Save</strong>, which
+removes it. Removing it is how you say the claim has been looked at.
+<strong>undo</strong> keeps it.</p>
+<p><strong>Before you save.</strong> One check answers while you are
+still typing. When a line’s RT, LT or 50 modifier disagrees with the
+diagnosis it points at, an amber notice under the tab buttons names the
+lines and says which tag saving will set. You can still save. The other
+checks answer once the claim is saved.</p>
+<p><strong>Finding tagged claims.</strong> On the Claims page, the list
+beside the dates filters by tag:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All claims</td>
+<td>no tag filter</td>
+</tr>
+<tr>
+<td>Any tag</td>
+<td>every claim that carries a tag</td>
+</tr>
+<tr>
+<td>Any tag a check raises</td>
+<td>only claims a check has flagged, leaving out the ones that carry
+nothing but your site’s own tags</td>
+</tr>
+<tr>
+<td>a tag’s name</td>
+<td>claims carrying that tag, listed under <strong>Raised by a
+check</strong> or <strong>The site’s own tags</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The choice works together with the dates and the other filters, and
+it is remembered with them.</p>
+<p><strong>What each tag means.</strong> The <em>Mp10 Dashboard — User’s
+Guide</em> lists every check with its rule, the sentence it writes and
+what to do about it. Three of them compare the claim with lists CMS
+publishes: <code>ICD10 Not On NCD List</code>,
+<code>ICD10 Not Valid As Primary</code> and <code>Sex Conflict</code>.
+They can judge a diagnosis only once those lists are loaded in your
+database, which the <em>Mp10 AutoTasks — Administrator’s Guide</em>
+describes. The desktop claim window also has a <strong>?</strong> button
+that checks every diagnosis at once; here, clicking the tag gives the
+same findings.</p>
 <h3 id="payments">Payments</h3>
 <p>Select a claim and press <strong>Payments</strong>. The top grid is
 every payment posted to the claim, newest first, with a total under each

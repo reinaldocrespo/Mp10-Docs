@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-05" />
+  <meta name="dcterms.date" content="2026-12-08" />
   <title>Mp10 Patients, Billing and Payments — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -149,7 +149,7 @@ Guide</h1>
 <p class="subtitle">From the patient at the front desk to the payment on
 the claim</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">05 December 2026</p>
+<p class="date">08 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -2239,6 +2239,11 @@ one.</li>
 order.</li>
 <li><strong>Run Analizer</strong> checks every code on the claim (see
 <em>Run Analizer</em> below).</li>
+<li>The blue <strong>?</strong> button checks every diagnosis on the
+claim against the claim checks and the CMS coverage lists, and shows
+what it finds in one window. No row has to be selected, and the claim
+does not have to be saved first. When nothing is wrong it says <em>No
+problems found</em>. It changes nothing.</li>
 </ul>
 <p>The diagnoses belong to the <strong>encounter</strong>, not to one
 claim: if an encounter has more than one claim, they share the list. Up
@@ -2955,7 +2960,10 @@ claims before sending</h2>
 837</strong> in the side panel. Mp10 reviews them all and prints a list
 of warnings: missing or invalid codes, duplicate diagnoses, codes that
 need a seventh character or a side, missing place of service, the tags
-each claim carries. Nothing is changed or sent.</p>
+each claim carries, and what the CMS diagnosis lists say about each line
+(the same sentences as the <em>ICD10 Not On NCD List</em>, <em>ICD10 Not
+Valid As Primary</em> and <em>Sex Conflict</em> tags). Nothing is
+changed or sent.</p>
 <h1 id="coding-the-encounter-in-patients10-institutional">Coding the
 encounter in Patients10 (institutional)</h1>
 <p>In a hospital or facility the codes are usually set by the record
@@ -3372,6 +3380,23 @@ claim has none and this payer has refused claims sent without one.</p>
 <p><strong>Prior Auth Missing</strong> does not learn anything: it
 follows the <strong>Prior Auth Rules</strong> table your supervisors
 keep. See the chapter <em>Prior authorizations</em>.</p>
+<p>Three tags come from lists that CMS publishes, and say in one
+sentence which line and which code they are about:</p>
+<ul>
+<li><strong>ICD10 Not On NCD List</strong> — a mammogram or bone density
+line points at diagnoses that are not on the CMS coverage list for that
+study. Usually the line points at the wrong diagnosis; the explanation
+names the line it belongs to.</li>
+<li><strong>ICD10 Not Valid As Primary</strong> — a line points only at
+diagnoses Medicare does not accept as the first diagnosis. Add or point
+at the condition that was examined.</li>
+<li><strong>Sex Conflict</strong> — a diagnosis or a procedure belongs
+to one sex and the patient is recorded as the other. Check the patient’s
+record first.</li>
+</ul>
+<p>The Dashboard guide, chapter <em>The claim checks</em>, describes
+each one. To check a claim’s diagnoses without saving, click the blue
+<strong>?</strong> on the ICD10 tab.</p>
 <p><strong>POA Missing</strong> (institutional) is placed on an
 inpatient claim when a diagnosis of the encounter has no POA answer.
 Answer it on the encounter’s Coding screen and save the claim again. See
@@ -5286,6 +5311,10 @@ reordering</td>
 <td>Hover it; click for the full explanation</td>
 </tr>
 <tr>
+<td>Check a claim’s diagnoses</td>
+<td>ICD10 tab → the blue <strong>?</strong> button</td>
+</tr>
+<tr>
 <td>Say a payer wants a prior auth</td>
 <td>Tables → Prior Auth Rules → New → payer, codes, start date →
 Save</td>
@@ -5320,6 +5349,11 @@ Actions menu)</td>
 <td>Load the ICD-10-PCS codes</td>
 <td>MpAdmin10 → File → Code Sets → Download ICD-10-PCS Procedure Codes
 from CMS</td>
+</tr>
+<tr>
+<td>Load the CMS diagnosis lists</td>
+<td>Update Data Dictionary does it. By hand: Admin10 → File → Code Sets
+→ Download CMS Diagnosis Lists from CMS</td>
 </tr>
 <tr>
 <td>Send</td>

@@ -1872,11 +1872,13 @@ reference data that CMS publishes:
 
 - the **Medicare Physician Fee Schedule** (the modifier-50 checks), updated
   every quarter,
-- the **NCCI tables** (code pairs and unit limits), updated every quarter, and
+- the **NCCI tables** (code pairs and unit limits), updated every quarter,
 - the **ICD-10-CM code set** (every diagnosis check), updated every October
-  1st, with a smaller update on April 1st in the years CMS publishes one.
+  1st, with a smaller update on April 1st in the years CMS publishes one, and
+- the **CMS diagnosis lists** (the *ICD10 Not On NCD List*, *ICD10 Not Valid
+  As Primary* and *Sex Conflict* checks), revised a few times a year.
 
-AutoTasks keeps all three current on its own. Once a night it looks at the CMS
+AutoTasks keeps all four current on its own. Once a night it looks at the CMS
 website; when a new quarter, a new ICD-10 year or an April update has been
 published, it downloads the files and imports them into your data. Nothing needs to be
 remembered, and the import menus in Admin10 remain available for loading a
@@ -2016,6 +2018,83 @@ writes the same two entries, so AutoTasks does not repeat it.
 One case is not caught: CMS replacing a file without renaming it. Run the
 menu item, which offers to load the release again.
 
+## The CMS diagnosis lists
+
+Three claim checks compare a claim's diagnoses with lists CMS publishes:
+
+| Check | The list | Where CMS publishes it | How often it changes |
+|---|---|---|---|
+| ICD10 Not On NCD List | The diagnoses that justify a mammogram (NCD 220.4) and a bone density study (NCD 150.3) | A spreadsheet with each *change request* that revises a National Coverage Determination | A few times a year |
+| ICD10 Not Valid As Primary | The diagnoses Medicare does not accept as the first diagnosis | The *Medicare Code Editor* definitions that come with each year's inpatient final rule | Once a year: posted in August, in force October 1st |
+| Sex Conflict | Female-only and male-only diagnoses | Version 41.1 of the same definitions, the last one that carried these lists | Not any more |
+
+The Dashboard guide explains each check and what the biller does about its
+tag.
+
+**How the lists are loaded the first time.** The lists live in two tables
+that **Update Data Dictionary** creates (version 11.00). At its end the
+update downloads the three lists from CMS and says what it loaded, so the
+checks work from the first claim. If the computer running the update cannot
+reach the CMS website it says which list failed; AutoTasks then loads it at
+its next nightly check.
+
+**How they stay current.** At each nightly check AutoTasks:
+
+- reads the CMS page that lists the change requests, and loads every one
+  newer than the last it loaded that carries either list;
+- from August on, reads the CMS page that offers the Medicare Code Editor
+  definitions, and loads a newer version when there is one;
+- loads the female-only and male-only lists once, if they are still empty.
+
+A list is always replaced whole, and only by a file that looks right. A file
+with far fewer codes than the list already loaded, or whose layout AutoTasks
+does not recognise, is refused: the loaded list stays, the e-mail says so,
+and AutoTasks tries again the next night.
+
+Two entries under **CMSFETCH** record what is loaded: `NCD_LAST_CR` (the
+newest change request AutoTasks has gone through) and `MCE_VERSION` (the
+version of the Medicare Code Editor list). Other entries there whose names end
+in `_NOTE` or `_SINCE`, and `NCD_ADDR_CR`, record the warnings already mailed.
+All are written by the service; leave them alone.
+
+**By hand.** In **Admin10 → File → Code Sets**:
+
+- **Download CMS Diagnosis Lists from CMS** does what the update does: it
+  downloads and loads every list that is empty. When none is, it offers to
+  download and load them all again.
+- **NCD Diagnosis Lists**, **MCE Unacceptable Principal Dx** and **MCE
+  Sex-Specific Diagnoses** each load a file you downloaded yourself. They are
+  for the day CMS has moved a file and the download cannot find it.
+
+### When CMS changes a page
+
+AutoTasks finds each new file by reading a CMS web page. If CMS rearranges
+that page, nothing fails: AutoTasks would find "nothing new" every night and
+the lists would grow old with nobody the wiser. So the e-mail also carries a
+warning when:
+
+| The warning says | What it means |
+|---|---|
+| A CMS page *has not answered since* a date | The page could not be read seven nights in a row. One bad night is not mentioned |
+| The page of change requests *no longer shows any ICD-10 coding revision* | CMS changed the page's layout or wording |
+| That page *shows no ICD-10 coding revision issued in the last twelve months* | CMS issues several a year, so the page has probably moved or is no longer kept |
+| A change request *has been on the CMS list since* a date *but its file is not at the address AutoTasks expects* | Either CMS published no lists with it, or it now names the files differently. Said once for each change request; two in a row means the address changed |
+| The CMS page *no longer links a final rule Medicare Code Editor file* | CMS changed the page or the file's name |
+| The newest Medicare Code Editor file *is still fiscal year* ... | From November 1st, the page does not offer the file for the year that began October 1st |
+
+Each warning is mailed **at most once a week** and written to the log every
+night, and it stops by itself when the page reads normally again. In every
+case the lists already loaded stay in use, so the claim checks keep working
+with the last good list.
+
+What to do: open the address the warning gives. If CMS has published a newer
+list, download it and load it with the matching **Code Sets** entry above,
+then tell your Mp10 support contact, because the page AutoTasks reads has to
+be updated in the program.
+
+One case cannot be detected: CMS keeping the page as it is and leaving a
+change request off it.
+
 ## Diagnosis suggestions by procedure
 
 The ICD10 tab also suggests the diagnoses most often billed with the claim's
@@ -2096,8 +2175,10 @@ description, procedure code and body part, with no counts.
   weeks — CMS publishes on its own schedule, and no e-mail is sent for it.
 - The downloaded files are under the CMSFETCH_PATH folder.
 - In the Billing module, the dashboard's claim checks that depend on this
-  data (the modifier-50, NCCI and MUE tags) only work where the data has
-  been loaded.
+  data (the modifier-50, NCCI and MUE tags, and the three that use the CMS
+  diagnosis lists) only work where the data has been loaded. For the
+  diagnosis lists, the blue **?** button on a claim's ICD10 tab says when one
+  is not loaded.
 
 # Surgery center (ASC) fee schedule
 
