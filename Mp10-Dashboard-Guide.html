@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-08" />
+  <meta name="dcterms.date" content="2026-12-12" />
   <title>Mp10 Dashboard — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">The cards on the Billing and Patients main windows,
 and what to do about what they show</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">08 December 2026</p>
+<p class="date">12 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -271,6 +271,26 @@ list</a></li>
 <li><a href="#inactivating-a-no-show-encounter" id="toc-inactivating-a-no-show-encounter">Inactivating a no-show
 encounter</a></li>
 </ul></li>
+<li><a href="#unpaid-refusals" id="toc-unpaid-refusals">Unpaid
+refusals</a>
+<ul>
+<li><a href="#what-an-unpaid-refusal-is" id="toc-what-an-unpaid-refusal-is">What an unpaid refusal is</a></li>
+<li><a href="#what-the-list-leaves-out" id="toc-what-the-list-leaves-out">What the list leaves out</a></li>
+<li><a href="#on-the-dashboard" id="toc-on-the-dashboard">On the
+dashboard</a></li>
+<li><a href="#the-list" id="toc-the-list">The list</a>
+<ul>
+<li><a href="#codes-no-longer-on-the-claim" id="toc-codes-no-longer-on-the-claim">Codes no longer on the
+claim</a></li>
+</ul></li>
+<li><a href="#recording-an-outcome" id="toc-recording-an-outcome">Recording an outcome</a>
+<ul>
+<li><a href="#when-a-line-comes-back" id="toc-when-a-line-comes-back">When a line comes back</a></li>
+<li><a href="#outcomes-are-a-permanent-record" id="toc-outcomes-are-a-permanent-record">Outcomes are a permanent
+record</a></li>
+</ul></li>
+<li><a href="#settings" id="toc-settings">Settings</a></li>
+</ul></li>
 <li><a href="#the-patients-dashboard" id="toc-the-patients-dashboard">The Patients dashboard</a>
 <ul>
 <li><a href="#encounters-by-source" id="toc-encounters-by-source">Encounters by Source</a></li>
@@ -308,6 +328,9 @@ places.</li>
 <li><strong>Unbilled encounters</strong> — what they are, why they
 matter, and how to clear the ones that will never be billed because the
 patient did not show up.</li>
+<li><strong>Unpaid refusals</strong> — claim lines a payer refused and
+never paid, often on claims that otherwise read paid, and how to record
+what was done about each one.</li>
 </ul>
 <h1 id="using-the-dashboard">Using the dashboard</h1>
 <h2 id="when-it-appears">When it appears</h2>
@@ -440,6 +463,11 @@ whose most recent status is a rejection, counted by the date the
 rejection was recorded, not by the encounter’s date. A rejection that
 arrives this week on a claim from an older encounter is work to do this
 week, so it is counted. Click the line to open the list.</li>
+<li><strong>Unpaid refusals · $X pending</strong> (amber) — claim lines
+a payer refused on a remittance and has not paid since, often on claims
+that otherwise read paid. Click the line to open the list. See the
+chapter <em>Unpaid refusals</em>. Professional billing (PrBill10)
+only.</li>
 <li><strong>Paid claims</strong> (green).</li>
 <li><strong>Claims with no status · served in the last 90 days</strong>
 — primary claims with no response recorded yet, counted by the claim’s
@@ -1673,6 +1701,278 @@ encounter</strong>, save, and bill it as usual.</li>
 encounter that is merely late in being billed belongs in the list until
 it is billed; marking it inactive would hide revenue the practice is
 owed.</p>
+<h1 id="unpaid-refusals">Unpaid refusals</h1>
+<h2 id="what-an-unpaid-refusal-is">What an unpaid refusal is</h2>
+<p>A payer often refuses <strong>one line</strong> of a claim and pays
+the rest. The remittance (the 835) pays that line nothing and gives
+reason codes: an authorization was missing, the diagnosis does not
+support the procedure, the service is not covered. Once the other lines
+are paid and the remainder is adjusted or charged to the patient, the
+claim reads <em>Fully Paid</em>, and the refused line no longer shows
+anywhere. The <em>rejected claims</em> list does not include it either,
+because that list is about the claim’s last status, and the claim’s last
+status is paid.</p>
+<p>Some of those lines can still be collected: by calling the payer,
+sending a corrected claim, or appealing. Others cannot, and someone
+should decide that on purpose rather than by forgetting about them.</p>
+<p>The <strong>Unpaid refusals</strong> list shows every claim line a
+payer refused on a remittance in the last 12 months that has <strong>not
+been paid since</strong>, either by a later remittance or by a payment
+entered by hand on that procedure code. Each line stays on the list
+until a biller records what was done about it.</p>
+<p>A line is a claim and a 5-character procedure code. Modifiers are
+ignored, because remittances, payments and claim lines often spell them
+differently. As a result, two lines with the same code on one claim (an
+RT and an LT, for example) are one line on the list, and if either is
+paid, the list treats both as paid.</p>
+<p>The list is part of the professional Billing module (PrBill10). It
+appears once your administrator has run the <em>Update Data
+Dictionary</em> step for this version.</p>
+<h2 id="what-the-list-leaves-out">What the list leaves out</h2>
+<p>The list is meant to be finished, not just looked at, so it leaves
+out refusals that need no work:</p>
+<ul>
+<li><strong>Reasons that are not refusals.</strong> Reason codes 1, 2
+and 3 (deductible, coinsurance, copay) are the patient’s share, not a
+refusal. 18 is a duplicate of a claim already sent; work the original.
+22 means another payer is primary; that work is done on the
+complementary claim. 246 is a code reported for information only. A line
+refused for one of these <strong>and</strong> another reason stays on
+the list. Remark codes (those starting with M, N or MA) never take a
+line off the list.</li>
+<li><strong>Lines charged one cent.</strong> Quality-reporting codes are
+billed at $0.01 and come back unpaid by design.</li>
+<li><strong>Claims with nothing left for the insurance.</strong> When
+the claim’s insurance balance is $0.01 or less, its refusals leave the
+list. That balance is worked out the same way as in the ageing report.
+It reaches zero when the amount was assigned to the patient, moved to
+the complementary insurance, adjusted off, or paid under another code. A
+claim charged $0.00 is never treated as settled.</li>
+<li><strong>Refusals older than the window</strong>, 12 months by
+default.</li>
+<li><strong>Lines already answered</strong>, as described under
+<em>Recording an outcome</em>.</li>
+</ul>
+<p>A payment entered by hand on the claim as a whole (with no procedure
+code, or with a code that is not on the claim) does <strong>not</strong>
+clear a refused line. If that payment does settle the refusal, record an
+outcome on the line.</p>
+<h2 id="on-the-dashboard">On the dashboard</h2>
+<p>The Billing card shows a line under the rejected claims:</p>
+<blockquote>
+<p><strong>N unpaid refusals · $X pending · oldest mm/dd/yy</strong></p>
+</blockquote>
+<p><em>Pending</em> is what the payers still owe on those lines (see
+below). <em>Oldest</em> is the check date of the oldest refusal still
+waiting. The line is amber, and clicking it opens the list. At zero it
+is plain and does nothing.</p>
+<p>You see the line if your user can read remittances, payments, claim
+lines, patients and the refusal outcomes. If it is missing and you work
+refusals, ask your administrator.</p>
+<h2 id="the-list">The list</h2>
+<p>The title gives the totals, for example:</p>
+<blockquote>
+<p>Unpaid refusals - 184 lines, $21,980 pending of $23,410 billed (12
+unpriced), 12 reasons - refused in the last 12 months - mark several
+lines to answer them at once</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claim, MedRec, Patient, Service date, Insurance</td>
+<td>The claim, as in the other dashboard lists</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>The refused procedure code. <em>(not on claim)</em> means the code
+is no longer one of the claim’s lines: it was replaced or removed after
+the refusal</td>
+</tr>
+<tr>
+<td>Billed</td>
+<td>The line’s charge on the claim. Blank for a code no longer on the
+claim</td>
+</tr>
+<tr>
+<td>Pending</td>
+<td>What the payer still owes on the line: the claim’s insurance
+balance, up to this line’s charge. The lines of one claim share that
+balance, so together they never add up to more than the claim owes</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>The reason and remark codes from the remittance, with their wording,
+for example <em>[197] Precertification/authorization absent · [M62]
+Missing/incomplete/invalid treatment authorization code</em></td>
+</tr>
+<tr>
+<td>Refused on</td>
+<td>The check date of the remittance that refused the line</td>
+</tr>
+<tr>
+<td>Last outcome</td>
+<td>Empty, or the last outcome recorded, for example <em>Resubmitted
+12/02/2026 by JDOE, follow up 01/01/2027</em>, when the line came
+back</td>
+</tr>
+</tbody>
+</table>
+<p>The rows are sorted by reason, then newest refusal first, so lines
+refused for the same reason sit together. Click a column heading to sort
+by it, and type to search, as in the other lists.</p>
+<ul>
+<li><strong>Double-click</strong> a row to open the claim, or
+double-click the <em>MedRec</em> column to open the patient.</li>
+<li><strong>Refresh</strong> reads the list again;
+<strong>Print…</strong> gives you a paper copy.</li>
+</ul>
+<h3 id="codes-no-longer-on-the-claim">Codes no longer on the claim</h3>
+<p>When a refused code was replaced on the claim (one procedure code
+changed to another) or removed, the line stays on the list marked
+<em>(not on claim)</em>, with no amount. Deleting a refused line from a
+claim is not a decision about it. Answer those lines, usually with
+<em>No action needed</em> and a note naming the code that replaced it,
+or with <em>Written off</em>.</p>
+<h2 id="recording-an-outcome">Recording an outcome</h2>
+<p>When you have worked a line, or decided not to, record what was
+done.</p>
+<ol type="1">
+<li><strong>Mark the line(s).</strong> Click a row to mark it.
+Ctrl-click marks several rows; Shift-click marks a range. Only the
+marked (filled) rows are answered.</li>
+<li>Click <strong>Record outcome…</strong> or press
+<strong>Enter</strong>.</li>
+<li>Pick the <strong>Outcome</strong>, fill in the <strong>Follow up
+on</strong> date when it asks for one, add a <strong>Note</strong>, and
+click <strong>Save</strong>.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Use it when</th>
+<th>The line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resubmitted</td>
+<td>You sent a corrected claim</td>
+<td>Leaves the list until the follow-up date</td>
+</tr>
+<tr>
+<td>Appealed</td>
+<td>You sent an appeal or a reconsideration</td>
+<td>Leaves the list until the follow-up date</td>
+</tr>
+<tr>
+<td>Called payer</td>
+<td>You called and are waiting on the payer</td>
+<td>Leaves the list until the follow-up date</td>
+</tr>
+<tr>
+<td>Written off</td>
+<td>The amount will not be collected</td>
+<td>Leaves the list. A note saying why is required</td>
+</tr>
+<tr>
+<td>Patient responsibility</td>
+<td>The amount is the patient’s to pay</td>
+<td>Leaves the list</td>
+</tr>
+<tr>
+<td>No action needed</td>
+<td>Nothing is owed: replaced code, bundled service, refusal already
+resolved</td>
+<td>Leaves the list</td>
+</tr>
+</tbody>
+</table>
+<p>The follow-up date must be after today. It starts at 30 days from
+today. Notes can be up to 200 characters.</p>
+<p>With <strong>one line</strong> marked, the window also lists that
+line’s earlier outcomes, newest first, with who recorded them. With
+<strong>several lines</strong> marked, the same outcome, follow-up date
+and note go on each of them; each line keeps its own refusal date and
+reason. That is the quick way to answer a batch refused for one
+reason.</p>
+<p>Recording an outcome does not post anything. A write-off is still
+entered as an adjustment through payment entry in the usual way; the
+outcome records the decision and who made it.</p>
+<p>If <strong>Record outcome…</strong> is greyed out, your user can see
+the list but cannot record outcomes; ask your administrator.</p>
+<h3 id="when-a-line-comes-back">When a line comes back</h3>
+<ul>
+<li><strong>The follow-up date arrives</strong> and the line is still
+unpaid: it returns to the list showing its last outcome. Work it again
+and record what happened.</li>
+<li><strong>The payer refuses it again</strong> after your outcome, even
+one that took it off the list for good: it returns at once, because the
+new refusal is a new decision by the payer.</li>
+<li><strong>The payer pays it</strong>: it leaves the list for
+good.</li>
+</ul>
+<h3 id="outcomes-are-a-permanent-record">Outcomes are a permanent
+record</h3>
+<p>Outcomes are never changed or deleted. Billing users can add them,
+not edit or remove them, so the history always shows who decided what,
+and when. The newest outcome is the one that counts.</p>
+<p>To correct a mistaken outcome, tick <strong>Show answered
+lines</strong> beside <em>Record outcome…</em>. The lines an outcome
+took off the list come back in grey, and the title adds how many are
+answered. Mark the line and record the right outcome; it replaces the
+old one, which stays in the history. Untick the box to go back to the
+lines still waiting. The dashboard count never includes answered
+lines.</p>
+<h2 id="settings">Settings</h2>
+<p>Your administrator can change three settings in the System Registry,
+section <strong>BILLING</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REFUSAL-SKIP-REASONS</td>
+<td>1,2,3,18,22,246</td>
+<td>Reason codes that need no work</td>
+</tr>
+<tr>
+<td>REFUSAL-MONTHS</td>
+<td>12</td>
+<td>How far back refusals are listed, by check date</td>
+</tr>
+<tr>
+<td>REFUSAL-FOLLOWUP-DAYS</td>
+<td>30</td>
+<td>The starting follow-up date for in-progress outcomes</td>
+</tr>
+</tbody>
+</table>
 <h1 id="the-patients-dashboard">The Patients dashboard</h1>
 <p>Patients10 shows a dashboard for admissions and the record room. All
 counts cover <strong>active encounters in the last 90 days</strong>
@@ -1750,6 +2050,16 @@ no-shows</td>
 <td>Rejected claims above zero</td>
 <td>Click the line, read the reason, double-click to correct and
 resubmit</td>
+</tr>
+<tr>
+<td>Unpaid refusals above zero</td>
+<td>Click the line, work each refusal (call, correct, appeal), then mark
+it and record the outcome</td>
+</tr>
+<tr>
+<td>An outcome recorded by mistake</td>
+<td>Tick <strong>Show answered lines</strong>, mark the grey line,
+record the right outcome</td>
 </tr>
 <tr>
 <td>Claims with no status above zero</td>

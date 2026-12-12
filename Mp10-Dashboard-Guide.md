@@ -39,6 +39,9 @@ Two parts deserve particular attention, and each has its own chapter:
   check and the tag it places.
 - **Unbilled encounters** — what they are, why they matter, and how to clear the
   ones that will never be billed because the patient did not show up.
+- **Unpaid refusals** — claim lines a payer refused and never paid, often on
+  claims that otherwise read paid, and how to record what was done about
+  each one.
 
 # Using the dashboard
 
@@ -161,6 +164,10 @@ This card covers the **last 90 days** of active encounters:
   by the encounter's date. A rejection that arrives this week on a claim from
   an older encounter is work to do this week, so it is counted. Click the line
   to open the list.
+- **Unpaid refusals · $X pending** (amber) — claim lines a payer refused on
+  a remittance and has not paid since, often on claims that otherwise read
+  paid. Click the line to open the list. See the chapter *Unpaid refusals*.
+  Professional billing (PrBill10) only.
 - **Paid claims** (green).
 - **Claims with no status · served in the last 90 days** — primary claims
   with no response recorded yet, counted by the claim's own date of service
@@ -1124,6 +1131,182 @@ Inactivate only encounters that genuinely will not be billed. An encounter that
 is merely late in being billed belongs in the list until it is billed; marking
 it inactive would hide revenue the practice is owed.
 
+# Unpaid refusals
+
+## What an unpaid refusal is
+
+A payer often refuses **one line** of a claim and pays the rest. The
+remittance (the 835) pays that line nothing and gives reason codes: an
+authorization was missing, the diagnosis does not support the procedure, the
+service is not covered. Once the other lines are paid and the remainder is
+adjusted or charged to the patient, the claim reads *Fully Paid*, and the
+refused line no longer shows anywhere. The *rejected claims* list does not
+include it either, because that list is about the claim's last status, and
+the claim's last status is paid.
+
+Some of those lines can still be collected: by calling the payer, sending a
+corrected claim, or appealing. Others cannot, and someone should decide that
+on purpose rather than by forgetting about them.
+
+The **Unpaid refusals** list shows every claim line a payer refused on a
+remittance in the last 12 months that has **not been paid since**, either by
+a later remittance or by a payment entered by hand on that procedure code.
+Each line stays on the list until a biller records what was done about it.
+
+A line is a claim and a 5-character procedure code. Modifiers are ignored,
+because remittances, payments and claim lines often spell them differently.
+As a result, two lines with the same code on one claim (an RT and an LT, for
+example) are one line on the list, and if either is paid, the list treats
+both as paid.
+
+The list is part of the professional Billing module (PrBill10). It appears
+once your administrator has run the *Update Data Dictionary* step for this
+version.
+
+## What the list leaves out
+
+The list is meant to be finished, not just looked at, so it leaves out
+refusals that need no work:
+
+- **Reasons that are not refusals.** Reason codes 1, 2 and 3 (deductible,
+  coinsurance, copay) are the patient's share, not a refusal. 18 is a
+  duplicate of a claim already sent; work the original. 22 means another
+  payer is primary; that work is done on the complementary claim. 246 is a
+  code reported for information only. A line refused for one of these **and**
+  another reason stays on the list. Remark codes (those starting with M, N or
+  MA) never take a line off the list.
+- **Lines charged one cent.** Quality-reporting codes are billed at $0.01 and
+  come back unpaid by design.
+- **Claims with nothing left for the insurance.** When the claim's insurance
+  balance is $0.01 or less, its refusals leave the list. That balance is
+  worked out the same way as in the ageing report. It reaches zero when the
+  amount was assigned to the patient, moved to the complementary insurance,
+  adjusted off, or paid under another code. A claim charged $0.00 is never
+  treated as settled.
+- **Refusals older than the window**, 12 months by default.
+- **Lines already answered**, as described under *Recording an outcome*.
+
+A payment entered by hand on the claim as a whole (with no procedure code, or
+with a code that is not on the claim) does **not** clear a refused line. If
+that payment does settle the refusal, record an outcome on the line.
+
+## On the dashboard
+
+The Billing card shows a line under the rejected claims:
+
+> **N unpaid refusals · $X pending · oldest mm/dd/yy**
+
+*Pending* is what the payers still owe on those lines (see below). *Oldest* is
+the check date of the oldest refusal still waiting. The line is amber, and
+clicking it opens the list. At zero it is plain and does nothing.
+
+You see the line if your user can read remittances, payments, claim lines,
+patients and the refusal outcomes. If it is missing and you work refusals,
+ask your administrator.
+
+## The list
+
+The title gives the totals, for example:
+
+> Unpaid refusals - 184 lines, $21,980 pending of $23,410 billed (12
+> unpriced), 12 reasons - refused in the last 12 months - mark several lines
+> to answer them at once
+
+| Column | What it shows |
+|---|---|
+| Claim, MedRec, Patient, Service date, Insurance | The claim, as in the other dashboard lists |
+| Code | The refused procedure code. *(not on claim)* means the code is no longer one of the claim's lines: it was replaced or removed after the refusal |
+| Billed | The line's charge on the claim. Blank for a code no longer on the claim |
+| Pending | What the payer still owes on the line: the claim's insurance balance, up to this line's charge. The lines of one claim share that balance, so together they never add up to more than the claim owes |
+| Reason | The reason and remark codes from the remittance, with their wording, for example *[197] Precertification/authorization absent · [M62] Missing/incomplete/invalid treatment authorization code* |
+| Refused on | The check date of the remittance that refused the line |
+| Last outcome | Empty, or the last outcome recorded, for example *Resubmitted 12/02/2026 by JDOE, follow up 01/01/2027*, when the line came back |
+
+The rows are sorted by reason, then newest refusal first, so lines refused
+for the same reason sit together. Click a column heading to sort by it,
+and type to search, as in the other lists.
+
+- **Double-click** a row to open the claim, or double-click the *MedRec*
+  column to open the patient.
+- **Refresh** reads the list again; **Print...** gives you a paper copy.
+
+### Codes no longer on the claim
+
+When a refused code was replaced on the claim (one procedure code changed to
+another) or removed, the line stays on the list marked *(not on claim)*,
+with no amount. Deleting a refused line from a claim is not a decision about
+it. Answer those lines, usually with *No action needed* and a note naming
+the code that replaced it, or with *Written off*.
+
+## Recording an outcome
+
+When you have worked a line, or decided not to, record what was done.
+
+1. **Mark the line(s).** Click a row to mark it. Ctrl-click marks several
+   rows; Shift-click marks a range. Only the marked (filled) rows are
+   answered.
+2. Click **Record outcome...** or press **Enter**.
+3. Pick the **Outcome**, fill in the **Follow up on** date when it asks for
+   one, add a **Note**, and click **Save**.
+
+| Outcome | Use it when | The line |
+|---|---|---|
+| Resubmitted | You sent a corrected claim | Leaves the list until the follow-up date |
+| Appealed | You sent an appeal or a reconsideration | Leaves the list until the follow-up date |
+| Called payer | You called and are waiting on the payer | Leaves the list until the follow-up date |
+| Written off | The amount will not be collected | Leaves the list. A note saying why is required |
+| Patient responsibility | The amount is the patient's to pay | Leaves the list |
+| No action needed | Nothing is owed: replaced code, bundled service, refusal already resolved | Leaves the list |
+
+The follow-up date must be after today. It starts at 30 days from today.
+Notes can be up to 200 characters.
+
+With **one line** marked, the window also lists that line's earlier
+outcomes, newest first, with who recorded them. With **several lines**
+marked, the same outcome, follow-up date and note go on each of them; each
+line keeps its own refusal date and reason. That is the quick way to answer
+a batch refused for one reason.
+
+Recording an outcome does not post anything. A write-off is still entered as
+an adjustment through payment entry in the usual way; the outcome records the
+decision and who made it.
+
+If **Record outcome...** is greyed out, your user can see the list but cannot
+record outcomes; ask your administrator.
+
+### When a line comes back
+
+- **The follow-up date arrives** and the line is still unpaid: it returns to
+  the list showing its last outcome. Work it again and record what happened.
+- **The payer refuses it again** after your outcome, even one that took it
+  off the list for good: it returns at once, because the new refusal is a new
+  decision by the payer.
+- **The payer pays it**: it leaves the list for good.
+
+### Outcomes are a permanent record
+
+Outcomes are never changed or deleted. Billing users can add them, not edit or
+remove them, so the history always shows who decided what, and when. The
+newest outcome is the one that counts.
+
+To correct a mistaken outcome, tick **Show answered lines** beside *Record
+outcome...*. The lines an outcome took off the list come back in grey, and
+the title adds how many are answered. Mark the line and record the right
+outcome; it replaces the old one, which stays in the history. Untick the box
+to go back to the lines still waiting. The dashboard count never includes
+answered lines.
+
+## Settings
+
+Your administrator can change three settings in the System Registry, section
+**BILLING**:
+
+| Entry | Default | Meaning |
+|---|---|---|
+| REFUSAL-SKIP-REASONS | 1,2,3,18,22,246 | Reason codes that need no work |
+| REFUSAL-MONTHS | 12 | How far back refusals are listed, by check date |
+| REFUSAL-FOLLOWUP-DAYS | 30 | The starting follow-up date for in-progress outcomes |
+
 # The Patients dashboard
 
 Patients10 shows a dashboard for admissions and the record room. All counts
@@ -1183,6 +1366,8 @@ access to it.
 | Unbilled encounters above zero | Click the line; bill the visits that happened, inactivate the no-shows |
 | Old "Oldest unbilled since" date | Work that encounter first: its filing deadline is closest |
 | Rejected claims above zero | Click the line, read the reason, double-click to correct and resubmit |
+| Unpaid refusals above zero | Click the line, work each refusal (call, correct, appeal), then mark it and record the outcome |
+| An outcome recorded by mistake | Tick **Show answered lines**, mark the grey line, record the right outcome |
 | Claims with no status above zero | Click the line; check the oldest first, and resubmit any claim the payer never received |
 | Possible duplicate patients | Click the line and review the records with whoever maintains patient records |
 | Unsigned encounters | Collect the signature before the claim goes out |
