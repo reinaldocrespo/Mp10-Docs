@@ -32,6 +32,8 @@ every day:
 - asking insurers whether a patient's **coverage is active**,
 - texting patients an **appointment reminder** with a link to confirm or cancel,
 - texting patients a **birthday greeting**, if you switch it on,
+- e-mailing a **weekly status** of the practice to the people who run it, if
+  you switch it on,
 - keeping a **modality worklist** in step with the schedule, so imaging
   equipment can be told who its next patient is,
 - keeping the **CMS reference data** behind the claim checks current — the
@@ -826,6 +828,232 @@ than losing a report nobody has seen yet.
 Everything this feature does — including whether each message actually got
 out — is written to `AutoTasks.out`, the same log backup notices use. If an
 error happened and no e-mail followed, that is the first place to look.
+
+# Weekly status e-mail
+
+Once a week AutoTasks can e-mail a short status of the practice to the people
+who run it — an owner, an administrator, an outside billing manager — who may
+never sign in to Mp10. It puts the dashboard's backlogs, the health of the
+server and what each biller did about refused lines in front of them. Each
+backlog shows how much it changed since the last e-mail, so one that is getting
+worse stands out.
+
+It is switched off until you give it at least one address.
+
+## What it contains
+
+Six sections, in this order:
+
+1. **Needs attention** — the dashboard's backlogs as of sending: encounters
+   with no patient signature, unbilled encounters, rejected claims not yet
+   worked, claims with no status, claims with error tags, auto-created claims
+   nobody has reviewed (all users, with the count per creator), unpaid refusals
+   with the dollars pending, and possible duplicate patients. Each shows its
+   oldest date where the dashboard shows one, and the change since the last
+   e-mail that was sent.
+
+   Unbilled encounters, rejected claims and claims with no status each have a
+   second line, **91 to 180 days ago**: the same count for the 90 days before
+   the dashboard's 90. The dashboard stops at 90 days; this line shows what
+   has passed out of its view, which is also what is closest to a payer's
+   filing limit.
+2. **Accounts receivable** — what is owed to the practice as of the end of
+   the week, in dollars, by the age of the claim: 0-30, 31-60, 61-90, 91-180
+   and over 180 days, with insurance and patient balances apart, a total, and
+   the change in each row since the last e-mail. Claims that owe nothing are
+   not included. See
+   [The accounts receivable figures](#the-accounts-receivable-figures).
+3. **Last week** — encounters (in all and per site), orders placed and claims
+   created in the Monday-to-Sunday week, beside the average of the 12 weeks
+   before it.
+4. **Last 12 months** — the billing dashboard's two bar charts: what was
+   billed and what was collected, month by month, and the encounters per
+   month. Billed is by date of service and collected by payment date, as on
+   the dashboard. The figure for each month is printed under its bars. The
+   last month is the month so far, so its bars are short until the month
+   ends.
+5. **Refusal work per biller** — for last week and for the last 4 weeks, the
+   outcomes each biller recorded on unpaid refusals: resubmitted, appealed,
+   called payer, written off (with the dollars), patient responsibility, no
+   action needed.
+6. **System health** — the last backup, the HL7 interface and the modality
+   worklist where the site has them, and what was received last week:
+   remittance files and lines, claim statuses, eligibility responses. The
+   backup line reads as the dashboard's AutoTasks line does: the time of the
+   newest backup zip (or of AutoTasks' backup notice, when that is newer or
+   says the backup FAILED) and how many zips are kept. A backup more than two
+   calendar days older than the e-mail does not read OK: the line turns red
+   and reads *STALE, last OK*, with the time and how many days ago it was. A
+   backup that FAILED is in red too. The HL7 line
+   says whether the HL7 listener is running only where the listener reports
+   itself; otherwise it shows the last message and the messages waiting. An
+   HL7 listener that is *NOT running* and a modality worklist that is *DOWN*
+   are in red as well.
+
+The figures are read the way the dashboard reads them, so the e-mail and the
+dashboard agree when they are read at the same time. A figure that cannot be
+read says *could not be read*; the rest of the e-mail still goes.
+
+**It carries no patient information**: counts, dollars, dates and staff user
+names only — no patient names, record numbers, claim numbers or procedure
+codes. The people it goes to may be outside the practice, and the mail crosses
+the internet. Staff user names do appear: beside the auto-created claims, and
+in section 5.
+
+The subject reads `[Site name] Mp10 weekly status, 12/07/2026 - 12/13/2026`,
+with the same name in brackets as AutoTasks' other notices (`AUTOTASKS` /
+`SITE_NAME`, or the server's name when that is blank). The footer names the
+server and the database it came from.
+
+On an institutional installation (MpBill10) the e-mail has no unpaid refusals
+line and no section 5.
+
+### The accounts receivable figures
+
+Each claim's balances are figured the way the **Ageing of Accounts** report
+figures them when it is run *as of* a date: every insurance, a claim's age
+counted from the day the claim was created, payments and adjustments counted
+up to the as-of date. The e-mail
+uses the Sunday the week ended as that date, so a balance paid on Monday
+morning is still in Monday's e-mail.
+
+- **Insurance** is the charge less the patient's share, the insurance payments,
+  the insurance adjustments and the co-insurance assigned. **Patient** is the
+  patient's share less the patient's payments and adjustments (on an
+  institutional installation, also less the patient payments carried over
+  from the earlier version of the program).
+- **Claims that owe nothing are not included**, exactly as the report leaves
+  them out with *Do not include Negatives* ticked. A claim is counted when
+  its insurance balance or its patient balance is above zero, and then both
+  of its balances are counted. So a claim that is overpaid on both sides, or
+  paid in full, is left out; a claim that owes on the insurance side and is
+  overpaid on the patient side counts both, and the overpayment reduces the
+  patient column. The e-mail says so under the section's heading.
+- The five rows are the report's columns added together: 30, 60, 90, then
+  120 + 180, then 270 + 365 + Over 365. They follow the report's edges, which
+  run one day past the name: its 30 column holds claims up to 31 days old, so
+  *0-30 days* does too, and *Over 180 days* starts at 182.
+- To compare with the report, run the *Ageing of Accounts* report by
+  creation date with *Do not include Negatives* ticked. The figures are the
+  same for the same date. The report is run as of the end of a month and the
+  e-mail as of a Sunday, so the two agree to the cent only when that Sunday
+  is the last day of the month; on any other week the e-mail is a few days
+  ahead of or behind the printed report.
+- **Change** compares each row's total with the last e-mail that was sent. Money
+  moves down the table as claims get older, so a row can grow with nothing new
+  billed.
+
+This is the slowest part of the e-mail: it reads every claim and every payment
+on file. On a database with several hundred thousand claims the e-mail takes
+about a minute to prepare instead of a few seconds, once a week, and AutoTasks
+does nothing else during that minute.
+
+## The settings
+
+| Section | Entry | Example | Default | What it means |
+|---|---|---|---|---|
+| `AUTOREPORTS` | `STATUS_REPORT_EMAILS` | `manager@example.com` | *(blank)* | Who gets it: one or more addresses, separated by commas, semicolons, spaces or line breaks. An entry that is not an e-mail address is left out. Blank = off. **This is what switches it on** |
+| `AUTOREPORTS` | `STATUS_REPORT_DAY` | `2` | `2` | The day of the week it is sent: 1 Sunday, 2 Monday, 3 Tuesday, 4 Wednesday, 5 Thursday, 6 Friday, 7 Saturday |
+| `AUTOREPORTS` | `STATUS_REPORT_TIME` | `07:00` | `07:00` | The time of day (24-hour, `7:00` or `07:00`) from which it is sent on that day, by the clock of the computer AutoTasks runs on |
+
+The entries appear in the settings list the first time AutoTasks runs after the
+update; you do not have to create them. A change is picked up on AutoTasks'
+next cycle. A day or time AutoTasks does not understand is replaced with the
+default (Monday, 07:00); while the e-mail is switched on, `AutoTasks.out` says
+so once a day.
+
+## When it is sent
+
+Once a week, on the set day, at the first AutoTasks cycle at or after the set
+time. It reports the Monday-to-Sunday week that ended before that day: sent on
+Monday 12/14/2026, it covers 12/07/2026 to 12/13/2026. With day `1` (Sunday)
+the week that includes the send day has not ended yet, so the e-mail covers the
+week that ended a full week earlier: sent on Sunday 12/20/2026, it still covers
+12/07/2026 to 12/13/2026.
+
+If sending fails — the mail server cannot be reached, or refuses the password —
+AutoTasks tries again on a later cycle, at least 30 minutes after the last try:
+**3 tries in all, on the same day only**. After the third failure it stops for
+that week, the error is in `AutoTasks.out`, and a message for the developers is
+recorded with the error reports (and e-mailed with them, when *Automatic error
+report e-mails* are switched on). With no outgoing mail server set up, each try
+fails at once with *no outgoing mail server is configured*. If AutoTasks cannot
+read or write its weekly record in the database, it sends nothing, tries again
+30 minutes later, and records the same kind of message for the developers.
+
+A late send time leaves fewer tries: with `23:30`, only the 23:30 try fits
+before midnight. A week whose tries were used up is **not** sent later, even
+after the cause is fixed. To check the mail once the cause is fixed — or after
+any change to the `eMail` settings — send yourself a sample (see
+[Sending one sample](#sending-one-sample)).
+
+**A missed day is skipped.** If AutoTasks was not running on the day, or every
+try failed, that week's e-mail is not sent late. The next one compares its
+figures with the last e-mail that was actually sent, and says which week that
+was.
+
+AutoTasks keeps one record per week in the database, with the tries and when
+the e-mail went out, so a restart picks up where it left off instead of
+starting the week again. A copy of each e-mail is kept as an HTML file in the
+`weekly-status` folder beside `AutoTasks.out`, as
+`weekly-status-<the Sunday the week ended>.html`; the newest 12 are kept.
+
+## Before you switch it on
+
+- **E-mail has to be set up.** The e-mail goes out through the practice's
+  outgoing mail server, like the backup notices — see
+  [E-mail has to be set up first](#e-mail-has-to-be-set-up-first).
+- **The data dictionary must be at version 11.02 or later.** That update adds
+  the table that keeps the weekly record. Before it, AutoTasks sends nothing
+  and writes once, on the send day, in `AutoTasks.out` that the table is
+  missing.
+
+## Seeing it without sending anything
+
+**IT task** — run this from the AutoTasks folder, with a folder for the result:
+
+```
+AutoTasks --status-dump C:\Temp\weekly
+```
+
+Give the folder first: `AutoTasks --status-dump 20261214` alone is refused,
+since that is a date with no folder. It writes the e-mail as it would go out
+today into that folder —
+`weekly-status-<the Sunday the week ended>.html`, which any web browser opens, and a `.json` file
+with the same figures — and prints the settings and whether the e-mail would be
+sent right now, and if not, why. **It sends nothing**, whatever
+`STATUS_REPORT_EMAILS` says, and keeps no weekly record.
+
+For another day, add the date:
+
+```
+AutoTasks --status-dump C:\Temp\weekly 20261214
+```
+
+The date moves the week reported: sections 2, 3 and 5. The backlogs, the
+12-month charts and the system health are always as of now.
+
+## Sending one sample
+
+To see that the e-mail arrives, and how it looks in your mail program, before
+filling in `STATUS_REPORT_EMAILS` — **IT task**:
+
+```
+AutoTasks --status-send manager@example.com
+```
+
+It sends this week's e-mail, now, to that one address, whatever the settings
+say. It uses the `eMail` settings, keeps no weekly record and does not count as
+the week's e-mail. This is also the way to check the mail after the `eMail`
+settings change, or after the week's tries were used up. When it fails, the
+reason is printed and written to `AutoTasks.out`.
+
+The copy it sends is kept in the `weekly-status` folder as
+`weekly-status-sample-<the Sunday the week ended>.html`. It never replaces the
+copy of the week's real e-mail and is not one of the 12 copies kept; delete
+the samples when you no longer need them.
+
+On an institutional installation the program is `MpAutoTasks`.
 
 # Electronic remittances: the two kinds
 
