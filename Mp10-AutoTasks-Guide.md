@@ -2215,7 +2215,11 @@ nothing to do.
   to the center at no cost) is priced at the rate less CMS's device amount,
   times the factor; **FC** (partial credit) less half of it. CMS publishes the
   device amounts with the rates. A quarter that came without them leaves the FB
-  and FC rows as they are.
+  and FC rows as they are. A row with the modifier **73** (stopped before
+  anesthesia) or **52** (reduced or discontinued, no anesthesia needed) is
+  priced at half, as Medicare pays it; for a code that implants a device, 73
+  takes the device amount off first. Modifier **74** (stopped after anesthesia)
+  and the others, 25 included, get the code's full price.
 - Once a month it fetches the current quarter's file again, because CMS
   sometimes reissues it, and loads it if it changed.
 - Once a month it also compares the factor you entered with what the payers
