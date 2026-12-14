@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-13" />
+  <meta name="dcterms.date" content="2026-12-14" />
   <title>Mp10 Patients, Billing and Payments — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -149,7 +149,7 @@ Guide</h1>
 <p class="subtitle">From the patient at the front desk to the payment on
 the claim</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">13 December 2026</p>
+<p class="date">14 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -234,7 +234,13 @@ the administrator</a></li>
 <ul>
 <li><a href="#creating-an-encounter" id="toc-creating-an-encounter">Creating an encounter</a></li>
 <li><a href="#which-printer-the-form-and-the-label-go-to" id="toc-which-printer-the-form-and-the-label-go-to">Which printer the
-form and the label go to</a></li>
+form and the label go to</a>
+<ul>
+<li><a href="#file-printers" id="toc-file-printers">File &gt;
+Printers</a></li>
+<li><a href="#printing-more-than-one-label" id="toc-printing-more-than-one-label">Printing more than one
+label</a></li>
+</ul></li>
 <li><a href="#encounters-made-from-the-calendar" id="toc-encounters-made-from-the-calendar">Encounters made from the
 calendar</a></li>
 <li><a href="#encounters-dated-in-the-future" id="toc-encounters-dated-in-the-future">Encounters dated in the
@@ -1389,15 +1395,63 @@ LABELS=Zebra ZD410</code></pre>
 this workstation;</li>
 <li>a printer whose name contains <code>FORMS</code> /
 <code>LABELS</code>;</li>
-<li>neither: Mp10 shows the list of printers and asks which to use, and
-then asks <em>Remember this printer?</em> Answering <strong>Yes</strong>
-writes the choice to <code>Mp10.ini</code>, so this desk is not asked
-again. Mp10 Web reads the same setting.</li>
+<li>neither: Mp10 shows the list of printers and asks which to use.</li>
 </ol>
-<p>When the printer comes from rule 1 or 2, the encounter form and label
-print <strong>straight away, without the print dialog</strong>. The
-dialog only opens when you had to pick the printer from the list and did
-not ask Mp10 to remember it.</p>
+<p>When the printer comes from rule 1 or 2, the form or label prints
+<strong>straight away, without the Windows print dialog</strong>. When
+you had to pick the printer from the list, the Windows print dialog
+opens next, with that printer already selected.</p>
+<p>The list has a <strong>Do not ask again</strong> box, which makes
+Mp10 remember your answer:</p>
+<ul>
+<li>ticked, then <strong>Use this printer</strong>: that printer is
+saved for this workstation, exactly as if it had been chosen in
+<strong>File &gt; Printers</strong>, and from then on forms or labels go
+straight to it;</li>
+<li>ticked, then <strong>Cancel</strong>: no printer is saved, the list
+is not shown again, and every print opens the Windows print dialog,
+where you choose the printer and the number of copies.</li>
+</ul>
+<p>Without the tick nothing is saved and Mp10 asks again the next
+time.</p>
+<h3 id="file-printers">File &gt; Printers</h3>
+<p>You do not have to edit <code>Mp10.ini</code> by hand. <strong>File
+&gt; Printers</strong>, in Patients10 and in the billing programs, shows
+the <strong>Labels printer</strong> and the <strong>Forms
+printer</strong> of this workstation. For each one, pick a printer from
+the list of those installed in Windows, or press <strong>Reset</strong>
+to leave it with no printer, and then press <strong>Save</strong>.</p>
+<ul>
+<li><strong>A printer is chosen:</strong> forms or labels go straight to
+it, with no dialog.</li>
+<li><strong>Reset (no printer):</strong> every time you print, Mp10 asks
+which printer to use and then opens the Windows print dialog. This also
+applies when a printer is named <code>FORMS</code> or
+<code>LABELS</code>: after a reset the name is no longer used. Mp10 Web
+is the exception: it still finds a printer by its name.</li>
+</ul>
+<p>The setting is saved in <code>Mp10.ini</code> on this workstation, so
+it applies to everyone who works at this desk.</p>
+<h3 id="printing-more-than-one-label">Printing more than one label</h3>
+<p>The number of copies is entered in the Windows print dialog, and that
+dialog is skipped while a Labels printer is set. At a desk that needs
+several copies of a label:</p>
+<ol type="1">
+<li>Open <strong>File &gt; Printers</strong>, press
+<strong>Reset</strong> beside <em>Labels printer</em>, and press
+<strong>Save</strong>.</li>
+<li>Print the label. Mp10 asks which printer to use. Tick <strong>Do not
+ask again</strong> and press <strong>Cancel</strong>. (Pressing <em>Use
+this printer</em> with the tick would save that printer, and labels
+would again print without the dialog.)</li>
+<li>The Windows print dialog opens. Choose the printer, enter the number
+of copies and print.</li>
+</ol>
+<p>From then on a label opens the Windows print dialog directly, and you
+choose the printer and the number of copies there. To go back to
+printing without any dialog, choose the printer again in <strong>File
+&gt; Printers</strong>. To get the question back, press
+<strong>Reset</strong> there again.</p>
 <p>If the same printer appears twice in the list, once with
 <code>FORMS</code> in its name and once without, those are two printers
 installed in Windows. Mp10 uses the one with <code>FORMS</code>; delete

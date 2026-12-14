@@ -699,14 +699,60 @@ Mp10 looks in this order, separately for forms and for labels:
 
 1. the printer named in `Mp10.ini`, if it is installed on this workstation;
 2. a printer whose name contains `FORMS` / `LABELS`;
-3. neither: Mp10 shows the list of printers and asks which to use, and then
-   asks *Remember this printer?* Answering **Yes** writes the choice to
-   `Mp10.ini`, so this desk is not asked again. Mp10 Web reads the same
-   setting.
+3. neither: Mp10 shows the list of printers and asks which to use.
 
-When the printer comes from rule 1 or 2, the encounter form and label print
-**straight away, without the print dialog**. The dialog only opens when you
-had to pick the printer from the list and did not ask Mp10 to remember it.
+When the printer comes from rule 1 or 2, the form or label prints **straight
+away, without the Windows print dialog**. When you had to pick the printer
+from the list, the Windows print dialog opens next, with that printer already
+selected.
+
+The list has a **Do not ask again** box, which makes Mp10 remember your
+answer:
+
+- ticked, then **Use this printer**: that printer is saved for this
+  workstation, exactly as if it had been chosen in **File > Printers**, and
+  from then on forms or labels go straight to it;
+- ticked, then **Cancel**: no printer is saved, the list is not shown again,
+  and every print opens the Windows print dialog, where you choose the
+  printer and the number of copies.
+
+Without the tick nothing is saved and Mp10 asks again the next time.
+
+### File > Printers
+
+You do not have to edit `Mp10.ini` by hand. **File > Printers**, in Patients10
+and in the billing programs, shows the **Labels printer** and the **Forms
+printer** of this workstation. For each one, pick a printer from the list of
+those installed in Windows, or press **Reset** to leave it with no printer,
+and then press **Save**.
+
+- **A printer is chosen:** forms or labels go straight to it, with no dialog.
+- **Reset (no printer):** every time you print, Mp10 asks which printer to
+  use and then opens the Windows print dialog. This also applies when a
+  printer is named `FORMS` or `LABELS`: after a reset the name is no longer
+  used. Mp10 Web is the exception: it still finds a printer by its name.
+
+The setting is saved in `Mp10.ini` on this workstation, so it applies to
+everyone who works at this desk.
+
+### Printing more than one label
+
+The number of copies is entered in the Windows print dialog, and that dialog
+is skipped while a Labels printer is set. At a desk that needs several copies
+of a label:
+
+1. Open **File > Printers**, press **Reset** beside *Labels printer*, and
+   press **Save**.
+2. Print the label. Mp10 asks which printer to use. Tick **Do not ask again**
+   and press **Cancel**. (Pressing *Use this printer* with the tick would
+   save that printer, and labels would again print without the dialog.)
+3. The Windows print dialog opens. Choose the printer, enter the number of
+   copies and print.
+
+From then on a label opens the Windows print dialog directly, and you choose
+the printer and the number of copies there. To go back to printing without any
+dialog, choose the printer again in **File > Printers**. To get the question
+back, press **Reset** there again.
 
 If the same printer appears twice in the list, once with `FORMS` in its name
 and once without, those are two printers installed in Windows. Mp10 uses the
