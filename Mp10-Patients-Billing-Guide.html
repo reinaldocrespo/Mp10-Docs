@@ -431,8 +431,9 @@ change</a></li>
 line</a></li>
 <li><a href="#changing-an-amount" id="toc-changing-an-amount">Changing
 an amount</a></li>
-<li><a href="#when-the-code-or-the-modifier-was-wrong" id="toc-when-the-code-or-the-modifier-was-wrong">When the code or the
-modifier was wrong</a></li>
+<li><a href="#changing-a-modifier" id="toc-changing-a-modifier">Changing
+a modifier</a></li>
+<li><a href="#when-the-code-was-wrong" id="toc-when-the-code-was-wrong">When the code was wrong</a></li>
 <li><a href="#in-mp10-web" id="toc-in-mp10-web">In Mp10 Web</a></li>
 <li><a href="#if-a-closed-month-really-has-to-be-corrected" id="toc-if-a-closed-month-really-has-to-be-corrected">If a closed month
 really has to be corrected</a></li>
@@ -3007,8 +3008,8 @@ take the cursor. Press the down arrow to move into it, or type to search
 instead. Arriving on the <em>Procs</em> tab puts the cursor on an empty
 line at the bottom; an empty line is never saved. Returning to the
 <em>Summary</em> tab leaves the cursor in the claim’s header.</p>
-<p>On a closed claim the <em>BillCode</em> cell works as before, with no
-list, but a closed claim’s lines are not saved: see <em>Closed
+<p>On a closed claim the <em>BillCode</em> cell has no list and takes
+only another modifier for the code the line already has: see <em>Closed
 claims</em>.</p>
 <p><strong>Where the list opens.</strong> While the list is open, the
 grid’s totals row is hidden to leave room for lines. On the
@@ -4446,16 +4447,30 @@ claim.</li>
 <p>This is the first reason to post remittances whole: they bring the
 ICN onto the claim for you. Part III explains the others.</p>
 <p>If the claim window shows the red <em>Claim is Closed</em> bar, its
-lines can no longer be changed: see <em>Closed claims</em>, next.</p>
+lines keep their codes and amounts: see <em>Closed claims</em>,
+next.</p>
 <h1 id="closed-claims">Closed claims</h1>
 <p>A month-end report has to print the same figures every time it is
 run. It cannot while old claims can still be changed: take a procedure
 line off a claim from last spring and every month-end since then prints
 a different total, with no payment or adjustment to show why.</p>
+<p>That matters most to the practice’s accountant. Once a month has been
+reported, its figures are the books: what was billed, what was
+collected, what is still owed. If the same report printed six months
+later shows other numbers, nobody can say which set is right, and the
+difference has to be hunted down claim by claim.</p>
+<p>There is a second reason. A denied or underpaid claim is work waiting
+to be done: an appeal, a corrected claim, or a write-off. Deleting its
+line, or changing its amount to zero, makes the balance vanish and the
+claim drop off the ageing report and the follow-up lists, although none
+of that work was done and no adjustment says the money was given up. The
+claim looks finished and is simply lost.</p>
 <p>So after a certain day a claim is <strong>closed</strong>. What it
 billed stays as it was reported. Its balance can still change, but only
-through a payment or an adjustment, which carry their own date and
-reason.</p>
+through a payment or an adjustment, which carry their own date, their
+reason and the name of whoever posted them. A claim that is owed money
+stays on the lists until someone collects it or writes it off where a
+supervisor can see it.</p>
 <h2 id="when-a-claim-closes">When a claim closes</h2>
 <p>Your administrator sets how long a month’s claims stay open. It is
 counted from the month the claim was <strong>created</strong>, not from
@@ -4492,10 +4507,15 @@ change</h2>
 </thead>
 <tbody>
 <tr>
-<td>Procedure lines: adding, removing, the code and modifier, units,
-fee, expected amount, deductible, dates, diagnosis pointers</td>
-<td><strong>Cannot change.</strong> The cells may still take what you
-type, but it is not saved</td>
+<td>Procedure lines: adding, removing, the code, revenue code, units,
+fee, expected amount, deductible, dates</td>
+<td><strong>Cannot change.</strong> Those cells do not open, and the
+<em>BillCode</em> cell refuses another code</td>
+</tr>
+<tr>
+<td>On a line: the modifier, description, diagnosis pointer, type and
+place of service, performing physician, paperwork codes</td>
+<td>Can change. The line’s amounts stay as they are</td>
 </tr>
 <tr>
 <td><em>Serv/Date</em></td>
@@ -4554,21 +4574,60 @@ New Payment to Claim</strong>, then either a write-off on the line
 (<em>Substract</em> for the insurance part, <em>PSubstct</em> for the
 patient part) or the <strong>Simple Adjust</strong> tab to add to or
 subtract from the whole claim. See <em>A payment on one claim</em>.</p>
-<h2 id="when-the-code-or-the-modifier-was-wrong">When the code or the
-modifier was wrong</h2>
-<p>A closed claim’s lines cannot be corrected, not even a modifier. What
-Mp10 offers is to bring the wrong line to zero with
-<strong>Del</strong>, as above, and to bill the right code on a new
-claim for the same encounter. Ask your supervisor how your practice
-wants this done before you do it the first time.</p>
+<h2 id="changing-a-modifier">Changing a modifier</h2>
+<p>A modifier can still be corrected: the wrong side, a modifier left
+off, one that should not be there. Edit the <em>BillCode</em> cell and
+change what follows the code, <em>76881 LT</em> to <em>76881 RT</em>,
+then save. The diagnosis pointer of a line can be changed in the same
+way, so a line can follow a diagnosis you corrected on the ICD10
+tab.</p>
+<p>Nothing is repriced. The fee, the expected amount and the deductible
+of the line stay exactly as they were, which is the point: on an open
+claim retyping a code looks its price up again.</p>
+<p>Most modifiers do not change the price. Some do, such as 26, TC and
+50. When the fee schedule charges one amount for the code as it was and
+another for the code as you typed it, Mp10 tells you:</p>
+<blockquote>
+<p>The fee schedule prices 70220 TC at $60.00 and 70220 at $100.00.</p>
+<p>This claim is closed, so the line stays at $100.00.</p>
+<p>If the payer pays less, post the difference as an adjustment with the
+payment.</p>
+</blockquote>
+<p>When the new code is priced <strong>lower</strong>, that is all there
+is to do: post the difference with the payment, as on any claim paid
+below the expected amount. When it is priced <strong>higher</strong>,
+the message says not to change the modifier here. The line cannot grow,
+so cancel it with <strong>Del</strong> and bill the service on a new
+claim.</p>
+<p>Payments already posted to the line stay under the code they were
+posted with. After a modifier change, <strong>Del</strong> on that line
+does not count them, but it never offers more than the claim still
+owes.</p>
+<p>Changing a modifier does not send the claim again. Send the corrected
+claim the way you always do: see <em>Correcting and resubmitting a
+claim</em>.</p>
+<h2 id="when-the-code-was-wrong">When the code was wrong</h2>
+<p>The code itself cannot change on a closed claim. Type another code
+and Mp10 says so:</p>
+<blockquote>
+<p>This claim is closed: only the modifier of 76881 can change.</p>
+<p>To bill another code, press Del on this line to adjust it to zero and
+bill the service on a new claim.</p>
+</blockquote>
+<p>Do just that: bring the wrong line to zero with <strong>Del</strong>,
+as above, and bill the right code on a new claim for the same encounter.
+Ask your supervisor how your practice wants this done before you do it
+the first time.</p>
 <p>This is the reason to work rejections promptly: while the claim is
 still open you simply fix the line and send it again, as <em>Correcting
 and resubmitting a claim</em> describes.</p>
 <h2 id="in-mp10-web">In Mp10 Web</h2>
 <p>Mp10 Web follows the same rule. Saving a closed claim with a line
-added or removed, a line’s code, units, amounts or dates changed,
-another service date, or another primary payer is refused, and the
-message says which of those it was. The rest of the claim saves.</p>
+added or removed, a line’s code, revenue code, units, amounts or dates
+changed, another service date, or another primary payer is refused, and
+the message says which of those it was. The rest of the claim saves, a
+line’s modifier included: changing it there leaves the line’s amounts
+alone too.</p>
 <h2 id="if-a-closed-month-really-has-to-be-corrected">If a closed month
 really has to be corrected</h2>
 <p>Ask your administrator. A period can be reopened, but the reports

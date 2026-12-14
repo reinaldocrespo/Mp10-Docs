@@ -765,18 +765,28 @@ That group grants only the adjustment permission, so an operator who
 posts adjustments needs BillingUsers as well — AdjustmentAuthUsers on
 its own does not open the Claims page.</p>
 <h3 id="closed-claims">Closed claims</h3>
-<p>After its closing day a claim is <strong>closed</strong>, so that
-month-end reports keep printing the same figures; the claim’s details
-then show <em>Closed: Yes</em>. Your administrator sets the day. It is
-counted from the month the claim was created: with a closing day of 16,
-every claim created in November closes on 17 December.</p>
+<p>After its closing day a claim is <strong>closed</strong>. Month-end
+reports then keep printing the same figures, which is what the
+practice’s accountant relies on, and a balance cannot be made to
+disappear by deleting a line: it stays until a payment or an adjustment
+is posted. The claim’s details show <em>Closed: Yes</em>. Your
+administrator sets the day. It is counted from the month the claim was
+created: with a closing day of 16, every claim created in November
+closes on 17 December.</p>
 <p>On a closed claim you cannot add or remove a procedure line, change a
-line’s code, units, amounts or dates, or change the service date or the
-primary payer. <strong>Save</strong> refuses, and the message says which
-of those it was. Change the balance by posting a payment or an
-adjustment instead (see <em>Payments</em>). Everything else on the claim
-still saves: diagnoses, the performing physician, the facility, the ICN,
-tags, a line’s description, place of service and diagnosis pointer.</p>
+line’s code, revenue code, units, amounts or dates, or change the
+service date or the primary payer. <strong>Save</strong> refuses, and
+the message says which of those it was. Change the balance by posting a
+payment or an adjustment instead (see <em>Payments</em>). Everything
+else on the claim still saves: diagnoses, the performing physician, the
+facility, the ICN, tags, and on a line its modifier, description, place
+of service and diagnosis pointer.</p>
+<p>A modifier is what follows the first five characters of the code:
+<em>76881 LT</em> can become <em>76881 RT</em>. On a closed claim,
+changing it does not look the price up again, so the line keeps the
+amounts it had. If the new modifier is one the payer pays differently,
+post the difference with the payment; if it pays more than the line
+holds, bill the service on a new claim instead.</p>
 <p>The <em>Mp10 Patients, Billing and Payments — User’s Guide</em> has
 the whole subject under <em>Closed claims</em>.</p>
 <h3 id="tags">Tags</h3>

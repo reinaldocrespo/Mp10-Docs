@@ -1851,6 +1851,46 @@ through a payment or an adjustment, which carry their own date. Everything
 else on the claim — diagnoses, the referring and performing physician, the
 facility, the ICN, notes, tags — can still be edited.
 
+## Why a practice should close its claims
+
+Closing is off until you set it: with the days at `0`, the default, no claim
+ever closes. There are two reasons to turn it on.
+
+**The books have to stay put.** An accountant treats a month that has been
+reported as final. The receivable at 30 September is one number, and it
+should be the same number whether the report is printed in October or the
+following June. Any change after that belongs to the month in which it was
+made, as a dated entry: a payment or an adjustment. Without closing, Mp10
+cannot give that. An "as of" report reads each claim as it is today, so a
+line deleted in December from a claim created in September lowers what
+September billed, and the September report printed now no longer matches the
+one handed to the accountant then. Nothing on either report says why. The
+practice's income and receivables for a closed year can move, and the only
+way to find what moved is to go through the audit trail claim by claim.
+
+**Unfinished work can disappear.** A denied or underpaid claim stays on the
+ageing report and on the follow-up lists until somebody deals with it: an
+appeal, a corrected claim, or a write-off that a supervisor can see. While
+claims are open there is a fourth way. Delete the line, or retype its amount
+to zero, and the balance is gone. The claim drops off the ageing report and
+the lists of unpaid claims, no adjustment was posted, and no report shows
+that money was given up.
+It need not be deliberate; it is simply the quickest way to make a claim stop
+appearing. At one practice, measured over eleven months, 72 claims were
+brought to zero this way after their month had ended, with no payment and no
+adjustment on any of them.
+
+On a closed claim that way is shut. The balance stays until a payment or an
+adjustment is posted, and an adjustment carries its date, its reason and the
+user who posted it. It appears in *Reports → Payments + Adjustments*, which
+can be grouped by user, so the write-offs of a month can be read and
+questioned.
+
+Closing by date alone leaves a claim open for the rest of its own month and
+the days after it, and a denial that arrives in that time can still be made
+to disappear. `CLOSE_CLAIMS_ON_PAYER_ANSWER` covers it: the claim closes
+within a day of the insurer's answer, paid or denied.
+
 ## The settings
 
 | Section | Entry | Example | Default | What it means |
@@ -1932,8 +1972,10 @@ says so in its log.
 
 ## What the billing staff see
 
-A closed claim opens with a red bar: *Claim is Closed*. The line and amount
-cells do not accept changes.
+A closed claim opens with a red bar: *Claim is Closed*. A line keeps its
+code, units, amounts and dates; its modifier, diagnosis pointer and the other
+fields that carry no money can still be corrected, and nothing is repriced
+when they are.
 
 To cancel a line, press **Del** on it. The line is not removed. Mp10 asks
 whether to post an adjustment for what the line still owes — the insurance
@@ -1941,9 +1983,9 @@ part and the patient part are shown — and, on Yes, posts it dated today and
 refreshes the Payments tab. To change an amount, post the difference from the
 Payments tab.
 
-In Mp10 Web, saving a closed claim with a line added, removed or changed, or
-with another service date or primary payer, is refused with a message saying
-so. Any other change saves.
+In Mp10 Web, saving a closed claim with a line added or removed, a line's
+code, units, amounts or dates changed, or another service date or primary
+payer, is refused with a message saying so. Any other change saves.
 
 ## Seeing what would happen without changing anything
 
