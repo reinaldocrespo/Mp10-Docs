@@ -327,6 +327,24 @@ what was sent</a></li>
 developers are told without being asked</a></li>
 <li><a href="#calendars" id="toc-calendars">Calendars</a></li>
 </ul></li>
+<li><a href="#closing-claims" id="toc-closing-claims">Closing claims</a>
+<ul>
+<li><a href="#the-settings-3" id="toc-the-settings-3">The
+settings</a></li>
+<li><a href="#closing-by-date" id="toc-closing-by-date">Closing by
+date</a>
+<ul>
+<li><a href="#closing-a-whole-month-later" id="toc-closing-a-whole-month-later">Closing a whole month
+later</a></li>
+</ul></li>
+<li><a href="#closing-when-the-insurer-answers" id="toc-closing-when-the-insurer-answers">Closing when the insurer
+answers</a></li>
+<li><a href="#what-the-billing-staff-see" id="toc-what-the-billing-staff-see">What the billing staff see</a></li>
+<li><a href="#seeing-what-would-happen-without-changing-anything" id="toc-seeing-what-would-happen-without-changing-anything">Seeing what
+would happen without changing anything</a></li>
+<li><a href="#reopening-a-period" id="toc-reopening-a-period">Reopening
+a period</a></li>
+</ul></li>
 <li><a href="#electronic-remittances-eob-era-pdfs" id="toc-electronic-remittances-eob-era-pdfs">Electronic remittances (EOB
 / ERA PDFs)</a>
 <ul>
@@ -361,7 +379,7 @@ reference data current</a>
 <ul>
 <li><a href="#turning-it-off" id="toc-turning-it-off">Turning it
 off</a></li>
-<li><a href="#the-settings-3" id="toc-the-settings-3">The settings</a>
+<li><a href="#the-settings-4" id="toc-the-settings-4">The settings</a>
 <ul>
 <li><a href="#when-the-look-happens" id="toc-when-the-look-happens">When
 the look happens</a></li>
@@ -395,7 +413,7 @@ per year</a></li>
 <li><a href="#turning-it-on-1" id="toc-turning-it-on-1">Turning it
 on</a>
 <ul>
-<li><a href="#the-settings-4" id="toc-the-settings-4">The
+<li><a href="#the-settings-5" id="toc-the-settings-5">The
 settings</a></li>
 </ul></li>
 <li><a href="#no-price-changes-unless-somebody-can-be-told" id="toc-no-price-changes-unless-somebody-can-be-told">No price changes
@@ -456,7 +474,7 @@ are already there, set to <code>NO</code></a></li>
 <li><a href="#step-2-turn-the-reconcile-on" id="toc-step-2-turn-the-reconcile-on">Step 2 — turn the reconcile
 on</a></li>
 </ul></li>
-<li><a href="#the-settings-5" id="toc-the-settings-5">The settings</a>
+<li><a href="#the-settings-6" id="toc-the-settings-6">The settings</a>
 <ul>
 <li><a href="#modality-worklist-whether-the-table-exists" id="toc-modality-worklist-whether-the-table-exists"><code>MODALITY-WORKLIST</code>
 — whether the table exists</a></li>
@@ -527,6 +545,9 @@ active</strong>,</li>
 link to confirm or cancel,</li>
 <li>texting patients a <strong>birthday greeting</strong>, if you switch
 it on,</li>
+<li><strong>closing claims</strong> once their month-end reports are
+final, so those reports keep printing the same figures, if you switch it
+on,</li>
 <li>e-mailing a <strong>weekly status</strong> of the practice to the
 people who run it, if you switch it on,</li>
 <li>keeping a <strong>modality worklist</strong> in step with the
@@ -3211,6 +3232,170 @@ calendars. This takes full effect with the next <strong>Update Data
 Dictionary</strong>; until then the calendar program itself ignores the
 notification, as long as it is the version delivered with this
 feature.</p>
+<h1 id="closing-claims">Closing claims</h1>
+<p>A month-end report should print the same figures in March that it
+printed in January. It cannot while old claims can still be edited:
+removing a procedure line or retyping an amount on a claim from last
+year changes every month-end that claim was ever on, with no payment or
+adjustment to explain the difference.</p>
+<p>A <strong>closed</strong> claim keeps its procedure lines, their
+amounts and dates, its service date and its primary payer. Its balance
+can still change, but only through a payment or an adjustment, which
+carry their own date. Everything else on the claim — diagnoses, the
+referring and performing physician, the facility, the ICN, notes, tags —
+can still be edited.</p>
+<h2 id="the-settings-3">The settings</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Section</th>
+<th>Entry</th>
+<th>Example</th>
+<th>Default</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BILLING</code></td>
+<td><code>DAYS_INTO_MONTH_BEFORE_CLOSING</code></td>
+<td><code>16</code></td>
+<td><code>0</code></td>
+<td>How many days into the next month a month’s claims stay open.
+<code>0</code> closes nothing by date</td>
+</tr>
+<tr>
+<td><code>BILLING</code></td>
+<td><code>CLOSE_CLAIMS_ON_PAYER_ANSWER</code></td>
+<td><code>YES</code></td>
+<td><code>NO</code></td>
+<td><code>YES</code> also closes a claim as soon as the insurer has
+answered it</td>
+</tr>
+<tr>
+<td><code>BILLING</code></td>
+<td><code>CLAIMS_CLOSED_THRU</code></td>
+<td><code>20261130</code></td>
+<td><em>(blank)</em></td>
+<td>Written by AutoTasks: claims created on or before this day are
+closed. Do not edit, except to reopen a period (below)</td>
+</tr>
+<tr>
+<td><code>BILLING</code></td>
+<td><code>LAST_CLAIM_CLOSE_RUN</code></td>
+<td><code>20261217</code></td>
+<td><em>(blank)</em></td>
+<td>Written by AutoTasks: the last day it did this work. Do not
+edit</td>
+</tr>
+</tbody>
+</table>
+<p>The entries appear in the settings list the first time AutoTasks runs
+after the update; you do not have to create them.</p>
+<h2 id="closing-by-date">Closing by date</h2>
+<p>The days are counted from the month the claim was
+<strong>created</strong>, not from the date of service. With
+<code>16</code>:</p>
+<ul>
+<li>every claim created in November can be changed through 16
+December;</li>
+<li>from 17 December all of them are closed, the one created on the 1st
+and the one created on the 30th alike.</li>
+</ul>
+<p>The 16th is also the day the automated reports set to <strong>End of
+Each Period</strong> go out, covering November: the last figures before
+the month closes at midnight.</p>
+<h3 id="closing-a-whole-month-later">Closing a whole month later</h3>
+<p>Set the days to <code>31</code>. No month has a day after the 31st,
+so a month’s claims stay open through the whole of the next month and
+close when the month after that begins:</p>
+<ul>
+<li>every claim created in September can be changed through 31
+October;</li>
+<li>from 1 November all of them are closed.</li>
+</ul>
+<p><strong>End of Each Period</strong> reports then go out on the last
+day of every month — the 31st, the 30th, or the 28th or 29th of February
+— covering the month that closes that night.</p>
+<p>Use <code>31</code>, not <code>30</code>. With <code>30</code>,
+September would close on 31 October but October not until 1 December,
+because November has no day after the 30th.</p>
+<p>So the setting is the answer to one question: <em>by which day of the
+month do we treat last month’s reports as final?</em></p>
+<p>Nothing has to run for this to take effect. The billing module, the
+patients module and Mp10 Web all work the closing date out the same way,
+so a claim is closed on its day even at a site where nobody prints the
+ageing report. Once a day AutoTasks also writes the date into
+<code>CLAIMS_CLOSED_THRU</code>, which is what keeps a period closed if
+the number of days is changed later.</p>
+<p>Two things to know before you set it:</p>
+<ul>
+<li><strong>Setting the days closes every older claim at once</strong>,
+the moment the setting is saved. Tell the billing staff first: anything
+they were still correcting on an old claim has to be finished, or done
+with an adjustment.</li>
+<li>With <code>29</code> or <code>30</code>, the closing day falls a day
+or two earlier in February than the number says, and the months do not
+all close alike. Use <code>28</code> or less for a day inside the next
+month, or <code>31</code> for a whole month later.</li>
+</ul>
+<h2 id="closing-when-the-insurer-answers">Closing when the insurer
+answers</h2>
+<p>With <code>CLOSE_CLAIMS_ON_PAYER_ANSWER</code> set to
+<code>YES</code>, AutoTasks also closes, once a day, each open claim
+that has</p>
+<ul>
+<li>an insurance payment or an insurance adjustment posted to it,
+or</li>
+<li>a line on an electronic remittance (835), paid or denied.</li>
+</ul>
+<p>A patient’s copay does not close a claim. Neither does sending the
+claim, nor a rejection from the clearinghouse: a rejected claim never
+reached the insurer, and it is corrected and sent again.</p>
+<p>Each claim closed this way gets a line in the audit trail, by user
+AutoTasks, on the day it was closed.</p>
+<p>Switch this on only with <code>DAYS_INTO_MONTH_BEFORE_CLOSING</code>
+above zero. With no closing date, nearly every claim the practice ever
+billed would have to be closed one by one; AutoTasks refuses a pass of
+more than 10,000 claims and says so in its log.</p>
+<h2 id="what-the-billing-staff-see">What the billing staff see</h2>
+<p>A closed claim opens with a red bar: <em>Claim is Closed</em>. The
+line and amount cells do not accept changes.</p>
+<p>To cancel a line, press <strong>Del</strong> on it. The line is not
+removed. Mp10 asks whether to post an adjustment for what the line still
+owes — the insurance part and the patient part are shown — and, on Yes,
+posts it dated today and refreshes the Payments tab. To change an
+amount, post the difference from the Payments tab.</p>
+<p>In Mp10 Web, saving a closed claim with a line added, removed or
+changed, or with another service date or primary payer, is refused with
+a message saying so. Any other change saves.</p>
+<h2 id="seeing-what-would-happen-without-changing-anything">Seeing what
+would happen without changing anything</h2>
+<p>From the folder where AutoTasks is installed:</p>
+<pre><code>AutoTasks.exe --close-claims-dump</code></pre>
+<p>It prints the settings, the date claims are closed through, how many
+claims are closed and open, and how many open claims the insurer has
+already answered. It closes nothing. For another day, add the date:</p>
+<pre><code>AutoTasks.exe --close-claims-dump 20270117</code></pre>
+<h2 id="reopening-a-period">Reopening a period</h2>
+<p>There is no button for it, on purpose. If a closed month really has
+to be corrected, an administrator sets <code>CLAIMS_CLOSED_THRU</code>
+back to the last day that should stay closed (for example
+<code>20261031</code>), and sets
+<code>DAYS_INTO_MONTH_BEFORE_CLOSING</code> to <code>0</code> for as
+long as the period must stay open — while the days are above zero the
+period stays closed whatever the stored date says. Claims closed because
+the insurer answered stay closed, and so do the ones an ageing report
+closed when it was printed, as it did before this version. Put both
+settings back when the correction is done, and expect the reports of
+that period to print different figures afterwards.</p>
 <h1 id="electronic-remittances-eob-era-pdfs">Electronic remittances (EOB
 / ERA PDFs)</h1>
 <p>Insurers publish payment advices — remittance notices, ERAs, EOBs —
@@ -3687,7 +3872,7 @@ Admin10 remain available for loading a file by hand.</p>
 loaded is skipped automatically for those two — the related claim checks
 then simply place no tags — so leaving FETCH_CMS on is harmless
 everywhere.</p>
-<h2 id="the-settings-3">The settings</h2>
+<h2 id="the-settings-4">The settings</h2>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -4288,7 +4473,7 @@ rates load and nothing is repriced until a factor is saved; with no
 address, nothing is repriced either. Settle the addresses with the owner
 first anyway, because the first update that changes a price is mailed to
 them.</p>
-<h3 id="the-settings-4">The settings</h3>
+<h3 id="the-settings-5">The settings</h3>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -4665,7 +4850,10 @@ ignores the dates on the <strong>Dates</strong> tab:</p>
 </table>
 <p><strong>End of Each Period</strong> uses the day of the month set in
 <code>BILLING</code> / <code>DAYS_INTO_MONTH_BEFORE_CLOSING</code>. If
-that setting is <code>0</code> or missing, these reports never run.</p>
+that setting is <code>0</code> or missing, these reports never run. In a
+month shorter than the setting they run on its last day, so
+<code>31</code> means the last day of every month. See <em>Closing
+claims</em>.</p>
 <p>Use <strong>Monthly, on day</strong> when the previous month is not
 finished on the 1st, for example when the last day’s work is still being
 entered that morning. Tick it and type the day, such as <code>2</code>;
@@ -5035,7 +5223,7 @@ on</h3>
 </table>
 <p>That takes effect on the next cycle, a couple of minutes later;
 settings are re-read every cycle and nothing needs restarting.</p>
-<h2 id="the-settings-5">The settings</h2>
+<h2 id="the-settings-6">The settings</h2>
 <table>
 <colgroup>
 <col style="width: 20%" />

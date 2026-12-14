@@ -185,6 +185,8 @@ column</a></li>
 column</a></li>
 <li><a href="#what-you-can-do-with-a-claim" id="toc-what-you-can-do-with-a-claim">What you can do with a
 claim</a></li>
+<li><a href="#closed-claims" id="toc-closed-claims">Closed
+claims</a></li>
 <li><a href="#tags" id="toc-tags">Tags</a></li>
 <li><a href="#payments" id="toc-payments">Payments</a></li>
 </ul></li>
@@ -762,6 +764,21 @@ the four money columns) additionally need the AdjustmentAuthUsers group.
 That group grants only the adjustment permission, so an operator who
 posts adjustments needs BillingUsers as well — AdjustmentAuthUsers on
 its own does not open the Claims page.</p>
+<h3 id="closed-claims">Closed claims</h3>
+<p>After its closing day a claim is <strong>closed</strong>, so that
+month-end reports keep printing the same figures; the claim’s details
+then show <em>Closed: Yes</em>. Your administrator sets the day. It is
+counted from the month the claim was created: with a closing day of 16,
+every claim created in November closes on 17 December.</p>
+<p>On a closed claim you cannot add or remove a procedure line, change a
+line’s code, units, amounts or dates, or change the service date or the
+primary payer. <strong>Save</strong> refuses, and the message says which
+of those it was. Change the balance by posting a payment or an
+adjustment instead (see <em>Payments</em>). Everything else on the claim
+still saves: diagnoses, the performing physician, the facility, the ICN,
+tags, a line’s description, place of service and diagnosis pointer.</p>
+<p>The <em>Mp10 Patients, Billing and Payments — User’s Guide</em> has
+the whole subject under <em>Closed claims</em>.</p>
 <h3 id="tags">Tags</h3>
 <p>A tag is a short label on a claim. Most are raised by a
 <strong>check</strong> that read the claim and found something a payer

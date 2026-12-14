@@ -1930,7 +1930,8 @@ move into it, or type to search instead. Arriving on the *Procs* tab puts the
 cursor on an empty line at the bottom; an empty line is never saved.
 Returning to the *Summary* tab leaves the cursor in the claim's header.
 
-On a closed claim the *BillCode* cell works as before, with no list.
+On a closed claim the *BillCode* cell works as before, with no list, but a
+closed claim's lines are not saved: see *Closed claims*.
 
 **Where the list opens.** While the list is open, the grid's totals row is
 hidden to leave room for lines. On the *Procs* tab the list takes the bottom
@@ -2984,6 +2985,110 @@ again, telling the payer which claim it replaces.
 
 This is the first reason to post remittances whole: they bring the ICN onto
 the claim for you. Part III explains the others.
+
+If the claim window shows the red *Claim is Closed* bar, its lines can no
+longer be changed: see *Closed claims*, next.
+
+# Closed claims
+
+A month-end report has to print the same figures every time it is run. It
+cannot while old claims can still be changed: take a procedure line off a
+claim from last spring and every month-end since then prints a different
+total, with no payment or adjustment to show why.
+
+So after a certain day a claim is **closed**. What it billed stays as it was
+reported. Its balance can still change, but only through a payment or an
+adjustment, which carry their own date and reason.
+
+## When a claim closes
+
+Your administrator sets how long a month's claims stay open. It is counted
+from the month the claim was **created**, not from the date of service, and
+the whole month closes together:
+
+- with a closing day of **16**, every claim created in November can be changed
+  through 16 December and is closed from the 17th;
+- with **31**, a month's claims stay open for the whole of the next month:
+  those created in September close on 1 November.
+
+A practice may also close a claim as soon as the insurer answers it, that is,
+when an insurance payment or adjustment is posted to it or it comes back on
+an electronic remittance, paid or denied. A patient's copay does not close a
+claim. Neither does sending it, nor a rejection from the clearinghouse: that
+claim never reached the insurer, so you correct it and send it again.
+
+If no closing day is set, claims are never closed.
+
+## How you can tell
+
+The claim window opens with a red bar: *Claim is Closed*. In Mp10 Web the
+claim's details show *Closed: Yes*.
+
+## What you can and cannot change
+
+| On a closed claim | |
+|---|---|
+| Procedure lines: adding, removing, the code and modifier, units, fee, expected amount, deductible, dates, diagnosis pointers | **Cannot change.** The cells may still take what you type, but it is not saved |
+| *Serv/Date* | Cannot change |
+| *Insurance* on a primary claim | Cannot change. On a complementary claim it still can |
+| Diagnoses (ICD10 tab) | Can change |
+| *Perf Phys*, *Referring Phys*, *Facility*, *Comp Ins*, *Pre-Auth Numb.*, *ICN*, *Bill Date* | Can change |
+| Remarks and tags | Can change |
+| Payments and adjustments | Can be posted, as on any claim |
+| Submission code (**F4**), sending, printing | As on any claim |
+
+## Cancelling a line
+
+Do not look for a way to delete it. Highlight the line and press **Del**.
+Mp10 says the claim is closed and offers the adjustment instead:
+
+> This claim is closed. Its lines cannot be removed.
+>
+> Post an adjustment of $650.00 to bring line 76881 RT to zero?
+>
+> insurance $552.50 patient $97.50
+>
+> It is dated today. The line stays on the claim.
+
+The amounts are what that line still owes after everything already posted to
+it. **Yes** posts them as one adjustment dated today, with the reason *Line
+cancelled on closed claim*, and the Payments tab and the balances refresh. The
+line itself stays on the claim, so the claim still shows what was billed. If
+the line owes nothing, Mp10 says so and posts nothing.
+
+You need the same permission as for deleting a charge. **No** is the default
+button, so Enter pressed by accident posts nothing.
+
+## Changing an amount
+
+Post the difference. On the **Pymnts** tab, **Add New Payment to Claim**,
+then either a write-off on the line (*Substract* for the insurance part,
+*PSubstct* for the patient part) or the **Simple Adjust** tab to add to or
+subtract from the whole claim. See *A payment on one claim*.
+
+## When the code or the modifier was wrong
+
+A closed claim's lines cannot be corrected, not even a modifier. What Mp10
+offers is to bring the wrong line to zero with **Del**, as above, and to bill
+the right code on a new claim for the same encounter. Ask your supervisor how
+your practice wants this done before you do it the first time.
+
+This is the reason to work rejections promptly: while the claim is still
+open you simply fix the line and send it again, as *Correcting and
+resubmitting a claim* describes.
+
+## In Mp10 Web
+
+Mp10 Web follows the same rule. Saving a closed claim with a line added or
+removed, a line's code, units, amounts or dates changed, another service
+date, or another primary payer is refused, and the message says which of
+those it was. The rest of the claim saves.
+
+## If a closed month really has to be corrected
+
+Ask your administrator. A period can be reopened, but the reports already
+printed for it will no longer match. It is described in the *Mp10 AutoTasks —
+Administrator's Guide*, chapter *Closing claims*, with the settings.
 
 # Collecting from the patient
 

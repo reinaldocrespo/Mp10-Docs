@@ -419,6 +419,24 @@ queue</a></li>
 </ul></li>
 <li><a href="#correcting-and-resubmitting-a-claim" id="toc-correcting-and-resubmitting-a-claim">Correcting and resubmitting
 a claim</a></li>
+<li><a href="#closed-claims" id="toc-closed-claims">Closed claims</a>
+<ul>
+<li><a href="#when-a-claim-closes" id="toc-when-a-claim-closes">When a
+claim closes</a></li>
+<li><a href="#how-you-can-tell" id="toc-how-you-can-tell">How you can
+tell</a></li>
+<li><a href="#what-you-can-and-cannot-change" id="toc-what-you-can-and-cannot-change">What you can and cannot
+change</a></li>
+<li><a href="#cancelling-a-line" id="toc-cancelling-a-line">Cancelling a
+line</a></li>
+<li><a href="#changing-an-amount" id="toc-changing-an-amount">Changing
+an amount</a></li>
+<li><a href="#when-the-code-or-the-modifier-was-wrong" id="toc-when-the-code-or-the-modifier-was-wrong">When the code or the
+modifier was wrong</a></li>
+<li><a href="#in-mp10-web" id="toc-in-mp10-web">In Mp10 Web</a></li>
+<li><a href="#if-a-closed-month-really-has-to-be-corrected" id="toc-if-a-closed-month-really-has-to-be-corrected">If a closed month
+really has to be corrected</a></li>
+</ul></li>
 <li><a href="#collecting-from-the-patient" id="toc-collecting-from-the-patient">Collecting from the
 patient</a></li>
 <li><a href="#part-iii-remittances-and-payments" id="toc-part-iii-remittances-and-payments">Part III — Remittances and
@@ -2990,7 +3008,8 @@ instead. Arriving on the <em>Procs</em> tab puts the cursor on an empty
 line at the bottom; an empty line is never saved. Returning to the
 <em>Summary</em> tab leaves the cursor in the claim’s header.</p>
 <p>On a closed claim the <em>BillCode</em> cell works as before, with no
-list.</p>
+list, but a closed claim’s lines are not saved: see <em>Closed
+claims</em>.</p>
 <p><strong>Where the list opens.</strong> While the list is open, the
 grid’s totals row is hidden to leave room for lines. On the
 <em>Procs</em> tab the list takes the bottom of the grid. On the
@@ -4426,6 +4445,136 @@ claim.</li>
 </ol>
 <p>This is the first reason to post remittances whole: they bring the
 ICN onto the claim for you. Part III explains the others.</p>
+<p>If the claim window shows the red <em>Claim is Closed</em> bar, its
+lines can no longer be changed: see <em>Closed claims</em>, next.</p>
+<h1 id="closed-claims">Closed claims</h1>
+<p>A month-end report has to print the same figures every time it is
+run. It cannot while old claims can still be changed: take a procedure
+line off a claim from last spring and every month-end since then prints
+a different total, with no payment or adjustment to show why.</p>
+<p>So after a certain day a claim is <strong>closed</strong>. What it
+billed stays as it was reported. Its balance can still change, but only
+through a payment or an adjustment, which carry their own date and
+reason.</p>
+<h2 id="when-a-claim-closes">When a claim closes</h2>
+<p>Your administrator sets how long a month’s claims stay open. It is
+counted from the month the claim was <strong>created</strong>, not from
+the date of service, and the whole month closes together:</p>
+<ul>
+<li>with a closing day of <strong>16</strong>, every claim created in
+November can be changed through 16 December and is closed from the
+17th;</li>
+<li>with <strong>31</strong>, a month’s claims stay open for the whole
+of the next month: those created in September close on 1 November.</li>
+</ul>
+<p>A practice may also close a claim as soon as the insurer answers it,
+that is, when an insurance payment or adjustment is posted to it or it
+comes back on an electronic remittance, paid or denied. A patient’s
+copay does not close a claim. Neither does sending it, nor a rejection
+from the clearinghouse: that claim never reached the insurer, so you
+correct it and send it again.</p>
+<p>If no closing day is set, claims are never closed.</p>
+<h2 id="how-you-can-tell">How you can tell</h2>
+<p>The claim window opens with a red bar: <em>Claim is Closed</em>. In
+Mp10 Web the claim’s details show <em>Closed: Yes</em>.</p>
+<h2 id="what-you-can-and-cannot-change">What you can and cannot
+change</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>On a closed claim</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procedure lines: adding, removing, the code and modifier, units,
+fee, expected amount, deductible, dates, diagnosis pointers</td>
+<td><strong>Cannot change.</strong> The cells may still take what you
+type, but it is not saved</td>
+</tr>
+<tr>
+<td><em>Serv/Date</em></td>
+<td>Cannot change</td>
+</tr>
+<tr>
+<td><em>Insurance</em> on a primary claim</td>
+<td>Cannot change. On a complementary claim it still can</td>
+</tr>
+<tr>
+<td>Diagnoses (ICD10 tab)</td>
+<td>Can change</td>
+</tr>
+<tr>
+<td><em>Perf Phys</em>, <em>Referring Phys</em>, <em>Facility</em>,
+<em>Comp Ins</em>, <em>Pre-Auth Numb.</em>, <em>ICN</em>, <em>Bill
+Date</em></td>
+<td>Can change</td>
+</tr>
+<tr>
+<td>Remarks and tags</td>
+<td>Can change</td>
+</tr>
+<tr>
+<td>Payments and adjustments</td>
+<td>Can be posted, as on any claim</td>
+</tr>
+<tr>
+<td>Submission code (<strong>F4</strong>), sending, printing</td>
+<td>As on any claim</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cancelling-a-line">Cancelling a line</h2>
+<p>Do not look for a way to delete it. Highlight the line and press
+<strong>Del</strong>. Mp10 says the claim is closed and offers the
+adjustment instead:</p>
+<blockquote>
+<p>This claim is closed. Its lines cannot be removed.</p>
+<p>Post an adjustment of $650.00 to bring line 76881 RT to zero?</p>
+<p>insurance $552.50 patient $97.50</p>
+<p>It is dated today. The line stays on the claim.</p>
+</blockquote>
+<p>The amounts are what that line still owes after everything already
+posted to it. <strong>Yes</strong> posts them as one adjustment dated
+today, with the reason <em>Line cancelled on closed claim</em>, and the
+Payments tab and the balances refresh. The line itself stays on the
+claim, so the claim still shows what was billed. If the line owes
+nothing, Mp10 says so and posts nothing.</p>
+<p>You need the same permission as for deleting a charge.
+<strong>No</strong> is the default button, so Enter pressed by accident
+posts nothing.</p>
+<h2 id="changing-an-amount">Changing an amount</h2>
+<p>Post the difference. On the <strong>Pymnts</strong> tab, <strong>Add
+New Payment to Claim</strong>, then either a write-off on the line
+(<em>Substract</em> for the insurance part, <em>PSubstct</em> for the
+patient part) or the <strong>Simple Adjust</strong> tab to add to or
+subtract from the whole claim. See <em>A payment on one claim</em>.</p>
+<h2 id="when-the-code-or-the-modifier-was-wrong">When the code or the
+modifier was wrong</h2>
+<p>A closed claim’s lines cannot be corrected, not even a modifier. What
+Mp10 offers is to bring the wrong line to zero with
+<strong>Del</strong>, as above, and to bill the right code on a new
+claim for the same encounter. Ask your supervisor how your practice
+wants this done before you do it the first time.</p>
+<p>This is the reason to work rejections promptly: while the claim is
+still open you simply fix the line and send it again, as <em>Correcting
+and resubmitting a claim</em> describes.</p>
+<h2 id="in-mp10-web">In Mp10 Web</h2>
+<p>Mp10 Web follows the same rule. Saving a closed claim with a line
+added or removed, a line’s code, units, amounts or dates changed,
+another service date, or another primary payer is refused, and the
+message says which of those it was. The rest of the claim saves.</p>
+<h2 id="if-a-closed-month-really-has-to-be-corrected">If a closed month
+really has to be corrected</h2>
+<p>Ask your administrator. A period can be reopened, but the reports
+already printed for it will no longer match. It is described in the
+<em>Mp10 AutoTasks — Administrator’s Guide</em>, chapter <em>Closing
+claims</em>, with the settings.</p>
 <h1 id="collecting-from-the-patient">Collecting from the patient</h1>
 <p>Once the insurance has paid, what remains on the claim is the
 patient’s balance, shown in the claim’s <em>Pat Balance</em> and in the

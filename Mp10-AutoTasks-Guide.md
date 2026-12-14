@@ -32,6 +32,8 @@ every day:
 - asking insurers whether a patient's **coverage is active**,
 - texting patients an **appointment reminder** with a link to confirm or cancel,
 - texting patients a **birthday greeting**, if you switch it on,
+- **closing claims** once their month-end reports are final, so those reports
+  keep printing the same figures, if you switch it on,
 - e-mailing a **weekly status** of the practice to the people who run it, if
   you switch it on,
 - keeping a **modality worklist** in step with the schedule, so imaging
@@ -1835,6 +1837,143 @@ takes full effect with the next **Update Data Dictionary**; until then the
 calendar program itself ignores the notification, as long as it is the version
 delivered with this feature.
 
+# Closing claims
+
+A month-end report should print the same figures in March that it printed in
+January. It cannot while old claims can still be edited: removing a procedure
+line or retyping an amount on a claim from last year changes every month-end
+that claim was ever on, with no payment or adjustment to explain the
+difference.
+
+A **closed** claim keeps its procedure lines, their amounts and dates, its
+service date and its primary payer. Its balance can still change, but only
+through a payment or an adjustment, which carry their own date. Everything
+else on the claim — diagnoses, the referring and performing physician, the
+facility, the ICN, notes, tags — can still be edited.
+
+## The settings
+
+| Section | Entry | Example | Default | What it means |
+|---|---|---|---|---|
+| `BILLING` | `DAYS_INTO_MONTH_BEFORE_CLOSING` | `16` | `0` | How many days into the next month a month's claims stay open. `0` closes nothing by date |
+| `BILLING` | `CLOSE_CLAIMS_ON_PAYER_ANSWER` | `YES` | `NO` | `YES` also closes a claim as soon as the insurer has answered it |
+| `BILLING` | `CLAIMS_CLOSED_THRU` | `20261130` | *(blank)* | Written by AutoTasks: claims created on or before this day are closed. Do not edit, except to reopen a period (below) |
+| `BILLING` | `LAST_CLAIM_CLOSE_RUN` | `20261217` | *(blank)* | Written by AutoTasks: the last day it did this work. Do not edit |
+
+The entries appear in the settings list the first time AutoTasks runs after the
+update; you do not have to create them.
+
+## Closing by date
+
+The days are counted from the month the claim was **created**, not from the
+date of service. With `16`:
+
+- every claim created in November can be changed through 16 December;
+- from 17 December all of them are closed, the one created on the 1st and the
+  one created on the 30th alike.
+
+The 16th is also the day the automated reports set to **End of Each Period**
+go out, covering November: the last figures before the month closes at
+midnight.
+
+### Closing a whole month later
+
+Set the days to `31`. No month has a day after the 31st, so a month's claims
+stay open through the whole of the next month and close when the month after
+that begins:
+
+- every claim created in September can be changed through 31 October;
+- from 1 November all of them are closed.
+
+**End of Each Period** reports then go out on the last day of every month —
+the 31st, the 30th, or the 28th or 29th of February — covering the month that
+closes that night.
+
+Use `31`, not `30`. With `30`, September would close on 31 October but October
+not until 1 December, because November has no day after the 30th.
+
+So the setting is the answer to one question: *by which day of the month do we
+treat last month's reports as final?*
+
+Nothing has to run for this to take effect. The billing module, the patients
+module and Mp10 Web all work the closing date out the same way, so a claim is
+closed on its day even at a site where nobody prints the ageing report. Once a
+day AutoTasks also writes the date into `CLAIMS_CLOSED_THRU`, which is what
+keeps a period closed if the number of days is changed later.
+
+Two things to know before you set it:
+
+- **Setting the days closes every older claim at once**, the moment the
+  setting is saved. Tell the billing staff first: anything they were still
+  correcting on an old claim has to be finished, or done with an adjustment.
+- With `29` or `30`, the closing day falls a day or two earlier in February
+  than the number says, and the months do not all close alike. Use `28` or
+  less for a day inside the next month, or `31` for a whole month later.
+
+## Closing when the insurer answers
+
+With `CLOSE_CLAIMS_ON_PAYER_ANSWER` set to `YES`, AutoTasks also closes, once
+a day, each open claim that has
+
+- an insurance payment or an insurance adjustment posted to it, or
+- a line on an electronic remittance (835), paid or denied.
+
+A patient's copay does not close a claim. Neither does sending the claim, nor
+a rejection from the clearinghouse: a rejected claim never reached the
+insurer, and it is corrected and sent again.
+
+Each claim closed this way gets a line in the audit trail, by user AutoTasks,
+on the day it was closed.
+
+Switch this on only with `DAYS_INTO_MONTH_BEFORE_CLOSING` above zero. With no
+closing date, nearly every claim the practice ever billed would have to be
+closed one by one; AutoTasks refuses a pass of more than 10,000 claims and
+says so in its log.
+
+## What the billing staff see
+
+A closed claim opens with a red bar: *Claim is Closed*. The line and amount
+cells do not accept changes.
+
+To cancel a line, press **Del** on it. The line is not removed. Mp10 asks
+whether to post an adjustment for what the line still owes — the insurance
+part and the patient part are shown — and, on Yes, posts it dated today and
+refreshes the Payments tab. To change an amount, post the difference from the
+Payments tab.
+
+In Mp10 Web, saving a closed claim with a line added, removed or changed, or
+with another service date or primary payer, is refused with a message saying
+so. Any other change saves.
+
+## Seeing what would happen without changing anything
+
+From the folder where AutoTasks is installed:
+
+```
+AutoTasks.exe --close-claims-dump
+```
+
+It prints the settings, the date claims are closed through, how many claims
+are closed and open, and how many open claims the insurer has already
+answered. It closes nothing. For another day, add the date:
+
+```
+AutoTasks.exe --close-claims-dump 20270117
+```
+
+## Reopening a period
+
+There is no button for it, on purpose. If a closed month really has to be
+corrected, an administrator sets `CLAIMS_CLOSED_THRU` back to the last day
+that should stay closed (for example `20261031`), and sets
+`DAYS_INTO_MONTH_BEFORE_CLOSING` to `0` for as long as the period must stay
+open — while the days are above zero the period stays closed whatever the
+stored date says. Claims closed because the insurer answered stay closed, and
+so do the ones an ageing report closed when it was printed, as it did before
+this version. Put both settings back when
+the correction is done, and expect the reports of that period to print
+different figures afterwards.
+
 # Electronic remittances (EOB / ERA PDFs)
 
 Insurers publish payment advices — remittance notices, ERAs, EOBs — to their
@@ -2757,7 +2896,8 @@ tab:
 
 **End of Each Period** uses the day of the month set in `BILLING` /
 `DAYS_INTO_MONTH_BEFORE_CLOSING`. If that setting is `0` or missing, these
-reports never run.
+reports never run. In a month shorter than the setting they run on its last
+day, so `31` means the last day of every month. See *Closing claims*.
 
 Use **Monthly, on day** when the previous month is not finished on the 1st,
 for example when the last day's work is still being entered that morning.

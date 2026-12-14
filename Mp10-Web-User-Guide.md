@@ -450,6 +450,25 @@ group. That group grants only the adjustment permission, so an operator who
 posts adjustments needs BillingUsers as well — AdjustmentAuthUsers on its own
 does not open the Claims page.
 
+### Closed claims
+
+After its closing day a claim is **closed**, so that month-end reports keep
+printing the same figures; the claim's details then show *Closed: Yes*. Your
+administrator sets the day. It is counted from the month the claim was
+created: with a closing day of 16, every claim created in November closes on
+17 December.
+
+On a closed claim you cannot add or remove a procedure line, change a line's
+code, units, amounts or dates, or change the service date or the primary
+payer. **Save** refuses, and the message says which of those it was. Change
+the balance by posting a payment or an adjustment instead (see *Payments*).
+Everything else on the claim still saves: diagnoses, the performing
+physician, the facility, the ICN, tags, a line's description, place of
+service and diagnosis pointer.
+
+The *Mp10 Patients, Billing and Payments — User's Guide* has the whole subject under *Closed
+claims*.
+
 ### Tags
 
 A tag is a short label on a claim. Most are raised by a **check** that read the
