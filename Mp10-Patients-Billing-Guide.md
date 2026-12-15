@@ -1956,7 +1956,9 @@ the price fills in, check the modifiers are still on the line.
 In the Claims grid, select claims and click **Analyze 837** in the side panel.
 Mp10 reviews them all and prints a list of warnings: missing or invalid
 codes, duplicate diagnoses, codes that need a seventh character or a side,
-missing place of service, the tags each claim carries, and what the CMS
+missing place of service, the tags each claim carries (all but *Denied
+Before* and *Refused For This Patient*, which are the payer's history,
+not errors), and what the CMS
 diagnosis lists say about each line (the same sentences as the *ICD10 Not On
 NCD List*, *ICD10 Not Valid As Primary* and *Sex Conflict* tags). Nothing is
 changed or sent.
