@@ -2791,10 +2791,10 @@ acknowledgements, claim statuses and remittances — and processes it, so the
 flags in the grid are up to date afterwards.
 
 Supervisors and Administrators also have *Actions → Send Outbound 837 Claims*,
-which lists the claims files waiting in the outbound folder and sends them,
-and *Actions → Fetch X12 Inbound Responses*, which collects and processes
-the clearinghouse's files on demand. Normally AutoTasks does both on a
-schedule; see the *Mp10 AutoTasks* guide.
+which lists the claims files waiting in the outbound folder and sends them.
+Normally AutoTasks sends them on a schedule. Collecting the clearinghouse's
+files has no menu option: AutoTasks collects and processes them; see
+*Collecting files from the clearinghouse* in the *Mp10 AutoTasks* guide.
 
 ## On paper
 

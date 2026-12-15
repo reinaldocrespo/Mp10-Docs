@@ -391,13 +391,15 @@ having to go and look.
 |---|---|---|---|
 | `NOTIFY_EMAIL` | `support@structuredsystems.com` | `support@structuredsystems.com` | Who to notify. Blank = do not send |
 
-On a normal night you get **two** messages:
+Each backup sends **one** message, when everything is finished. The first line
+gives the result of the whole night, then come the details of the database
+backup, and under a line of dashes the details of the zip archive, with any
+older archives that were deleted to stay within `MAX_BACKUPS_TO_KEEP`.
 
-1. when the database backup finishes, and
-2. when the zip archive finishes — this one also lists any older archives that
-   were deleted to stay within `MAX_BACKUPS_TO_KEEP`.
+**A step that failed shows in red**: the words `FAILED`, `INTERRUPTED` and
+`INCOMPLETE` wherever they appear in the message.
 
-The second message is the more useful of the two, because rotation is the only
+The archive part is the more useful of the two, because rotation is the only
 part of the process that destroys anything, and this is the only record you get
 of it.
 
@@ -443,7 +445,7 @@ be sent.
 ### When something goes wrong
 
 Failures are e-mailed too, with `FAILED` in the subject so you can spot or
-filter them. There are two, and they mean very different things.
+filter them, or `INTERRUPTED`. They mean very different things.
 
 **`Mp10 backup FAILED`** — the database backup did not happen. There is no new
 copy of your data today. The message carries the error the database server
@@ -462,8 +464,18 @@ ADS error       : 7077
 ADS message     : The specified path is invalid
 ```
 
-**`Mp10 backup archive FAILED`** — less serious. The backup itself worked and
-today's data is safe in `BACKUP_PATH`; only the zip step failed, so there is no
+**`Mp10 backup FAILED, incomplete`** — the backup ran to the end, but the
+database server could not copy one or more tables. The message names each one
+with the server's error. Those tables are not in the backup, or only an older
+copy of them is. The usual causes are a program that had the table open for its
+own use only (error 7008) and another backup of the same database still running
+(error 7131). The zip is still made, the dashboard shows the backup as failed,
+and older archives are rotated as on any night — so act on it before the last
+complete one is rotated out.
+
+**`Mp10 backup completed, archive FAILED`** — less serious. The message opens
+with *The Mp10 hot backup completed, but the zip archive FAILED.* The backup
+itself worked and today's data is safe in `BACKUP_PATH`; only the zip step failed, so there is no
 dated archive for today and **nothing was rotated or deleted**. Usually a full
 disk, a permission problem on `BACKUP_ZIP_PATH`, or Python missing from the
 server.

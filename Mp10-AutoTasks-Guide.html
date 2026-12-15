@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-14" />
+  <meta name="dcterms.date" content="2026-12-15" />
   <title>Mp10 AutoTasks — Administrator’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">Backups, electronic remittances, modality worklist,
 and automated reports</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">14 December 2026</p>
+<p class="date">15 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -1133,14 +1133,15 @@ not</strong> — so you find out without having to go and look.</p>
 </tr>
 </tbody>
 </table>
-<p>On a normal night you get <strong>two</strong> messages:</p>
-<ol type="1">
-<li>when the database backup finishes, and</li>
-<li>when the zip archive finishes — this one also lists any older
-archives that were deleted to stay within
-<code>MAX_BACKUPS_TO_KEEP</code>.</li>
-</ol>
-<p>The second message is the more useful of the two, because rotation is
+<p>Each backup sends <strong>one</strong> message, when everything is
+finished. The first line gives the result of the whole night, then come
+the details of the database backup, and under a line of dashes the
+details of the zip archive, with any older archives that were deleted to
+stay within <code>MAX_BACKUPS_TO_KEEP</code>.</p>
+<p><strong>A step that failed shows in red</strong>: the words
+<code>FAILED</code>, <code>INTERRUPTED</code> and
+<code>INCOMPLETE</code> wherever they appear in the message.</p>
+<p>The archive part is the more useful of the two, because rotation is
 the only part of the process that destroys anything, and this is the
 only record you get of it.</p>
 <pre><code>The Mp10 backup archive was created and verified.
@@ -1177,8 +1178,8 @@ are not configured, backups still run normally; only the notification is
 lost, and the log records that it could not be sent.</p>
 <h3 id="when-something-goes-wrong">When something goes wrong</h3>
 <p>Failures are e-mailed too, with <code>FAILED</code> in the subject so
-you can spot or filter them. There are two, and they mean very different
-things.</p>
+you can spot or filter them, or <code>INTERRUPTED</code>. They mean very
+different things.</p>
 <p><strong><code>Mp10 backup FAILED</code></strong> — the database
 backup did not happen. There is no new copy of your data today. The
 message carries the error the database server reported, which is usually
@@ -1193,11 +1194,21 @@ Ran for         : 00:00:06
 
 ADS error       : 7077
 ADS message     : The specified path is invalid</code></pre>
-<p><strong><code>Mp10 backup archive FAILED</code></strong> — less
-serious. The backup itself worked and today’s data is safe in
-<code>BACKUP_PATH</code>; only the zip step failed, so there is no dated
-archive for today and <strong>nothing was rotated or deleted</strong>.
-Usually a full disk, a permission problem on
+<p><strong><code>Mp10 backup FAILED, incomplete</code></strong> — the
+backup ran to the end, but the database server could not copy one or
+more tables. The message names each one with the server’s error. Those
+tables are not in the backup, or only an older copy of them is. The
+usual causes are a program that had the table open for its own use only
+(error 7008) and another backup of the same database still running
+(error 7131). The zip is still made, the dashboard shows the backup as
+failed, and older archives are rotated as on any night — so act on it
+before the last complete one is rotated out.</p>
+<p><strong><code>Mp10 backup completed, archive FAILED</code></strong> —
+less serious. The message opens with <em>The Mp10 hot backup completed,
+but the zip archive FAILED.</em> The backup itself worked and today’s
+data is safe in <code>BACKUP_PATH</code>; only the zip step failed, so
+there is no dated archive for today and <strong>nothing was rotated or
+deleted</strong>. Usually a full disk, a permission problem on
 <code>BACKUP_ZIP_PATH</code>, or Python missing from the server.</p>
 <p><strong><code>Mp10 backup INTERRUPTED</code></strong> — the backup
 started and AutoTasks stopped before it finished. Whatever is in
