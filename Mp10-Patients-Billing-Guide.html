@@ -4187,6 +4187,13 @@ left out of the professional Unbilled Report</td>
 is Inactive</em>. Old claims keep it</td>
 </tr>
 <tr>
+<td><strong>Days to file claims</strong></td>
+<td>How many days after the date of service this payer accepts a claim.
+A claim never sent to the payer stays open until those days are over,
+even past its closing day (see <em>Closed claims</em>). 0 gives no extra
+days</td>
+</tr>
+<tr>
 <td><strong>Billing Fees From</strong></td>
 <td>Institutional only: whether the payer is billed by DRG/APC, private
 rates or the fee schedule</td>
@@ -4488,6 +4495,15 @@ comes back on an electronic remittance, paid or denied. A patient’s
 copay does not close a claim. Neither does sending it, nor a rejection
 from the clearinghouse: that claim never reached the insurer, so you
 correct it and send it again.</p>
+<p>A claim that was <strong>never sent</strong> stays open past its
+closing day while the payer still accepts it: until the payer’s <em>Days
+to file claims</em> (on the payer’s record), counted from the date of
+service, are over. Never sent means the claim has no status (no flag),
+no answer from the clearinghouse or the payer, and no insurance payment
+or adjustment. A claim sent but not yet acknowledged also counts as
+never sent until its first answer arrives. Once the days are over, or
+the claim gets its first answer, it closes as any other. A payer with 0
+days gets no extra time.</p>
 <p>If no closing day is set, claims are never closed.</p>
 <h2 id="how-you-can-tell">How you can tell</h2>
 <p>The claim window opens with a red bar: <em>Claim is Closed</em>. In

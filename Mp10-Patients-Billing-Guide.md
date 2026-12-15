@@ -2819,6 +2819,7 @@ On the **Ins Info** tab:
 | **Professional** / **Institutional** | Whether this payer's electronic claims go out as professional (837P, the CMS-1500 content) or institutional (837I, UB-04), and which NCCI tables the claim checks use for it |
 | **Form #** | Which paper form prints for this payer. A payer with no form number cannot print a paper claim (*Undefined Insurance Form*) and is left out of the professional Unbilled Report |
 | **In-active** | The payer can no longer be put on a card or a claim: *Insurance is Inactive*. Old claims keep it |
+| **Days to file claims** | How many days after the date of service this payer accepts a claim. A claim never sent to the payer stays open until those days are over, even past its closing day (see *Closed claims*). 0 gives no extra days |
 | **Billing Fees From** | Institutional only: whether the payer is billed by DRG/APC, private rates or the fee schedule |
 
 On the **X12** tab:
@@ -3031,6 +3032,15 @@ when an insurance payment or adjustment is posted to it or it comes back on
 an electronic remittance, paid or denied. A patient's copay does not close a
 claim. Neither does sending it, nor a rejection from the clearinghouse: that
 claim never reached the insurer, so you correct it and send it again.
+
+A claim that was **never sent** stays open past its closing day while the
+payer still accepts it: until the payer's *Days to file claims* (on the
+payer's record), counted from the date of service, are over. Never sent means
+the claim has no status (no flag), no answer from the clearinghouse or the
+payer, and no insurance payment or adjustment. A claim sent but not yet
+acknowledged also counts as never sent until its first answer arrives. Once
+the days are over, or the claim gets its first answer, it closes as any
+other. A payer with 0 days gets no extra time.
 
 If no closing day is set, claims are never closed.
 

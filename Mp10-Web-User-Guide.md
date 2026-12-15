@@ -458,7 +458,9 @@ and a balance cannot be made to disappear by deleting a line: it stays until
 a payment or an adjustment is posted. The claim's details show *Closed: Yes*. Your
 administrator sets the day. It is counted from the month the claim was
 created: with a closing day of 16, every claim created in November closes on
-17 December.
+17 December. A claim never sent to the payer stays open longer, until the
+payer's days to file claims (set on the payer's record in the desktop
+programs) are over, counted from the date of service.
 
 On a closed claim you cannot add or remove a procedure line, change a line's
 code, revenue code, units, amounts or dates, or change the service date or

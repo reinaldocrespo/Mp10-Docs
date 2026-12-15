@@ -1977,6 +1977,19 @@ insurer, and it is corrected and sent again.
 Each claim closed this way gets a line in the audit trail, by user AutoTasks,
 on the day it was closed.
 
+## Claims never sent stay open
+
+A claim that was never sent is not closed, by date or by flag, while its
+payer still accepts it: until the payer's **Days to file claims** (Insurance
+Companies, *Ins Info* tab), counted from the date of service, are over. Never
+sent means no status on the claim, no row from a 999, 277 or 835 and no
+insurance payment or adjustment. Nothing is written to the claim for this: it
+is worked out each time the claim is opened or saved, so the claim closes by
+itself the day after the last day, or as soon as its first answer arrives.
+A payer with 0 days (the value every payer starts with) gets no extra time.
+
+`AutoTasks --close-claims-dump` shows how many claims this keeps open today.
+
 Switch this on only with `DAYS_INTO_MONTH_BEFORE_CLOSING` above zero. With no
 closing date, nearly every claim the practice ever billed would have to be
 closed one by one; AutoTasks refuses a pass of more than 10,000 claims and
