@@ -175,6 +175,12 @@ This card covers the **last 90 days** of active encounters:
   the line to open the Claims grid with its filter already set to exactly
   these claims: *Missing Flag*, *Primary claims only* and *Srv From / Srv
   Thru* on the same 90 days.
+- **Claims with the patient's share counted twice** (red) — claims that bill
+  the patient for a share and also assign the same share to the
+  complementary payer, so the insurance balance reads below zero by that
+  amount. Counted by the date the claim's status was set. Posting no longer
+  does this; the line finds claims made that way before. Click the line to
+  open the Claims grid on exactly these claims.
 - **of N encounters · last 90 days** — the total the unbilled and paid
   figures are counted from. The rejected and no-status figures have their own
   basis, above.

@@ -4964,6 +4964,19 @@ claim.</li>
 amount.</li>
 </ul>
 <p>Posting a check twice never creates a second secondary claim.</p>
+<p><strong>The patient’s share is counted once.</strong> A claim line
+can already bill the patient for a share (its <em>Deduct</em>). When the
+payer then assigns that share to the complementary payer and the patient
+has not paid it, posting moves it off the patient: an adjustment with
+the reason <em>Moved to complementary insurance</em> clears it from the
+patient’s balance (it shows on payment and adjustment reports on the
+check’s date), and only what the payer assigned beyond it is recorded as
+coinsurance. The secondary claim still bills the whole share. A share
+the patient already paid stays with the patient. Posting the check again
+moves nothing a second time.</p>
+<p>Without a complementary payer the same rule applies to deductibles:
+what the claim already billed the patient is not charged to the patient
+again.</p>
 <h2 id="when-a-claim-is-not-found">When a claim is not found</h2>
 <p>A grey dot means Mp10 could not tell which claim the payer was paying
 — the payer quoted a number Mp10 does not know. Those lines do not post;
@@ -5196,6 +5209,13 @@ the claim.</p>
 <p>When you save, the claim’s balances and flag are recalculated, and a
 secondary claim is created if you assigned coinsurance and the claim has
 a complementary payer.</p>
+<p>Coinsurance typed on a line the patient was already billed for is
+counted once, as in posting (see <em>Complementary insurance
+claims</em>): the part the patient still owes is moved off the patient
+with the reason <em>Moved to complementary insurance</em>. A negative
+<em>CoIns</em> (the button that reverts the coinsurance) first puts back
+on the patient what was moved, with the reason <em>Moved back from
+complementary insurance</em>.</p>
 <h2 id="patient-payments">Patient payments</h2>
 <p>Payments from the patient are posted with <strong>Pat
 Payment</strong> — from the patients grid at the front desk (Part I), or

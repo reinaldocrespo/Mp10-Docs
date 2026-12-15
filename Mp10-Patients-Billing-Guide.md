@@ -3394,6 +3394,19 @@ over:
 
 Posting a check twice never creates a second secondary claim.
 
+**The patient's share is counted once.** A claim line can already bill the
+patient for a share (its *Deduct*). When the payer then assigns that share to
+the complementary payer and the patient has not paid it, posting moves it off
+the patient: an adjustment with the reason *Moved to complementary insurance*
+clears it from the patient's balance (it shows on payment and adjustment
+reports on the check's date), and only what the payer assigned beyond
+it is recorded as coinsurance. The secondary claim still bills the whole
+share. A share the patient already paid stays with the patient. Posting the
+check again moves nothing a second time.
+
+Without a complementary payer the same rule applies to deductibles: what the
+claim already billed the patient is not charged to the patient again.
+
 ## When a claim is not found
 
 A grey dot means Mp10 could not tell which claim the payer was paying — the
@@ -3584,6 +3597,13 @@ The **Previous** tab lists everything already posted to the claim.
 When you save, the claim's balances and flag are recalculated, and a
 secondary claim is created if you assigned coinsurance and the claim has a
 complementary payer.
+
+Coinsurance typed on a line the patient was already billed for is counted
+once, as in posting (see *Complementary insurance claims*): the part the
+patient still owes is moved off the patient with the reason *Moved to
+complementary insurance*. A negative *CoIns* (the button that reverts the
+coinsurance) first puts back on the patient what was moved, with the reason
+*Moved back from complementary insurance*.
 
 ## Patient payments
 
