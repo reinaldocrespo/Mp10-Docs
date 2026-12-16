@@ -571,11 +571,18 @@ Claims already fully paid (green flag) or overpaid are left out as well:
 a tag on them can no longer prevent a rejection. Tags that a user added
 by hand are not counted. Every check, and the tag each one places, is
 described in the next chapter, <em>The claim checks</em>.</p>
-<p>The count, and the list behind it, cover every tag a check places:
-the diagnosis, modifier, NCCI, payer and denial-history tags alike. Two
-tags are left out on purpose: <em>Unattached Patient Payments</em>,
-which is not an error in the claim, and any tag a user added by
-hand.</p>
+<p>The count, and the list behind it, cover the tags a check places for
+an error in the claim: the diagnosis, modifier, NCCI and payer tags.
+Some tags are left out on purpose:</p>
+<ul>
+<li><em>Denied Before</em> and <em>Refused For This Patient</em>. They
+report the payer’s history, not an error to fix, so they would hide the
+real errors in the list. They still show on the claim window, and the
+weekly status e-mail leaves them out too.</li>
+<li><em>Unattached Patient Payments</em>, which is not an error in the
+claim.</li>
+<li>Any tag a user added by hand.</li>
+</ul>
 <p>Each of those claims is likely to be rejected or denied if it goes
 out as it is. Working this line before the claims are sent is far
 cheaper than working the rejections afterwards.</p>
@@ -615,7 +622,8 @@ patient</strong></td>
 </tr>
 <tr>
 <td>Insurance</td>
-<td>The payer</td>
+<td>The payer, with the 271 icon when the payer has answered an
+eligibility request for this patient (see below)</td>
 </tr>
 <tr>
 <td>Tags</td>
@@ -632,6 +640,44 @@ patient</strong></td>
 </tbody>
 </table>
 <p>The list title says how many claims it holds.</p>
+<p><strong>The 271 icon</strong> in the <em>Insurance</em> column is the
+same one the Claims grid shows. It reflects the payer’s latest
+eligibility answer (271) for this patient, the same answer the
+<em>Insurance Sex Mismatch</em> and <em>Insurance DOB Mismatch</em>
+checks read:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Icon</th>
+<th>The payer’s answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green</td>
+<td>Valid</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>Not valid</td>
+</tr>
+<tr>
+<td>Yellow</td>
+<td>The payer has a different sex or date of birth for the patient</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Click the icon</strong> to see what the payer answered. The
+patient’s eligibility responses open on top of the list, positioned on
+that answer. They are listed for the patient, not only for this claim,
+because the answer is often from another visit. Fix the patient’s
+demographics or insurance card from what the payer says, then save the
+claim again so its tags are checked again. No icon means the payer has
+not answered an eligibility request for this patient.</p>
 <h2 id="opening-a-claim-and-finding-out-why">Opening a claim and finding
 out why</h2>
 <p><strong>Double-click the claim number</strong> (or any column other

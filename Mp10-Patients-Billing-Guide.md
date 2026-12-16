@@ -2406,6 +2406,10 @@ left it.
 | *Notes* | Anything worth keeping: who at the payer said so, or the notice it came from |
 | *Changed by* | Filled in by Mp10 with the user who last saved the rule |
 
+### Finding a payer's rules
+
+Type part of a payer's name in **Show insurance**, under the list, to see only the rules of the payers whose name contains it. For example, *MMM* keeps every MMM plan. The magnifying glass beside it picks one payer from your insurance list. Rules for *All payers* always stay in the list, because they apply to that payer too. Clear the field to see every rule again.
+
 ### Adding a rule
 
 1. Press **New** (or Insert). The fields below the list open for typing.

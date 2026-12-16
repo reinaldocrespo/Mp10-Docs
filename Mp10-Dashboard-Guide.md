@@ -271,10 +271,16 @@ that a user added by hand are not counted. Every check,
 and the tag each one places, is described in the next chapter, *The claim
 checks*.
 
-The count, and the list behind it, cover every tag a check places: the
-diagnosis, modifier, NCCI, payer and denial-history tags alike. Two tags are
-left out on purpose: *Unattached Patient Payments*, which is not an error in
-the claim, and any tag a user added by hand.
+The count, and the list behind it, cover the tags a check places for an error
+in the claim: the diagnosis, modifier, NCCI and payer tags. Some tags are left
+out on purpose:
+
+- *Denied Before* and *Refused For This Patient*. They report the payer's
+  history, not an error to fix, so they would hide the real errors in the
+  list. They still show on the claim window, and the weekly status e-mail
+  leaves them out too.
+- *Unattached Patient Payments*, which is not an error in the claim.
+- Any tag a user added by hand.
 
 Each of those claims is likely to be rejected or denied if it goes out as it
 is. Working this line before the claims are sent is far cheaper than working
@@ -290,12 +296,30 @@ Click the line. A list opens with one row per claim, newest first:
 | MedRec | The patient's record number. **Double-click it to open the patient** |
 | Patient | Last name, first name |
 | Service date | The claim's date of service |
-| Insurance | The payer |
+| Insurance | The payer, with the 271 icon when the payer has answered an eligibility request for this patient (see below) |
 | Tags | Every tag on the claim, separated by semicolons |
 | Saved by | The user who last saved the claim |
 | Saved | When it was last saved |
 
 The list title says how many claims it holds.
+
+**The 271 icon** in the *Insurance* column is the same one the Claims grid
+shows. It reflects the payer's latest eligibility answer (271) for this patient,
+the same answer the *Insurance Sex Mismatch* and *Insurance DOB Mismatch*
+checks read:
+
+| Icon | The payer's answer |
+|---|---|
+| Green | Valid |
+| Red | Not valid |
+| Yellow | The payer has a different sex or date of birth for the patient |
+
+**Click the icon** to see what the payer answered. The patient's eligibility
+responses open on top of the list, positioned on that answer. They are listed
+for the patient, not only for this claim, because the answer is often from
+another visit. Fix the patient's demographics or insurance card from what the
+payer says, then save the claim again so its tags are checked again. No icon
+means the payer has not answered an eligibility request for this patient.
 
 ## Opening a claim and finding out why
 
