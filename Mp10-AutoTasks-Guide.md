@@ -871,6 +871,12 @@ Six sections, in this order:
    the dashboard's 90. The dashboard stops at 90 days; this line shows what
    has passed out of its view, which is also what is closest to a payer's
    filing limit.
+
+   **Unbilled encounters within 7 days of the payer's filing limit** counts
+   unbilled active encounters of any date whose deadline (the encounter's date
+   plus the payer's *Days to file claims*) is 7 days away or less, with the
+   oldest such encounter's date. Payers with *Days to file claims* at 0 are
+   not counted. It is the same count as the dashboard's Billing card line.
 2. **Accounts receivable** — what is owed to the practice as of the end of
    the week, in dollars, by the age of the claim: 0-30, 31-60, 61-90, 91-180
    and over 180 days, with insurance and patient balances apart, a total, and

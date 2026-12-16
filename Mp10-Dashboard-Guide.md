@@ -159,6 +159,15 @@ This card covers the **last 90 days** of active encounters:
 - **Unbilled encounters** (amber) — encounters with no claim. Click the line to
   open the Unbilled Encounters grid on those same 90 days. See the chapter
   *Unbilled encounters*.
+- **Unbilled encounters within 7 days of the filing limit** (red) — unbilled
+  active encounters, of **any date**, whose payer's filing deadline is 7 days
+  away or less: the encounter's date plus the payer's **Days to file claims**
+  (Insurance screen). Payers with Days to file claims at 0 have no deadline
+  set and are never counted. Click the line to open the Unbilled Encounters
+  grid from the oldest of these encounters to today; they are the rows painted
+  pink. The same count shows on the status bar at the bottom of the window,
+  in red, and clicking it does the same. At zero the line is grey and the
+  status-bar item is gone.
 - **Claims rejected in the last 90 days** (red) — claims whose most recent
   status is a rejection, counted by the date the rejection was recorded, not
   by the encounter's date. A rejection that arrives this week on a claim from
@@ -1104,6 +1113,21 @@ registration speeds billing up. For each encounter:
   the list.
 - **If the patient did not show up**, or the encounter was created by mistake,
   mark it **inactive** as described below.
+
+### Days left to file
+
+The grid's **DaysLeft** column, after the date, is how many days remain to
+file the claim with the payer: the encounter's date plus the payer's **Days
+to file claims** (Insurance screen), less today. **0** is the last day. It is
+blank when the encounter already has a claim or the payer has no deadline set
+(Days to file claims at 0). Click the column's header to sort by it: the most
+urgent first, blanks last.
+
+- **Pink rows** have 7 days or fewer left. Bill these first.
+- **Rose rows** (a deeper pink) are **past** the deadline (a negative number).
+  The payer may refuse them as late.
+
+Inactive encounters are never painted.
 
 ## Inactivating a no-show encounter
 

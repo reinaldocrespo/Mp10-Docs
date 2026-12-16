@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-15" />
+  <meta name="dcterms.date" content="2026-12-16" />
   <title>Mp10 Patients, Billing and Payments — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -149,7 +149,7 @@ Guide</h1>
 <p class="subtitle">From the patient at the front desk to the payment on
 the claim</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">15 December 2026</p>
+<p class="date">16 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -473,6 +473,8 @@ claims</a></li>
 <ul>
 <li><a href="#a-payment-on-one-claim" id="toc-a-payment-on-one-claim">A
 payment on one claim</a></li>
+<li><a href="#moving-the-patients-deductible-to-the-complementary-payer" id="toc-moving-the-patients-deductible-to-the-complementary-payer">Moving
+the patient’s deductible to the complementary payer</a></li>
 <li><a href="#patient-payments" id="toc-patient-payments">Patient
 payments</a></li>
 <li><a href="#adjusting-balances-in-bulk" id="toc-adjusting-balances-in-bulk">Adjusting balances in bulk</a></li>
@@ -5233,6 +5235,84 @@ with the reason <em>Moved to complementary insurance</em>. A negative
 <em>CoIns</em> (the button that reverts the coinsurance) first puts back
 on the patient what was moved, with the reason <em>Moved back from
 complementary insurance</em>.</p>
+<h2 id="moving-the-patients-deductible-to-the-complementary-payer">Moving
+the patient’s deductible to the complementary payer</h2>
+<p>Sometimes the primary payer’s deductible, coinsurance or copay ends
+up on the patient’s balance, but the patient has a complementary
+insurance that should pay it. This happens, for instance, when the
+<em>Comp Ins</em> was added to the claim after the primary’s payment was
+posted. Move it with the claim’s button. Do not adjust it off the
+patient by hand first.</p>
+<ol type="1">
+<li>Open the <strong>primary</strong> claim (not the complementary one)
+and go to its <strong>Pymnts</strong> tab.</li>
+<li>Click the button whose tooltip reads <strong>Move patient share to
+co-ins</strong>.</li>
+<li>The <em>Single Payment Dialog</em> opens already filled in:
+<ul>
+<li><em>CoIns</em> on each line is what the patient still owes on that
+line;</li>
+<li><em>Check #</em> is the primary payer’s latest payment on the claim
+(blank if the primary has not paid);</li>
+<li>the check and deposit dates are today.</li>
+</ul></li>
+<li>Check the amounts. To move only part of the share, for example only
+the deductible, lower <em>CoIns</em> on that line. Do not enter anything
+in <em>PSubstct</em>: the move takes the amount off the patient by
+itself.</li>
+<li><strong>Save</strong>. Cancel posts nothing.</li>
+</ol>
+<p>On Save:</p>
+<ul>
+<li>the amount leaves the patient’s balance as an adjustment with the
+reason <em>Moved to complementary insurance</em>;</li>
+<li>the complementary claim is <strong>created</strong> for that amount,
+or adjusted if it already exists. Send it like any other claim.</li>
+</ul>
+<p>The button does nothing, and says why, when:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>This claim has no co-ins payer.</em></td>
+<td>Fill in <em>Comp Ins</em> on the claim and save it first</td>
+</tr>
+<tr>
+<td><em>This is the complementary claim; open its primary.</em></td>
+<td>The move is made from the primary claim</td>
+</tr>
+<tr>
+<td><em>The patient owes nothing on this claim: the share was already
+paid or adjusted.</em></td>
+<td>See below</td>
+</tr>
+</tbody>
+</table>
+<p><strong>If the share was already adjusted off the patient or paid by
+the patient</strong>, moving it now would count it twice. To fix it:</p>
+<ul>
+<li><strong>Adjusted off by hand:</strong> undo the patient adjustment,
+then use the button.</li>
+<li><strong>Paid by the patient:</strong> reverse the payment (refund
+it), then use the button.</li>
+</ul>
+<p>If you instead type the amount in <em>CoIns</em> yourself and the
+entry would count the share twice, Save warns you. The warning says the
+claim would be overpaid, or the patient left with a credit, gives the
+cause, and asks <em>Save anyway?</em> with <strong>No</strong> as the
+default. Answer <strong>No</strong> and follow the fix it names. One
+case is not caught: when the primary has not paid in full, a double
+count leaves the insurance balance at zero or above, so it looks like a
+normal coinsurance assignment.</p>
 <h2 id="patient-payments">Patient payments</h2>
 <p>Payments from the patient are posted with <strong>Pat
 Payment</strong> — from the patients grid at the front desk (Part I), or

@@ -3617,6 +3617,57 @@ complementary insurance*. A negative *CoIns* (the button that reverts the
 coinsurance) first puts back on the patient what was moved, with the reason
 *Moved back from complementary insurance*.
 
+## Moving the patient's deductible to the complementary payer
+
+Sometimes the primary payer's deductible, coinsurance or copay ends up on the
+patient's balance, but the patient has a complementary insurance that should
+pay it. This happens, for instance, when the *Comp Ins* was added to the claim
+after the primary's payment was posted. Move it with the claim's button. Do
+not adjust it off the patient by hand first.
+
+1. Open the **primary** claim (not the complementary one) and go to its
+   **Pymnts** tab.
+2. Click the button whose tooltip reads **Move patient share to co-ins**.
+3. The *Single Payment Dialog* opens already filled in:
+   - *CoIns* on each line is what the patient still owes on that line;
+   - *Check #* is the primary payer's latest payment on the claim (blank if
+     the primary has not paid);
+   - the check and deposit dates are today.
+4. Check the amounts. To move only part of the share, for example only the
+   deductible, lower *CoIns* on that line. Do not enter anything in
+   *PSubstct*: the move takes the amount off the patient by itself.
+5. **Save**. Cancel posts nothing.
+
+On Save:
+
+- the amount leaves the patient's balance as an adjustment with the reason
+  *Moved to complementary insurance*;
+- the complementary claim is **created** for that amount, or adjusted if it
+  already exists. Send it like any other claim.
+
+The button does nothing, and says why, when:
+
+| Message | Meaning |
+|---|---|
+| *This claim has no co-ins payer.* | Fill in *Comp Ins* on the claim and save it first |
+| *This is the complementary claim; open its primary.* | The move is made from the primary claim |
+| *The patient owes nothing on this claim: the share was already paid or adjusted.* | See below |
+
+**If the share was already adjusted off the patient or paid by the patient**,
+moving it now would count it twice. To fix it:
+
+- **Adjusted off by hand:** undo the patient adjustment, then use the button.
+- **Paid by the patient:** reverse the payment (refund it), then use the
+  button.
+
+If you instead type the amount in *CoIns* yourself and the entry would count
+the share twice, Save warns you. The warning says the claim would be overpaid,
+or the patient left with a credit, gives the cause, and asks *Save anyway?*
+with **No** as the default. Answer **No** and follow the fix it names. One case is not
+caught: when the primary has not paid in full, a double count leaves the
+insurance balance at zero or above, so it looks like a normal coinsurance
+assignment.
+
 ## Patient payments
 
 Payments from the patient are posted with **Pat Payment** — from the patients

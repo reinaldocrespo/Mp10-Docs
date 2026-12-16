@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-15" />
+  <meta name="dcterms.date" content="2026-12-16" />
   <title>Mp10 Dashboard — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">The cards on the Billing and Patients main windows,
 and what to do about what they show</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">15 December 2026</p>
+<p class="date">16 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -267,7 +267,11 @@ is</a></li>
 <li><a href="#why-it-matters" id="toc-why-it-matters">Why it
 matters</a></li>
 <li><a href="#working-the-list" id="toc-working-the-list">Working the
-list</a></li>
+list</a>
+<ul>
+<li><a href="#days-left-to-file" id="toc-days-left-to-file">Days left to
+file</a></li>
+</ul></li>
 <li><a href="#inactivating-a-no-show-encounter" id="toc-inactivating-a-no-show-encounter">Inactivating a no-show
 encounter</a></li>
 </ul></li>
@@ -458,6 +462,16 @@ encounters:</p>
 <li><strong>Unbilled encounters</strong> (amber) — encounters with no
 claim. Click the line to open the Unbilled Encounters grid on those same
 90 days. See the chapter <em>Unbilled encounters</em>.</li>
+<li><strong>Unbilled encounters within 7 days of the filing
+limit</strong> (red) — unbilled active encounters, of <strong>any
+date</strong>, whose payer’s filing deadline is 7 days away or less: the
+encounter’s date plus the payer’s <strong>Days to file claims</strong>
+(Insurance screen). Payers with Days to file claims at 0 have no
+deadline set and are never counted. Click the line to open the Unbilled
+Encounters grid from the oldest of these encounters to today; they are
+the rows painted pink. The same count shows on the status bar at the
+bottom of the window, in red, and clicking it does the same. At zero the
+line is grey and the status-bar item is gone.</li>
 <li><strong>Claims rejected in the last 90 days</strong> (red) — claims
 whose most recent status is a rejection, counted by the date the
 rejection was recorded, not by the encounter’s date. A rejection that
@@ -1675,6 +1689,22 @@ has a claim it leaves the list.</li>
 was created by mistake, mark it <strong>inactive</strong> as described
 below.</li>
 </ul>
+<h3 id="days-left-to-file">Days left to file</h3>
+<p>The grid’s <strong>DaysLeft</strong> column, after the date, is how
+many days remain to file the claim with the payer: the encounter’s date
+plus the payer’s <strong>Days to file claims</strong> (Insurance
+screen), less today. <strong>0</strong> is the last day. It is blank
+when the encounter already has a claim or the payer has no deadline set
+(Days to file claims at 0). Click the column’s header to sort by it: the
+most urgent first, blanks last.</p>
+<ul>
+<li><strong>Pink rows</strong> have 7 days or fewer left. Bill these
+first.</li>
+<li><strong>Rose rows</strong> (a deeper pink) are <strong>past</strong>
+the deadline (a negative number). The payer may refuse them as
+late.</li>
+</ul>
+<p>Inactive encounters are never painted.</p>
 <h2 id="inactivating-a-no-show-encounter">Inactivating a no-show
 encounter</h2>
 <ol type="1">

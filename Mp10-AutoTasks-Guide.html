@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-15" />
+  <meta name="dcterms.date" content="2026-12-16" />
   <title>Mp10 AutoTasks — Administrator’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -148,7 +148,7 @@ a { color: inherit; }
 <p class="subtitle">Backups, electronic remittances, modality worklist,
 and automated reports</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">15 December 2026</p>
+<p class="date">16 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -1684,7 +1684,13 @@ one, and the change since the last e-mail that was sent.</p>
 have a second line, <strong>91 to 180 days ago</strong>: the same count
 for the 90 days before the dashboard’s 90. The dashboard stops at 90
 days; this line shows what has passed out of its view, which is also
-what is closest to a payer’s filing limit.</p></li>
+what is closest to a payer’s filing limit.</p>
+<p><strong>Unbilled encounters within 7 days of the payer’s filing
+limit</strong> counts unbilled active encounters of any date whose
+deadline (the encounter’s date plus the payer’s <em>Days to file
+claims</em>) is 7 days away or less, with the oldest such encounter’s
+date. Payers with <em>Days to file claims</em> at 0 are not counted. It
+is the same count as the dashboard’s Billing card line.</p></li>
 <li><p><strong>Accounts receivable</strong> — what is owed to the
 practice as of the end of the week, in dollars, by the age of the claim:
 0-30, 31-60, 61-90, 91-180 and over 180 days, with insurance and patient
