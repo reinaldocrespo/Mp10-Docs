@@ -1749,12 +1749,46 @@ the `I12.0` row and press **Move Up**, and the warning clears.
 what to check. It never refuses. It does not repeat the same list while nothing
 has changed, and the column keeps showing it.
 
-Two limits:
+### What the claim would be tagged with
 
-- **Checks that need the claim's lines stay on the claim.** *Wrong Side ICD10*,
-  *Bilateral CPT, One-Side ICD10*, *ICD10 Relation* and *Denied Before* judge the
-  codes against procedure lines and a payer, which the coding screen does not
-  have.
+The column also warns about the error tags the claim made from this encounter
+would get in billing, as far as the coding decides them. Each warning's full
+text names the tag.
+
+| The column says | What it means | Claim tag |
+|---|---|---|
+| *not valid first* | Medicare does not accept the first code as the principal diagnosis. Move the condition that was treated or examined to the top. A Z code first is not judged. | *ICD10 Not Valid As Primary* |
+| *NCD list for...* | A diagnostic or screening mammogram, or a bone density study, on the Cpts tab, and no coded diagnosis is on its CMS NCD list. A screening mammogram needs `Z12.31`. | *ICD10 Not On NCD List* |
+| *patient sex* | The code is on the CMS list for the other sex than the one on the patient's record. | *Sex Conflict* |
+| *sex of...* | The procedure belongs to the other sex, such as a screening mammogram for a man. | *Sex Conflict* |
+| *wrong side for...* | The procedure is coded RT (or LT), no code names that side or both sides, and this code names the other side. | *Wrong Side ICD10* |
+| *no side for...* | The procedure is coded RT (or LT), and the only code with a side leaves it open. | *ICD10 Side Unspecified* |
+| *one side for...* | A surgery coded 50, and the codes name one side only. Code the other side too, or the bilateral code. | *Bilateral CPT, One-Side ICD10* |
+| *claim pointer* | A claim already made from this encounter has a line pointing at a diagnosis number past the end of the list, usually after a code was deleted. Put the code back, or have the biller fix the line's *Diag*. | *ICD10 Relation* |
+| *listed twice* | The same code is on two rows. Delete one. | the claim analyzer's *Duplicate icd code* |
+
+The modifier is read from the Cpts tab's code as it was typed: `66984RT`,
+`66984-LT`, `66984 RT` and `15823-50` all count. When the Cpts tab is empty, the
+procedures of the claims already made from the encounter are used. Codes that
+start with a prefix in the billing setting `ICD10-LATERALITY-EXCLUDE` are not
+judged for side, as on the claim.
+
+Warnings about the list as a whole (*NCD list*, *sex of*, *claim pointer*) show
+on the first code's row. Procedures on the Cpts tab with no diagnosis at all
+are said on **Save**: the claim would be tagged *Missing ICD10s*. After changing
+the Cpts tab, go back to the Icd10s tab and the column is judged again.
+
+The NCD, principal-diagnosis and sex lists come with the CMS diagnosis lists. On
+a dictionary without them, those three checks say nothing.
+
+Three limits:
+
+- **No claim line exists yet, so every procedure is judged against every coded
+  diagnosis.** A warning means no pointer could make the claim clean. The claim
+  can still be tagged when a line points at the wrong code; that is the
+  biller's to fix, with the line's *Diag*.
+- **Denied Before stays on the claim.** It judges the codes against a payer's
+  history, which the coding screen does not read.
 - **A tag already on a claim stays until the claim is saved again.** After the
   coder corrects the codes, the biller opens the claim and presses **Save**. The
   tag then clears by itself if the problem is gone.

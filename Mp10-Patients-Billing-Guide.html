@@ -314,7 +314,11 @@ card</a></li>
 <li><a href="#pointing-lines-at-diagnoses" id="toc-pointing-lines-at-diagnoses">Pointing lines at
 diagnoses</a></li>
 <li><a href="#warnings-on-the-encounter-coding-screen" id="toc-warnings-on-the-encounter-coding-screen">Warnings on the
-encounter coding screen</a></li>
+encounter coding screen</a>
+<ul>
+<li><a href="#what-the-claim-would-be-tagged-with" id="toc-what-the-claim-would-be-tagged-with">What the claim would be
+tagged with</a></li>
+</ul></li>
 </ul></li>
 <li><a href="#coding-the-procedures" id="toc-coding-the-procedures">Coding the procedures</a>
 <ul>
@@ -2792,13 +2796,110 @@ warning clears.</p>
 <strong>Save</strong> saves your codes and then lists what to check. It
 never refuses. It does not repeat the same list while nothing has
 changed, and the column keeps showing it.</p>
-<p>Two limits:</p>
+<h3 id="what-the-claim-would-be-tagged-with">What the claim would be
+tagged with</h3>
+<p>The column also warns about the error tags the claim made from this
+encounter would get in billing, as far as the coding decides them. Each
+warning’s full text names the tag.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>The column says</th>
+<th>What it means</th>
+<th>Claim tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>not valid first</em></td>
+<td>Medicare does not accept the first code as the principal diagnosis.
+Move the condition that was treated or examined to the top. A Z code
+first is not judged.</td>
+<td><em>ICD10 Not Valid As Primary</em></td>
+</tr>
+<tr>
+<td><em>NCD list for…</em></td>
+<td>A diagnostic or screening mammogram, or a bone density study, on the
+Cpts tab, and no coded diagnosis is on its CMS NCD list. A screening
+mammogram needs <code>Z12.31</code>.</td>
+<td><em>ICD10 Not On NCD List</em></td>
+</tr>
+<tr>
+<td><em>patient sex</em></td>
+<td>The code is on the CMS list for the other sex than the one on the
+patient’s record.</td>
+<td><em>Sex Conflict</em></td>
+</tr>
+<tr>
+<td><em>sex of…</em></td>
+<td>The procedure belongs to the other sex, such as a screening
+mammogram for a man.</td>
+<td><em>Sex Conflict</em></td>
+</tr>
+<tr>
+<td><em>wrong side for…</em></td>
+<td>The procedure is coded RT (or LT), no code names that side or both
+sides, and this code names the other side.</td>
+<td><em>Wrong Side ICD10</em></td>
+</tr>
+<tr>
+<td><em>no side for…</em></td>
+<td>The procedure is coded RT (or LT), and the only code with a side
+leaves it open.</td>
+<td><em>ICD10 Side Unspecified</em></td>
+</tr>
+<tr>
+<td><em>one side for…</em></td>
+<td>A surgery coded 50, and the codes name one side only. Code the other
+side too, or the bilateral code.</td>
+<td><em>Bilateral CPT, One-Side ICD10</em></td>
+</tr>
+<tr>
+<td><em>claim pointer</em></td>
+<td>A claim already made from this encounter has a line pointing at a
+diagnosis number past the end of the list, usually after a code was
+deleted. Put the code back, or have the biller fix the line’s
+<em>Diag</em>.</td>
+<td><em>ICD10 Relation</em></td>
+</tr>
+<tr>
+<td><em>listed twice</em></td>
+<td>The same code is on two rows. Delete one.</td>
+<td>the claim analyzer’s <em>Duplicate icd code</em></td>
+</tr>
+</tbody>
+</table>
+<p>The modifier is read from the Cpts tab’s code as it was typed:
+<code>66984RT</code>, <code>66984-LT</code>, <code>66984 RT</code> and
+<code>15823-50</code> all count. When the Cpts tab is empty, the
+procedures of the claims already made from the encounter are used. Codes
+that start with a prefix in the billing setting
+<code>ICD10-LATERALITY-EXCLUDE</code> are not judged for side, as on the
+claim.</p>
+<p>Warnings about the list as a whole (<em>NCD list</em>, <em>sex
+of</em>, <em>claim pointer</em>) show on the first code’s row.
+Procedures on the Cpts tab with no diagnosis at all are said on
+<strong>Save</strong>: the claim would be tagged <em>Missing
+ICD10s</em>. After changing the Cpts tab, go back to the Icd10s tab and
+the column is judged again.</p>
+<p>The NCD, principal-diagnosis and sex lists come with the CMS
+diagnosis lists. On a dictionary without them, those three checks say
+nothing.</p>
+<p>Three limits:</p>
 <ul>
-<li><strong>Checks that need the claim’s lines stay on the
-claim.</strong> <em>Wrong Side ICD10</em>, <em>Bilateral CPT, One-Side
-ICD10</em>, <em>ICD10 Relation</em> and <em>Denied Before</em> judge the
-codes against procedure lines and a payer, which the coding screen does
-not have.</li>
+<li><strong>No claim line exists yet, so every procedure is judged
+against every coded diagnosis.</strong> A warning means no pointer could
+make the claim clean. The claim can still be tagged when a line points
+at the wrong code; that is the biller’s to fix, with the line’s
+<em>Diag</em>.</li>
+<li><strong>Denied Before stays on the claim.</strong> It judges the
+codes against a payer’s history, which the coding screen does not
+read.</li>
 <li><strong>A tag already on a claim stays until the claim is saved
 again.</strong> After the coder corrects the codes, the biller opens the
 claim and presses <strong>Save</strong>. The tag then clears by itself
