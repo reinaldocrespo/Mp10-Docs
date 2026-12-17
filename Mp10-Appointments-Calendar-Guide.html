@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Structured Systems · www.structuredsystems.com" />
+  <meta name="dcterms.date" content="2026-12-17" />
+  <title>Mp10 Appointments Calendar (MpXtrmCal10) — User’s Guide</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+:root {
+color-scheme: light dark;
+--fg: #1a1a1a;
+--bg: #ffffff;
+--muted: #5a5a5a;
+--rule: #d8d8d8;
+--accent: #0b5cad;
+--code-bg: #f4f4f6;
+--note-bg: #f7f7f9;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--fg: #e6e6e6;
+--bg: #16181d;
+--muted: #a2a2a8;
+--rule: #33363d;
+--accent: #6cb0f5;
+--code-bg: #22252c;
+--note-bg: #1d2027;
+}
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+color: var(--fg);
+background: var(--bg);
+max-width: 52rem;
+margin: 0 auto;
+padding: 2.5rem 1.25rem 5rem;
+line-height: 1.65;
+font-size: 1.02rem;
+}
+
+header#title-block-header { border-bottom: 2px solid var(--rule); margin-bottom: 2rem; }
+h1.title { margin-bottom: .2rem; font-size: 2rem; line-height: 1.2; }
+p.subtitle { margin-top: 0; color: var(--muted); font-size: 1.1rem; }
+p.author, p.date { margin: .2rem 0; color: var(--muted); font-size: .92rem; }
+h1, h2, h3, h4 { line-height: 1.25; margin-top: 2.2rem; }
+h1 { font-size: 1.7rem; padding-bottom: .3rem; border-bottom: 1px solid var(--rule); }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.1rem; }
+a { color: var(--accent); }
+
+nav#TOC {
+background: var(--note-bg);
+border: 1px solid var(--rule);
+border-radius: .5rem;
+padding: 1rem 1.25rem;
+margin-bottom: 2.5rem;
+}
+nav#TOC > ul { margin: 0; padding-left: 1.1rem; }
+nav#TOC ul { list-style: none; padding-left: 1.1rem; }
+nav#TOC li { margin: .18rem 0; }
+nav#TOC a { text-decoration: none; }
+nav#TOC a:hover { text-decoration: underline; }
+
+table {
+border-collapse: collapse;
+width: 100%;
+margin: 1.25rem 0;
+font-size: .94rem;
+display: block;
+overflow-x: auto; 
+}
+th, td {
+border-bottom: 1px solid var(--rule);
+padding: .5rem .6rem;
+text-align: left;
+vertical-align: top;
+}
+thead th { border-bottom: 2px solid var(--rule); white-space: nowrap; }
+tbody tr:hover { background: var(--note-bg); }
+code, pre {
+font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+font-size: .9em;
+}
+code { background: var(--code-bg); padding: .12em .35em; border-radius: .25rem; }
+pre {
+background: var(--code-bg);
+padding: .9rem 1rem;
+border-radius: .4rem;
+overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+
+blockquote {
+margin: 1.25rem 0;
+padding: .75rem 1.1rem;
+background: var(--note-bg);
+border-left: 4px solid var(--accent);
+border-radius: 0 .35rem .35rem 0;
+}
+blockquote p { margin: .35rem 0; }
+
+img {
+max-width: 100%;
+height: auto;
+display: block;
+margin: 1.25rem auto;
+border: 1px solid var(--rule);
+border-radius: .35rem;
+}
+figcaption {
+text-align: center;
+color: var(--muted);
+font-size: .9rem;
+margin-top: -.6rem;
+}
+@media print {
+body { max-width: none; font-size: 11pt; }
+nav#TOC { break-after: page; }
+h1 { break-before: page; }
+h1:first-of-type { break-before: avoid; }
+a { color: inherit; }
+}
+</style>
+  
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Mp10 Appointments Calendar (MpXtrmCal10) — User’s
+Guide</h1>
+<p class="subtitle">Booking, moving and confirming appointments, shared
+live between every workstation</p>
+<p class="author">Structured Systems · www.structuredsystems.com</p>
+<p class="date">17 December 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#about-this-guide" id="toc-about-this-guide">About this
+guide</a></li>
+<li><a href="#the-calendar-window" id="toc-the-calendar-window">The
+calendar window</a>
+<ul>
+<li><a href="#the-date-picker" id="toc-the-date-picker">The date
+picker</a></li>
+<li><a href="#views" id="toc-views">Views</a></li>
+<li><a href="#schedules" id="toc-schedules">Schedules</a></li>
+<li><a href="#time-scale" id="toc-time-scale">Time scale</a></li>
+<li><a href="#other-ribbon-buttons" id="toc-other-ribbon-buttons">Other
+ribbon buttons</a></li>
+</ul></li>
+<li><a href="#booking-an-appointment" id="toc-booking-an-appointment">Booking an appointment</a>
+<ul>
+<li><a href="#create-it-on-the-calendar" id="toc-create-it-on-the-calendar">Create it on the calendar</a></li>
+<li><a href="#fill-in-the-details" id="toc-fill-in-the-details">Fill in
+the details</a>
+<ul>
+<li><a href="#fields-that-lock" id="toc-fields-that-lock">Fields that
+lock</a></li>
+<li><a href="#when-a-phone-number-is-known-to-fail" id="toc-when-a-phone-number-is-known-to-fail">When a phone number is
+known to fail</a></li>
+</ul></li>
+<li><a href="#the-event-log-tab" id="toc-the-event-log-tab">The Event
+Log tab</a></li>
+</ul></li>
+<li><a href="#changing-moving-and-cancelling" id="toc-changing-moving-and-cancelling">Changing, moving and
+cancelling</a>
+<ul>
+<li><a href="#moving-an-appointment" id="toc-moving-an-appointment">Moving an appointment</a></li>
+<li><a href="#changing-the-subject" id="toc-changing-the-subject">Changing the subject</a></li>
+<li><a href="#confirming-and-cancelling" id="toc-confirming-and-cancelling">Confirming and cancelling</a></li>
+<li><a href="#deleting-an-appointment" id="toc-deleting-an-appointment">Deleting an appointment</a></li>
+<li><a href="#who-changed-this" id="toc-who-changed-this">Who changed
+this?</a></li>
+<li><a href="#time-slots-what-counts-as-taken" id="toc-time-slots-what-counts-as-taken">Time slots: what counts as
+taken</a></li>
+<li><a href="#appointments-in-the-past" id="toc-appointments-in-the-past">Appointments in the past</a></li>
+</ul></li>
+<li><a href="#reading-the-calendar-at-a-glance" id="toc-reading-the-calendar-at-a-glance">Reading the calendar at a
+glance</a></li>
+<li><a href="#working-with-other-people-at-the-same-time" id="toc-working-with-other-people-at-the-same-time">Working with other
+people at the same time</a>
+<ul>
+<li><a href="#what-you-will-see" id="toc-what-you-will-see">What you
+will see</a></li>
+<li><a href="#how-it-works" id="toc-how-it-works">How it works</a></li>
+<li><a href="#when-two-people-touch-the-same-thing" id="toc-when-two-people-touch-the-same-thing">When two people touch the
+same thing</a></li>
+<li><a href="#when-to-press-refresh" id="toc-when-to-press-refresh">When
+to press Refresh</a></li>
+</ul></li>
+<li><a href="#grid-view" id="toc-grid-view">Grid View</a></li>
+<li><a href="#patients-grid" id="toc-patients-grid">Patients
+Grid</a></li>
+<li><a href="#installing-the-calendar" id="toc-installing-the-calendar">Installing the calendar</a>
+<ul>
+<li><a href="#what-it-needs" id="toc-what-it-needs">What it
+needs</a></li>
+<li><a href="#the-update-folder-and-the-calendar-control" id="toc-the-update-folder-and-the-calendar-control">The update folder
+and the calendar control</a></li>
+</ul></li>
+<li><a href="#opening-a-different-appointment-book" id="toc-opening-a-different-appointment-book">Opening a different
+appointment book</a>
+<ul>
+<li><a href="#appointment-books" id="toc-appointment-books">Appointment
+books</a></li>
+<li><a href="#command-line-options" id="toc-command-line-options">Command-line options</a></li>
+<li><a href="#setting-up-a-shortcut" id="toc-setting-up-a-shortcut">Setting up a shortcut</a>
+<ul>
+<li><a href="#examples" id="toc-examples">Examples</a></li>
+</ul></li>
+<li><a href="#working-with-several-books" id="toc-working-with-several-books">Working with several books</a></li>
+<li><a href="#creating-a-new-appointment-book" id="toc-creating-a-new-appointment-book">Creating a new appointment
+book</a></li>
+</ul></li>
+<li><a href="#calendar-settings" id="toc-calendar-settings">Calendar
+settings</a>
+<ul>
+<li><a href="#the-system-registry" id="toc-the-system-registry">The
+System Registry</a></li>
+<li><a href="#schedules-and-labels" id="toc-schedules-and-labels">Schedules and labels</a></li>
+<li><a href="#the-setup-button" id="toc-the-setup-button">The Setup
+button</a></li>
+</ul></li>
+<li><a href="#troubleshooting" id="toc-troubleshooting">Troubleshooting</a></li>
+</ul>
+</nav>
+<h1 id="about-this-guide">About this guide</h1>
+<p><strong>MpXtrmCal10</strong> is the Mp10 appointment calendar. It
+shows a practice’s appointments as a day, week or month calendar, with
+one column for each schedule (a room, a machine, a physician), and lets
+the front desk book, move, confirm and cancel them with the mouse.</p>
+<p>The calendar is a shared view of one table in the Mp10 database,
+called an <strong>appointment book</strong>. Every workstation that
+opens the same book sees the same appointments, and a change made at one
+workstation appears on all the others within a few seconds, without
+anyone pressing anything. Chapter <a href="#working-with-other-people-at-the-same-time">Working with other
+people at the same time</a> explains how.</p>
+<p>This guide has two audiences:</p>
+<ul>
+<li><strong>Front desk and scheduling staff</strong>: chapters 2 to 8
+cover everyday use.</li>
+<li><strong>The administrator or IT person</strong> who installs the
+calendar and decides which book each workstation opens: chapter 9
+onwards.</li>
+</ul>
+<h1 id="the-calendar-window">The calendar window</h1>
+<p>When the calendar opens it asks for your Mp10 user name and password,
+then opens maximized on today’s date in day view. The title bar names
+the book it is showing, for example
+<code>Mp Appointments [appntmnts]</code>.</p>
+<p>Across the top is a ribbon with three tabs:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calendar View</strong></td>
+<td>The calendar itself: booking and managing appointments</td>
+</tr>
+<tr>
+<td><strong>Grid View</strong></td>
+<td>The same appointments as a list you can sort, filter, print and
+export</td>
+</tr>
+<tr>
+<td><strong>Patients Grid</strong></td>
+<td>The patient list, to look someone up without leaving the
+calendar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-date-picker">The date picker</h2>
+<p>The panel on the left is a small monthly calendar. Click a day to
+show it. Days that have appointments are shown in <strong>bold</strong>.
+To show several days side by side, drag across up to seven days in the
+picker.</p>
+<h2 id="views">Views</h2>
+<p>The <strong>Calendar View</strong> group on the ribbon switches
+between:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Button</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Daily View</strong></td>
+<td>One day, one column per schedule, divided into time slots</td>
+</tr>
+<tr>
+<td><strong>Work Week View</strong></td>
+<td>Monday to Friday</td>
+</tr>
+<tr>
+<td><strong>Week View</strong></td>
+<td>All seven days</td>
+</tr>
+<tr>
+<td><strong>Month View</strong></td>
+<td>The whole month, one box per day</td>
+</tr>
+</tbody>
+</table>
+<p>Day and week views are where you work: appointments can be opened,
+created and dragged there. Month view is for looking ahead.</p>
+<p>The arrows on the bar above the calendar move to the previous or next
+day, week or month.</p>
+<h2 id="schedules">Schedules</h2>
+<p>Each column in day view is a <strong>schedule</strong>: whatever the
+practice books separately, such as an exam room, an X-ray machine or a
+physician. The column title is the schedule’s name. Which schedules
+exist is set up by the administrator (see <a href="#schedules-and-labels">Schedules and labels</a>).</p>
+<h2 id="time-scale">Time scale</h2>
+<p>The <strong>Time Scale</strong> list on the ribbon sets the height of
+a slot: 10, 15, 20, 30 minutes or 1 hour. It only changes your screen,
+and only until you close the calendar. The default for everyone is set
+by the administrator.</p>
+<h2 id="other-ribbon-buttons">Other ribbon buttons</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Group</th>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reminders</td>
+<td><strong>Open Upcoming Reminders</strong></td>
+<td>The list of appointments whose reminder is due</td>
+</tr>
+<tr>
+<td>Reminders</td>
+<td><strong>Print Calendar</strong></td>
+<td>Page setup, then a print preview of the current view</td>
+</tr>
+<tr>
+<td>App Details</td>
+<td><strong>Open Auditlog Dialog</strong></td>
+<td>Every recorded change to the appointments of the day selected in the
+date picker: who did what, and when</td>
+</tr>
+<tr>
+<td>App Details</td>
+<td><strong>View Questionnaire</strong></td>
+<td>The on-line pre-check-in questionnaires received for that day’s
+appointments</td>
+</tr>
+<tr>
+<td>App Details</td>
+<td><strong>Refresh view</strong></td>
+<td>Reads the day again from the server (see <a href="#when-to-press-refresh">When to press Refresh</a>)</td>
+</tr>
+<tr>
+<td>Setup</td>
+<td><strong>Calendar settings</strong></td>
+<td>Administrators only: working hours, time scale, schedules and labels
+(see <a href="#the-setup-button">The Setup button</a>)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="booking-an-appointment">Booking an appointment</h1>
+<h2 id="create-it-on-the-calendar">Create it on the calendar</h2>
+<ol type="1">
+<li>Go to the day, in day or week view.</li>
+<li>In the column of the right schedule, click the start time and drag
+down to the end time.</li>
+<li>Type a short subject (the patient’s name is the usual choice) and
+press <strong>Enter</strong>.</li>
+</ol>
+<p>The appointment is saved immediately and appears on every other
+calendar showing that book.</p>
+<p>If the time is already taken in that schedule, the calendar says who
+holds it and does not create the appointment. See <a href="#time-slots-what-counts-as-taken">Time slots: what counts as
+taken</a>.</p>
+<h2 id="fill-in-the-details">Fill in the details</h2>
+<p>Double-click the appointment (in day or week view) to open the
+<strong>Detailed Event Information</strong> window. It has two tabs,
+<strong>Event Info</strong> and <strong>Event Log</strong>.</p>
+<p><strong>Event Info</strong> holds:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Subject</strong></td>
+<td>The text shown on the calendar. Left blank, it is filled with the
+patient’s first and last name</td>
+</tr>
+<tr>
+<td><strong>Medical Record</strong></td>
+<td>The patient’s record number. Type it and press Tab: name, telephone,
+e-mail and insurance are filled in from the patient record. The search
+button in the field lists patients to pick from</td>
+</tr>
+<tr>
+<td><strong>…</strong> (beside Medical Record)</td>
+<td>Opens the patient’s record</td>
+</tr>
+<tr>
+<td><strong>Label</strong></td>
+<td>A colour-coded category for the appointment (see <a href="#schedules-and-labels">Schedules and labels</a>)</td>
+</tr>
+<tr>
+<td><strong>Start Date</strong>, <strong>Start Time</strong>,
+<strong>End Time</strong></td>
+<td>Change them here to reschedule precisely</td>
+</tr>
+<tr>
+<td><strong>Schedule</strong></td>
+<td>Which column the appointment belongs to. Change it to move the
+appointment to another schedule</td>
+</tr>
+<tr>
+<td><strong>Patient Last Name</strong>, <strong>First Name</strong></td>
+<td>Filled from the patient record, or typed for someone who is not a
+patient yet</td>
+</tr>
+<tr>
+<td><strong>Telephone</strong></td>
+<td>Mobile number for text reminders. Digits only; up to 10</td>
+</tr>
+<tr>
+<td><strong>eMail</strong></td>
+<td>Checked for a valid address</td>
+</tr>
+<tr>
+<td><strong>Pre-Check in Questionnaire Format</strong></td>
+<td>Which on-line questionnaire this patient should fill in before the
+visit</td>
+</tr>
+<tr>
+<td><strong>Send Pre-check-in Link</strong></td>
+<td>Texts the patient a link to that questionnaire</td>
+</tr>
+<tr>
+<td><strong>Open Questionnaire</strong></td>
+<td>Prints the questionnaire the patient sent back</td>
+</tr>
+<tr>
+<td><strong>Create New Patient Record</strong></td>
+<td>For someone without a record: opens a new patient window, filled in
+from their questionnaire if one has arrived. Saving it links the
+appointment to the new record</td>
+</tr>
+<tr>
+<td><strong>None / Confirmed / Cancelled</strong></td>
+<td>The appointment’s confirmation status</td>
+</tr>
+<tr>
+<td><strong>Patient Was Contacted</strong></td>
+<td>Tick it after phoning the patient</td>
+</tr>
+<tr>
+<td>Notes box (at the bottom)</td>
+<td>Free text: preparation, instructions, anything else</td>
+</tr>
+</tbody>
+</table>
+<p>At the bottom of the window are <strong>tags</strong>: short labels
+you can attach to an appointment. Press the tag button to pick one from
+the list. If text messages to the patient have failed, the error appears
+here as a tag too.</p>
+<p>Press <strong>Save</strong> to store your changes. The window stays
+open, so you can keep working on the same appointment; press
+<strong>Exit</strong> when you are done. The calendar cannot be closed
+while an appointment window is open: save or exit it first.</p>
+<h3 id="fields-that-lock">Fields that lock</h3>
+<p>Once a text message has been sent for an appointment, the
+<strong>Telephone</strong> is locked, and so is the <strong>Medical
+Record</strong> if it was filled in: the message already went to that
+patient at that number. Likewise, once a questionnaire link has been
+sent, the <strong>Questionnaire Format</strong> is locked.</p>
+<h3 id="when-a-phone-number-is-known-to-fail">When a phone number is
+known to fail</h3>
+<p>After you save, if earlier text messages to that number have failed,
+the calendar tells you why and that no reminder will reach the patient.
+The appointment is saved anyway; ask the patient for a mobile number.
+You are told once per appointment and number.</p>
+<h2 id="the-event-log-tab">The Event Log tab</h2>
+<p>Everything that has happened to this appointment, in date order: each
+change and who made it, every text message sent about it (with the
+error, if it failed) and every questionnaire the patient submitted.
+Select a line to read its full text in the box below.</p>
+<h1 id="changing-moving-and-cancelling">Changing, moving and
+cancelling</h1>
+<h2 id="moving-an-appointment">Moving an appointment</h2>
+<p>Drag it to another time, to another schedule’s column, or (in week
+view) to another day. To change only its length, drag its bottom
+edge.</p>
+<p>The move is saved the moment you let go of the mouse. If the new time
+is taken, the calendar says by whom and puts the appointment back where
+it was.</p>
+<p>You can also reschedule from the appointment window by changing
+<strong>Start Date</strong>, <strong>Start Time</strong>, <strong>End
+Time</strong> or <strong>Schedule</strong> and pressing
+<strong>Save</strong>.</p>
+<h2 id="changing-the-subject">Changing the subject</h2>
+<p>Click the subject of a selected appointment to edit it in place.
+Subjects longer than the space in the database (normally 50 characters)
+are cut to fit.</p>
+<h2 id="confirming-and-cancelling">Confirming and cancelling</h2>
+<p>Open the appointment and pick <strong>Confirmed</strong> or
+<strong>Cancelled</strong>, then <strong>Save</strong>.</p>
+<p>Patients can also do it themselves. The reminder text they receive
+contains a link to a page with <strong>Confirm</strong> and
+<strong>Cancel</strong> buttons; their answer is stored on the
+appointment and appears on every open calendar within seconds, as a
+check mark or a cross. Replying to the text message itself does not
+confirm anything.</p>
+<p>A cancelled appointment stays on the calendar with a cancelled mark,
+so everyone can see the patient cancelled and the slot can be offered to
+someone else. To free the slot entirely, delete the appointment.</p>
+<h2 id="deleting-an-appointment">Deleting an appointment</h2>
+<p>Select it and press the <strong>Delete</strong> key. Deleting needs
+the right to delete appointments; without it the calendar says so and
+the appointment stays.</p>
+<h2 id="who-changed-this">Who changed this?</h2>
+<p>Select an appointment and press <strong>F2</strong> to see its audit
+log: every change, by whom and when. <strong>Open Auditlog
+Dialog</strong> on the ribbon shows the same for a whole day.</p>
+<h2 id="time-slots-what-counts-as-taken">Time slots: what counts as
+taken</h2>
+<p>Within one schedule, only one appointment can start at a given time.
+This is enforced by the database itself and cannot be switched off.</p>
+<p>By default the calendar also refuses an appointment that
+<strong>overlaps</strong> another in the same schedule, for example by
+stretching its end over the next appointment’s start. Your administrator
+can allow overlaps (see <a href="#calendar-settings">Calendar
+settings</a>); appointments starting at exactly the same time are still
+refused.</p>
+<p>Two kinds of entry do not count as overlapping:</p>
+<ul>
+<li>notes written above the start of the working day (a common place to
+write “Dr. out today”), even when stretched down over the first
+slots;</li>
+<li>recurring and all-day entries.</li>
+</ul>
+<p>They still hold the exact time they start at.</p>
+<p>The message always names the appointment in the way, so you can
+decide whether to pick another time, another schedule, or move the other
+one.</p>
+<h2 id="appointments-in-the-past">Appointments in the past</h2>
+<p>When you change an appointment’s date or time in the appointment
+window, the calendar does not let you move it into the past, unless your
+administrator has allowed it. Appointments already in the past can still
+be edited.</p>
+<h1 id="reading-the-calendar-at-a-glance">Reading the calendar at a
+glance</h1>
+<p>Small icons on each appointment show where it stands:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green check mark</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>Red cross</td>
+<td>Cancelled</td>
+</tr>
+<tr>
+<td>Telephone handset</td>
+<td>Patient was contacted</td>
+</tr>
+<tr>
+<td>Text-message balloon</td>
+<td>The appointment reminder was texted to the patient</td>
+</tr>
+<tr>
+<td>Red text-message balloon</td>
+<td>The reminder text <strong>failed</strong>, or the phone company
+reported the number cannot receive texts. Check the telephone
+number</td>
+</tr>
+<tr>
+<td>Envelope</td>
+<td>The reminder was e-mailed</td>
+</tr>
+<tr>
+<td>Purple location pin</td>
+<td>The patient has <strong>arrived</strong>: an encounter exists for
+them on that date</td>
+</tr>
+<tr>
+<td>Form icon</td>
+<td>The pre-check-in questionnaire link was texted</td>
+</tr>
+<tr>
+<td>Red form icon</td>
+<td>The questionnaire link text <strong>failed</strong></td>
+</tr>
+<tr>
+<td>Attached-form icon</td>
+<td>The patient’s completed questionnaire has arrived</td>
+</tr>
+</tbody>
+</table>
+<p>The colour of an appointment comes from its
+<strong>label</strong>.</p>
+<p>Hover the mouse over an appointment to see its full subject.</p>
+<p>Most of these icons are set by something other than you: the reminder
+service texting the patient, the patient answering the questionnaire,
+the front desk creating the encounter when the patient arrives. They
+appear on the calendar on their own, a few seconds after it happens, as
+described in the next chapter.</p>
+<h1 id="working-with-other-people-at-the-same-time">Working with other
+people at the same time</h1>
+<h2 id="what-you-will-see">What you will see</h2>
+<p>Any number of people can have the same appointment book open at once,
+at the front desk, in the back office, at a second location. Whenever
+one of them books, moves, edits, confirms, cancels or deletes an
+appointment, <strong>every other open calendar on that book shows the
+change within about five seconds</strong>. Nobody needs to refresh or
+reopen anything.</p>
+<p>The same is true for changes that do not come from a calendar at
+all:</p>
+<ul>
+<li>an appointment made or changed from the
+<strong>Appointments</strong> tab of a patient record;</li>
+<li>the patient pressing <strong>Confirm</strong> or
+<strong>Cancel</strong> on the page the reminder text links to;</li>
+<li>the reminder service sending (or failing to send) the patient a
+text;</li>
+<li>the patient’s questionnaire arriving;</li>
+<li>the patient’s encounter being created, which marks the appointment
+as arrived.</li>
+</ul>
+<p>So the calendar on the screen is always the current state of the
+book, as long as it is open and connected.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>You do not need this to use the calendar, but it explains its
+behaviour.</p>
+<ol type="1">
+<li><strong>The database announces every change.</strong> The
+appointment book has triggers in the database: small procedures the
+database server runs itself, whenever any program adds, changes or
+deletes a row in that table. Each trigger sends a notification, carrying
+which appointment changed, where it was before and where it is now, and
+whether it was added, changed or deleted. The patient encounter,
+text-message and questionnaire tables send similar notifications.</li>
+<li><strong>Every open calendar is listening.</strong> When a calendar
+starts, it subscribes to those notifications. The database server keeps
+a queue of them for each subscribed calendar, so nothing is lost while a
+calendar is busy.</li>
+<li><strong>Each calendar checks its queue every few seconds.</strong>
+By default every 5 seconds, each calendar asks the server whether
+anything is waiting. When the queue is empty, nothing more happens: an
+idle calendar costs the server almost nothing.</li>
+<li><strong>The calendar re-reads what changed and redraws.</strong>
+When notifications are waiting, the calendar takes the appointment out
+of its old slot, reads it again from the database and redraws the view.
+Because it reads from the database instead of trusting the notification,
+what you see is always what is stored.</li>
+</ol>
+<p>Because the server, not the workstation, raises the notification, it
+does not matter which program made the change, or from which computer.
+The workstation that made the change receives its own notification too,
+and recognises that it already shows it.</p>
+<h2 id="when-two-people-touch-the-same-thing">When two people touch the
+same thing</h2>
+<p><strong>The same time slot.</strong> Every save first asks the
+database whether the slot is still free. If someone else took it a
+moment earlier, you get a message naming who holds it, and nothing is
+overwritten:</p>
+<blockquote>
+<p><em>That slot was just taken from another workstation.</em></p>
+</blockquote>
+<p>A dragged appointment goes back to where it was; in the appointment
+window, nothing is saved and you can pick another time.</p>
+<p><strong>The same appointment.</strong> If two people have the same
+appointment open and both press <strong>Save</strong>, the second save
+wins: it stores everything in that person’s window. If you have had an
+appointment open for a while, exit and reopen it before changing it, so
+you start from what is stored now.</p>
+<p><strong>While you are working.</strong> While you are typing a new
+appointment’s subject, or have just opened an appointment window, the
+calendar holds incoming changes so the view does not shift under you.
+They are applied as soon as you finish: when you press Enter, Save or
+Exit.</p>
+<h2 id="when-to-press-refresh">When to press Refresh</h2>
+<p>Normally never. <strong>Refresh view</strong> reads the visible days
+from the server again and is there for the rare case of doubt, for
+example after the network was interrupted.</p>
+<p>If the connection to the server is lost, the calendar says:</p>
+<blockquote>
+<p><em>Connection to server has been lost. Please restart Calendar
+Application.</em></p>
+</blockquote>
+<p>Close the calendar and open it again. Until you do, it cannot receive
+other people’s changes.</p>
+<h1 id="grid-view">Grid View</h1>
+<p>The <strong>Grid View</strong> tab lists the appointments of the book
+as a table: medical record, subject, last and first name, start and end,
+schedule, label and insurance. The name column carries the same
+confirmed, cancelled and contacted icons as the calendar.</p>
+<ul>
+<li><strong>Sort</strong>: click the <strong>MedRecord</strong>,
+<strong>LastName</strong>, <strong>Starts</strong>,
+<strong>Schedule</strong>, <strong>Label</strong> or
+<strong>Insurance</strong> column title.</li>
+<li><strong>Find</strong>: type while the grid has focus; it jumps to
+the first match in the sorted column, and what you typed shows under
+<strong>Incremental Search</strong>. The <strong>Search</strong> button
+asks for a value to jump to instead.</li>
+<li><strong>Filter</strong>: enter any of <strong>From</strong>,
+<strong>Thru</strong> (dates), <strong>Schedule</strong> and
+<strong>Label</strong> in the <em>Filter</em> group, then press the
+filter button. The small light beside it shows whether the filter is on;
+press either one again to turn it off.</li>
+<li><strong>Open a patient</strong>: double-click the medical record
+number.</li>
+<li><strong>Print or export</strong>: right-click the grid for
+<strong>Report</strong> (print) and <strong>Excel</strong>. The same
+menu changes the font, saves your column layout, or resets it.</li>
+</ul>
+<h1 id="patients-grid">Patients Grid</h1>
+<p>The <strong>Patients Grid</strong> tab is the patient list. Use it to
+look a patient up, check their record number or open their record while
+you are booking, without leaving the calendar. Type in the grid to
+search by the sorted column.</p>
+<h1 id="installing-the-calendar">Installing the calendar</h1>
+<p>The rest of this guide is for the administrator or IT person.</p>
+<p>MpXtrmCal10 installs like the other Mp10 desktop modules: the program
+sits in the Mp10 program folder on each workstation, beside the
+<code>Mp10.ini</code> the other modules use.</p>
+<h2 id="what-it-needs">What it needs</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MpXtrmCal10.exe</code></td>
+<td>The calendar program</td>
+</tr>
+<tr>
+<td><code>Codejock.Calendar.v13.4.2.ocx</code></td>
+<td>The calendar control. Kept in the Mp10 update folder (below); the
+calendar registers it on the workstation the first time it runs</td>
+</tr>
+<tr>
+<td><code>Mp10.ini</code></td>
+<td>In the same folder as the program. Tells it where the database
+is</td>
+</tr>
+<tr>
+<td>An Mp10 user account</td>
+<td>Each person logs in with their own Mp10 user name and password</td>
+</tr>
+</tbody>
+</table>
+<p><code>Mp10.ini</code> needs the <code>[RDD]</code> section every Mp10
+module uses:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[RDD]</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">; REMOTE, INTERNET or LOCAL</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">RDD-VERSION</span><span class="ot">=</span><span class="st">REMOTE</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">; The folder that holds mp.add</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="dt">PATH</span><span class="ot">=</span><span class="st">\\server\adsdata\practice\</span></span></code></pre></div>
+<h2 id="the-update-folder-and-the-calendar-control">The update folder
+and the calendar control</h2>
+<p>The System Registry entry <code>AutoUpdater</code> /
+<code>NewAppPath</code> names the shared folder that holds the current
+Mp10 programs. <strong>End the value with a backslash</strong>
+(<code>\\server\mp10\updates\</code>): the calendar appends file names
+to it directly.</p>
+<p>At every start the calendar compares itself with the copy in that
+folder. If the folder’s copy is newer, it starts the Mp10 updater and
+closes; the updater replaces the program and the user opens it
+again.</p>
+<p>The same folder supplies the calendar control. If the control is not
+registered on the workstation, the calendar registers it from there. If
+the calendar stops at start-up with:</p>
+<blockquote>
+<p><em>Missing required components or incomplete installation.</em></p>
+</blockquote>
+<p>the control could not be registered. Registering an ActiveX control
+needs administrator rights on the workstation; from a command prompt
+opened with <strong>Run as administrator</strong>:</p>
+<pre><code>regsvr32 &quot;\\server\mp10\updates\Codejock.Calendar.v13.4.2.ocx&quot;</code></pre>
+<p>or start the calendar once with <strong>Run as
+administrator</strong>.</p>
+<h1 id="opening-a-different-appointment-book">Opening a different
+appointment book</h1>
+<h2 id="appointment-books">Appointment books</h2>
+<p>An appointment book is a table in the Mp10 database. The standard one
+is <code>appntmnts</code>, and it is what the calendar opens unless told
+otherwise.</p>
+<p>Some practices keep more than one book, for example one per location
+or one per department, each a separate table with the same structure,
+such as <code>xray_appntmnts</code> or <code>north_appntmnts</code>.
+Each workstation’s shortcut decides which book its calendar opens.</p>
+<h2 id="command-line-options">Command-line options</h2>
+<p>The calendar takes options of the form <code>keyword:value</code>
+after the program name, separated by spaces. Keywords are not
+case-sensitive; there is no leading dash and no space around the
+colon.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>datafile:&lt;table&gt;</code></td>
+<td>The appointment book to open</td>
+<td><code>appntmnts</code></td>
+</tr>
+<tr>
+<td><code>schedules:&lt;id&gt;,&lt;id&gt;,...</code></td>
+<td>Show only these schedules as columns, in this order</td>
+<td>Every schedule set up in Admin10</td>
+</tr>
+<tr>
+<td><code>path:&lt;folder&gt;</code></td>
+<td>Folder holding <code>mp.add</code>, instead of <code>PATH</code> in
+<code>Mp10.ini</code></td>
+<td>From <code>Mp10.ini</code></td>
+</tr>
+<tr>
+<td><code>rdd:&lt;type&gt;</code></td>
+<td><code>REMOTE</code>, <code>INTERNET</code> or <code>LOCAL</code>,
+instead of <code>RDD-VERSION</code></td>
+<td>From <code>Mp10.ini</code></td>
+</tr>
+<tr>
+<td><code>user:&lt;name&gt;</code> and
+<code>pass:&lt;password&gt;</code></td>
+<td>Log in without the login window</td>
+<td>Login window</td>
+</tr>
+</tbody>
+</table>
+<p><code>path:</code> and <code>rdd:</code> are only used when
+<strong>both</strong> are given; otherwise both come from
+<code>Mp10.ini</code>.</p>
+<p>Avoid <code>user:</code> and <code>pass:</code> on shared
+workstations: anyone can read a shortcut’s properties, and every change
+would be recorded under that one user.</p>
+<h2 id="setting-up-a-shortcut">Setting up a shortcut</h2>
+<ol type="1">
+<li><p>Right-click the desktop → <strong>New</strong> →
+<strong>Shortcut</strong>.</p></li>
+<li><p>For the location, enter the program, then the options:</p>
+<pre><code>&quot;C:\Mp10\MpXtrmCal10.exe&quot; datafile:xray_appntmnts</code></pre></li>
+<li><p>Name it after the book, for example <em>X-Ray
+Appointments</em>.</p></li>
+<li><p>Open the shortcut’s <strong>Properties</strong> and set
+<strong>Start in</strong> to the program’s folder
+(<code>C:\Mp10</code>).</p></li>
+</ol>
+<p>To change an existing shortcut, edit the <strong>Target</strong> box
+in its <strong>Properties</strong>.</p>
+<p>Check the result by opening it: the title bar shows the book,
+<code>Mp Appointments [xray_appntmnts]</code>.</p>
+<h3 id="examples">Examples</h3>
+<p>The main book, every schedule:</p>
+<pre><code>&quot;C:\Mp10\MpXtrmCal10.exe&quot;</code></pre>
+<p>Another book:</p>
+<pre><code>&quot;C:\Mp10\MpXtrmCal10.exe&quot; datafile:north_appntmnts</code></pre>
+<p>The main book, only two schedules:</p>
+<pre><code>&quot;C:\Mp10\MpXtrmCal10.exe&quot; schedules:ROOM1,ROOM2</code></pre>
+<p>Another book with its own schedules:</p>
+<pre><code>&quot;C:\Mp10\MpXtrmCal10.exe&quot; datafile:xray_appntmnts schedules:XRAY1,XRAY2,US</code></pre>
+<p>If a schedule name contains a space, put the whole option in quotes:
+<code>&quot;schedules:ROOM 1,ROOM 2&quot;</code>.</p>
+<h2 id="working-with-several-books">Working with several books</h2>
+<p>One calendar window shows one book. To work with two books, give the
+workstation one shortcut per book and open both; each window updates on
+its own as described in <a href="#working-with-other-people-at-the-same-time">Working with other
+people at the same time</a>.</p>
+<p>Schedules are shared by every book: Admin10 keeps a single list of
+them. That is why a second book usually wants <code>schedules:</code>,
+so it shows only the columns that belong to it.</p>
+<p><code>schedules:</code> chooses the <strong>columns</strong>, not the
+appointments. An appointment whose schedule is not among the columns is
+still shown, in the <strong>first</strong> column. To keep two groups of
+appointments truly apart, use separate books.</p>
+<h2 id="creating-a-new-appointment-book">Creating a new appointment
+book</h2>
+<p>A new book is a copy of the <code>appntmnts</code> table structure,
+created in the database by the administrator (for example with Advantage
+Data Architect). Three things must be right, or the book will look like
+it works but quietly miss out:</p>
+<ol type="1">
+<li><p><strong>The name must contain <code>appntmnts</code></strong>, as
+in <code>xray_appntmnts</code>. The Mp10 reminder service (AutoTasks)
+finds books by that word: it sends text, e-mail and voice reminders for
+appointments in every table whose name contains it, and in no other.
+AutoTasks builds this list when it starts, so <strong>restart the
+AutoTasks service</strong> after adding a book.</p></li>
+<li><p><strong>Copy the indexes</strong>, including the
+<code>UniqueSlot</code> index (<code>StartTime;schedule</code>). It is
+what stops two appointments from starting at the same time in the same
+schedule.</p></li>
+<li><p><strong>Copy the triggers.</strong> <code>appntmnts</code> has
+five, and the new table needs all of them with the table name
+changed:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Trigger Appointment Insert Notification</code></td>
+<td>Live updates: new appointments</td>
+</tr>
+<tr>
+<td><code>Trigger Appointment Update Notification</code></td>
+<td>Live updates: changes and moves</td>
+</tr>
+<tr>
+<td><code>Trigger Appointment Delete Notification</code></td>
+<td>Live updates: deletions</td>
+</tr>
+<tr>
+<td><code>Update AuditLog</code></td>
+<td>Audit log: changes</td>
+</tr>
+<tr>
+<td><code>Delete AuditLog</code></td>
+<td>Audit log: deletions</td>
+</tr>
+</tbody>
+</table>
+<p>Without the three notification triggers, calendars on that book still
+work, but each one only shows other people’s changes after
+<strong>Refresh</strong> or a restart. Without the audit-log triggers,
+the <strong>Event Log</strong> and <strong>F2</strong> have nothing to
+show.</p></li>
+</ol>
+<p>The structure update in Admin10 maintains these triggers on
+<code>appntmnts</code> only. Books you create yourself keep the triggers
+you gave them; check them again after anything that rebuilds the
+table.</p>
+<p>Also note that the <strong>Appointments</strong> tab of the patient
+record works with the main book, <code>appntmnts</code>.</p>
+<h1 id="calendar-settings">Calendar settings</h1>
+<h2 id="the-system-registry">The System Registry</h2>
+<p>The calendar reads its settings from <strong>Admin10 → Global System
+Registry</strong> (PrAdmin10 at professional sites), section
+<code>MpXtrmCal</code>. Type section and entry names exactly as shown.
+The calendar reads them when it starts, so a change applies to each
+workstation the next time the calendar is opened.</p>
+<p>The working hours and the time scale can also be set from the
+calendar itself; see <a href="#the-setup-button">The Setup
+button</a>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StartTime</code></td>
+<td><code>08:00:00</code></td>
+<td>Start of the working day: the first slot shown, and where day view
+scrolls to</td>
+</tr>
+<tr>
+<td><code>EndTime</code></td>
+<td><code>18:00:00</code></td>
+<td>End of the working day</td>
+</tr>
+<tr>
+<td><code>TimeScale</code></td>
+<td><code>10</code></td>
+<td>Default slot length, in minutes</td>
+</tr>
+<tr>
+<td><code>Allow multiple appointments at same slot</code></td>
+<td><code>NO</code></td>
+<td><code>YES</code> allows overlapping appointments in a schedule. Two
+appointments can still never start at the same time in the same
+schedule</td>
+</tr>
+<tr>
+<td><code>Allow Appointments In The Past</code></td>
+<td><code>NO</code></td>
+<td><code>YES</code> lets the appointment window move an appointment
+into the past</td>
+</tr>
+<tr>
+<td><code>Check_For_Server_Events</code></td>
+<td><code>YES</code></td>
+<td><code>NO</code> turns live updates off on every workstation: each
+calendar then shows only its own changes until it is refreshed</td>
+</tr>
+<tr>
+<td><code>Server_Events_Interval_Check</code></td>
+<td><code>5</code></td>
+<td>How often, in seconds, each calendar checks for changes</td>
+</tr>
+</tbody>
+</table>
+<p>Leave <code>Check_For_Server_Events</code> on. A shorter interval
+than 5 seconds gains little; a longer one makes other people’s changes
+slower to appear.</p>
+<p>Two related entries in other sections:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Section</th>
+<th>Entry</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AutoUpdater</code></td>
+<td><code>NewAppPath</code></td>
+<td>The update folder, ending in a backslash (see <a href="#installing-the-calendar">Installing the calendar</a>)</td>
+</tr>
+<tr>
+<td><code>REPORTS</code></td>
+<td><code>create_debug_log</code></td>
+<td><code>YES</code> makes the calendar write a detailed log,
+<code>MpXtrmCal10.log</code>, in its program folder. For troubleshooting
+only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schedules-and-labels">Schedules and labels</h2>
+<p>Both lists are kept in <strong>Admin10</strong>:</p>
+<ul>
+<li><strong>Calen Schedules</strong>: one row per schedule. The
+<strong>ID</strong> is the column title on the calendar and the value
+stored on each appointment; the description is for your reference.
+Renaming an ID does not rename it on existing appointments, which then
+appear in the first column.</li>
+<li><strong>Schedule Labels</strong>: one row per label.
+<strong>Label</strong> is the name users pick,
+<strong>Description</strong> is for your reference, and
+<strong>Id</strong> is the colour number the calendar paints
+appointments with that label.</li>
+</ul>
+<p>Both lists can also be edited from the calendar’s
+<strong>Setup</strong> button.</p>
+<p>Calendars read both lists when they start.</p>
+<h2 id="the-setup-button">The Setup button</h2>
+<p>Users who are members of the <code>ADMINISTRATORS</code> group (or
+log in as <code>ADSSYS</code>) see a <strong>Setup</strong> group at the
+right of the <strong>Calendar View</strong> ribbon. Its button opens
+<strong>Global Properties &amp; Setup Information</strong>, with three
+tabs:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global Settings</strong></td>
+<td><strong>Start Time</strong> and <strong>End Time</strong> of the
+working day, and the <strong>Time Scale</strong> in minutes (5 to 120,
+in steps of 5). These are the <code>StartTime</code>,
+<code>EndTime</code> and <code>TimeScale</code> entries of the System
+Registry</td>
+</tr>
+<tr>
+<td><strong>Schedules</strong></td>
+<td>The schedule list, the same one as Admin10’s <strong>Calen
+Schedules</strong></td>
+</tr>
+<tr>
+<td><strong>Event Labels</strong></td>
+<td>The label list, the same one as Admin10’s <strong>Schedule
+Labels</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Press <strong>Save to Disk</strong> to store the Global Settings.
+They apply to your calendar at once and to every other workstation the
+next time its calendar is opened. Label changes take effect in your
+calendar when the window closes; schedule changes, when each calendar is
+next opened.</p>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<p><strong>Other people’s changes do not appear until I press
+Refresh.</strong> Live updates are off or not reaching this book. Check,
+in order: <code>Check_For_Server_Events</code> is <code>YES</code>; the
+book’s table has the three notification triggers (<a href="#creating-a-new-appointment-book">Creating a new appointment
+book</a>); the calendar was restarted after any change to either.</p>
+<p><strong>“Connection to server has been lost.”</strong> The
+workstation lost its connection to the database server. Restart the
+calendar.</p>
+<p><strong>“Missing required components or incomplete
+installation.”</strong> The calendar control is not registered. See <a href="#the-update-folder-and-the-calendar-control">The update folder and
+the calendar control</a>.</p>
+<p><strong>The calendar shows the wrong book.</strong> Look at the title
+bar, then at the <code>datafile:</code> option in the shortcut’s
+<strong>Target</strong>.</p>
+<p><strong>An appointment appears in the wrong column.</strong> Its
+schedule is not one of the columns shown: either it was booked under a
+schedule since renamed or removed, or the shortcut’s
+<code>schedules:</code> leaves its schedule out. Open it and pick the
+right <strong>Schedule</strong>.</p>
+<p><strong>Reminders are not sent for one book.</strong> The book’s
+table name must contain <code>appntmnts</code>, and AutoTasks must have
+been restarted after the table was created.</p>
+</body>
+</html>
