@@ -44,6 +44,8 @@ When the calendar opens it asks for your Mp10 user name and password, then
 opens maximized on today's date in day view. The title bar names the book it
 is showing, for example `Mp Appointments [appntmnts]`.
 
+![MpXtrmCal10 in day view: two schedules side by side, the date picker on the left and the time scale down the middle. Appointment details are blurred.](images/mpxtrmcal10-day-view.jpg)
+
 Across the top is a ribbon with three tabs:
 
 | Tab | What it is for |
