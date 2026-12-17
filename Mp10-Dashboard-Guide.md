@@ -118,6 +118,8 @@ when you return to the dashboard.
 The Billing module shows up to four cards, followed by two charts when there is
 room on the screen.
 
+![The Billing dashboard in PrBill10: Today, Needs attention, Billing and System health, with the billed-versus-collected and encounters-per-month charts](images/billing-dashboard.png)
+
 ## Today
 
 The number of encounters dated today, one line per site, and at the bottom how
