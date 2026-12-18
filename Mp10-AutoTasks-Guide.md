@@ -856,6 +856,13 @@ It is switched off until you give it at least one address.
 
 ## What it contains
 
+The Structured Systems logo sits above the title. When mail goes out through
+CDO (`SENDMETHOD` `CDO`, the Windows default) the logo travels inside the
+message. With any other send method the e-mail loads it from
+structuredsystems.com, so a mail program that holds back web pictures shows
+it only after the reader allows them. Nothing else in the e-mail is loaded
+from the web.
+
 Six sections, in this order:
 
 1. **Needs attention** — the dashboard's backlogs as of sending: encounters
