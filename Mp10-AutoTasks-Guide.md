@@ -476,7 +476,8 @@ complete one is rotated out.
 **`Mp10 backup completed, archive FAILED`** — less serious. The message opens
 with *The Mp10 hot backup completed, but the zip archive FAILED.* The backup
 itself worked and today's data is safe in `BACKUP_PATH`; only the zip step failed, so there is no
-dated archive for today and **nothing was rotated or deleted**. Usually a full
+dated archive for today and **nothing was rotated or deleted**. The dashboard and
+the weekly status e-mail show the backup as failed until a night with a good zip. Usually a full
 disk, a permission problem on `BACKUP_ZIP_PATH`, or Python missing from the
 server.
 
@@ -486,7 +487,9 @@ relied on; earlier archives are untouched. The service was restarted, the server
 rebooted, or the backup passed `BACKUP_MAX_HOURS` and the hang watchdog
 restarted it. The log says which: look for a `WATCHDOG` line just before the
 restart, and if it is there, raise `BACKUP_MAX_HOURS` — the backup was still
-working when it was cut off.
+working when it was cut off. Once AutoTasks is running again, the dashboard and the
+weekly status e-mail show the backup as failed, with the time it started, until a
+good one replaces it.
 
 A backup interrupted **today** is not retried today, for the same reason a
 failed one is not: an hours-long backup that keeps being cut short would
