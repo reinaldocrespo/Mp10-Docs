@@ -643,7 +643,7 @@ There is a way in, and it is worth knowing *before* the bad day.
 into it like any other. Start it with the backup folder as the path:
 
 ```
-PrAdmin10.exe PATH:e:\adsdata\restore\backup\
+PrAdmin10.exe PATH:h:\adsdata\restore\backup\
 ```
 
 Give the path of the *folder* holding the backup's `mp.add`, with a trailing
