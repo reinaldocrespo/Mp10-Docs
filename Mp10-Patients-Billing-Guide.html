@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-20" />
+  <meta name="dcterms.date" content="2026-12-21" />
   <title>Mp10 Patients, Billing and Payments — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -154,7 +154,7 @@ Guide</h1>
 <p class="subtitle">From the patient at the front desk to the payment on
 the claim</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">20 December 2026</p>
+<p class="date">21 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -5025,7 +5025,13 @@ written off.</p>
 <p><strong>Deductibles.</strong> Click the <em>Deduct</em> column header
 to choose what posting does with deductibles: <strong>Add to patient
 responsiblity</strong> moves them to the patient’s balance (the
-default), <strong>Ignore Deductibles</strong> leaves them out.</p>
+default), <strong>Ignore Deductibles</strong> leaves them out. Leaving
+it on is safe on claims that already billed the patient’s share: what a
+line billed the patient (its <em>Deduct</em> when the claim was made) is
+not charged again, even when the patient has already paid it. Only the
+part of the payer’s share that was never billed is added.
+<em>Pending</em> shows the claim as it will be after posting, by the
+same rule.</p>
 <p><strong>Coinsurance for the complementary payer.</strong> When the
 claim has a complementary payer, what is in <em>Deduct</em> and
 <em>CoIns</em> is billed to it (see below).</p>

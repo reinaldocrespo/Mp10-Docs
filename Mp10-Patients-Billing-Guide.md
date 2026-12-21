@@ -3373,6 +3373,11 @@ off.
 **Deductibles.** Click the *Deduct* column header to choose what posting does
 with deductibles: **Add to patient responsiblity** moves them to the
 patient's balance (the default), **Ignore Deductibles** leaves them out.
+Leaving it on is safe on claims that already billed the patient's share: what
+a line billed the patient (its *Deduct* when the claim was made) is not charged
+again, even when the patient has already paid it. Only the part of the payer's
+share that was never billed is added. *Pending* shows the claim as it will be
+after posting, by the same rule.
 
 **Coinsurance for the complementary payer.** When the claim has a
 complementary payer, what is in *Deduct* and *CoIns* is billed to it (see
