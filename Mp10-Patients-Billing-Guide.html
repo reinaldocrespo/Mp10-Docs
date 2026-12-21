@@ -5010,9 +5010,12 @@ prints the payer’s own text for that claim. <strong>Search</strong> (F8)
 finds a claim, an account or a patient on a long check.</p>
 <h1 id="posting-a-remittance">Posting a remittance</h1>
 <h2 id="before-you-post">Before you post</h2>
-<p>The import fills in what the payer paid, the deductible and
-coinsurance, the reason codes and the ICN. Most write-offs it leaves to
-you:</p>
+<p>The import fills in what the payer paid, the patient’s share, the
+reason codes and the ICN. The patient’s share is everything the payer
+lists as patient responsibility (PR) on the line: deductible,
+coinsurance, copay and any other PR amount. When the claim has a
+complementary payer, the share goes to it, copays included. Most
+write-offs the import leaves to you:</p>
 <p><strong>Contractual adjustments.</strong> The difference between your
 charge and what the payer allows (reason code CO-45, and others like it)
 has to be written off before the claim balances. To write off what is

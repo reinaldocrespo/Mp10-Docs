@@ -3358,8 +3358,11 @@ check.
 
 ## Before you post
 
-The import fills in what the payer paid, the deductible and coinsurance, the
-reason codes and the ICN. Most write-offs it leaves to you:
+The import fills in what the payer paid, the patient's share, the reason codes
+and the ICN. The patient's share is everything the payer lists as patient
+responsibility (PR) on the line: deductible, coinsurance, copay and any other
+PR amount. When the claim has a complementary payer, the share goes to it,
+copays included. Most write-offs the import leaves to you:
 
 **Contractual adjustments.** The difference between your charge and what the
 payer allows (reason code CO-45, and others like it) has to be written off
