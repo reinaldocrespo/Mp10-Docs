@@ -5035,19 +5035,19 @@ same writes off every line. To do the whole check at once, click the
 every paid claim whose remaining balance is no more than the amount you
 give. Read the reason codes first — not everything unpaid should be
 written off.</p>
-<p><strong>Deductibles.</strong> Click the <em>Deduct</em> column header
-to choose what posting does with deductibles: <strong>Add to patient
-responsiblity</strong> moves them to the patient’s balance (the
-default), <strong>Ignore Deductibles</strong> leaves them out. Leaving
-it on is safe on claims that already billed the patient’s share: what a
-line billed the patient (its <em>Deduct</em> when the claim was made) is
-not charged again, even when the patient has already paid it. Only the
-part of the payer’s share that was never billed is added.
-<em>Pending</em> shows the claim as it will be after posting, by the
-same rule. A line that billed the patient <strong>more</strong> than the
-payer’s share is flagged orange, and after posting Mp10 lists those
-lines. Nothing is posted for the extra: check each claim, then refund
-the patient or adjust the claim by hand.</p>
+<p><strong>Deductibles.</strong> Posting always moves the payer’s
+patient share (deductible, coinsurance, copay) to the patient’s balance.
+There is no switch to leave it out: an unposted share was written off as
+an insurance adjustment and never reached the patient. This is safe on
+claims that already billed the patient’s share: what a line billed the
+patient (its <em>Deduct</em> when the claim was made) is not charged
+again, even when the patient has already paid it. Only the part of the
+payer’s share that was never billed is added. <em>Pending</em> shows the
+claim as it will be after posting, by the same rule. A line that billed
+the patient <strong>more</strong> than the payer’s share is flagged
+orange, and after posting Mp10 lists those lines. Nothing is posted for
+the extra: check each claim, then refund the patient or adjust the claim
+by hand.</p>
 <p><strong>Coinsurance for the complementary payer.</strong> When the
 claim has a complementary payer, what is in <em>Deduct</em> and
 <em>CoIns</em> is billed to it (see below).</p>

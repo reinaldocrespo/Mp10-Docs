@@ -659,7 +659,9 @@ It asks first, and the confirmation is worth reading:
 - It shows the check total against the lines paid. **If they differ, posting
   needs you to tick "post anyway"** — that is the safety catch for a check that
   was keyed short.
-- **Post deductibles** is on by default and matches the desktop.
+- The patient's share that was never billed (deductible, coinsurance,
+  copay) is always added to the patient's balance, as on the desktop. There
+  is no switch for it.
 - It names how many claims will post and how many are **not found**. Those
   stay unposted, which is why the check then shows a red dot with a count
   rather than a green one. Fix them and post again — the second pass only
