@@ -3348,6 +3348,7 @@ The dot on each row says, before you post, what posting will do:
 | Red | Nothing paid — a denial |
 | Black | Overpaid |
 | Grey | The claim was not found in Mp10; this line cannot post |
+| Orange flag | The patient was billed more than the payer's share. Posting leaves the extra on the patient. Hover over *Pending* on the selected row to see how much |
 
 **Open Claim** (right-click) opens the highlighted claim to look at, and
 **Print Single Claim 835 EOB Notice** prints the payer's own text for that
@@ -3381,6 +3382,9 @@ a line billed the patient (its *Deduct* when the claim was made) is not charged
 again, even when the patient has already paid it. Only the part of the payer's
 share that was never billed is added. *Pending* shows the claim as it will be
 after posting, by the same rule.
+A line that billed the patient **more** than the payer's share is flagged
+orange, and after posting Mp10 lists those lines. Nothing is posted for the
+extra: check each claim, then refund the patient or adjust the claim by hand.
 
 **Coinsurance for the complementary payer.** When the claim has a
 complementary payer, what is in *Deduct* and *CoIns* is billed to it (see
