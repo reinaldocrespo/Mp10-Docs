@@ -2301,7 +2301,8 @@ and <em>Ins/Balance</em>. The patient column shows:</p>
 <tbody>
 <tr>
 <td><em>Deductible</em></td>
-<td>The patient’s share: the <em>Deduct</em> on the claim lines plus any
+<td>The patient’s share: the total of the <em>PatShare</em> column on
+the claim lines, that is, what the lines billed the patient plus any
 share charged to the patient later, by a posted remittance or by an
 adjustment</td>
 </tr>
@@ -2994,8 +2995,10 @@ if the problem is gone.</li>
 bills</td>
 </tr>
 <tr>
-<td><em>Deduct</em></td>
-<td>The patient’s deductible share</td>
+<td><em>PatShare</em></td>
+<td>The patient’s share on the line: its deductible, plus anything
+charged to the patient on it later (called <em>Deduct</em> before
+December 2026)</td>
 </tr>
 <tr>
 <td><em>From</em>, <em>Thru</em></td>
@@ -3045,7 +3048,7 @@ keeps the fee schedule to add it.</p>
 <p>A code with a modifier the fee schedule does not list is still
 accepted and priced from its first five characters:
 <code>76881 XY</code> takes the price of 76881.</p>
-<p>Changing the units changes <em>Expected</em> and <em>Deduct</em> in
+<p>Changing the units changes <em>Expected</em> and <em>PatShare</em> in
 proportion.</p>
 <h3 id="anesthesia-price">Anesthesia price</h3>
 <p>Anesthesia is paid by units, and the fee row is not the rate. For a

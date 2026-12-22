@@ -1355,7 +1355,7 @@ The Summary tab holds the claim's header:
 
 | Field | What it is |
 |---|---|
-| *Deductible* | The patient's share: the *Deduct* on the claim lines plus any share charged to the patient later, by a posted remittance or by an adjustment |
+| *Deductible* | The patient's share: the total of the *PatShare* column on the claim lines, that is, what the lines billed the patient plus any share charged to the patient later, by a posted remittance or by an adjustment |
 | *Pat Credits* | What came off the patient's share: payments plus write-offs |
 | *Pat Balance* | *Deductible* minus *Pat Credits* |
 
@@ -1833,7 +1833,7 @@ Each line is one service:
 | *Unts* | Units, 1 to 9,999 |
 | *Fee* | Your charge |
 | *Expected* | What the payer is expected to allow — this is what the claim bills |
-| *Deduct* | The patient's deductible share |
+| *PatShare* | The patient's share on the line: its deductible, plus anything charged to the patient on it later (called *Deduct* before December 2026) |
 | *From*, *Thru* | Dates of service |
 | *Diag* | The diagnosis pointers (above) |
 | *Tos*, *Pos* | Type and place of service |
@@ -1869,7 +1869,7 @@ fee schedule at all, ask whoever keeps the fee schedule to add it.
 A code with a modifier the fee schedule does not list is still accepted and
 priced from its first five characters: `76881 XY` takes the price of 76881.
 
-Changing the units changes *Expected* and *Deduct* in proportion.
+Changing the units changes *Expected* and *PatShare* in proportion.
 
 ### Anesthesia price
 
