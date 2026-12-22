@@ -1350,6 +1350,30 @@ The Summary tab holds the claim's header:
 | *Serv/Date*, *Bill Date* | Date of service and the date billed |
 | The money fields | Payments, adjustments and balances. Worked out by Mp10; you cannot type in them |
 
+**The money fields.** The insurance column shows *Co/Ins assignment*,
+*Ins/Payment*, *Ins/Adjust* and *Ins/Balance*. The patient column shows:
+
+| Field | What it is |
+|---|---|
+| *Deductible* | The patient's share: the *Deduct* on the claim lines plus any share charged to the patient later, by a posted remittance or by an adjustment |
+| *Pat Credits* | What came off the patient's share: payments plus write-offs |
+| *Pat Balance* | *Deductible* minus *Pat Credits* |
+
+A share charged to the patient after the claim was made is not counted in
+*Ins/Adjust*: that field shows only what was written off. So *Ins/Payment* +
+*Ins/Adjust* + *Deductible* + *Co/Ins assignment* + *Ins/Balance* is always
+the claim's total. For example, a claim of $332.38 where the insurance paid
+$176.17, wrote off $6.64 and put $149.57 on the patient shows *Ins/Payment*
+176.17, *Ins/Adjust* 6.64 and *Deductible* 149.57. When the patient pays, it
+shows *Pat Credits* 149.57 and *Pat Balance* 0.00. The *Pymnts* tab still lists
+every entry as it was saved.
+
+On the lines, *Pat Share* is the line's *Deduct* plus what was charged to the
+patient on that line later. A later charge goes on its own line when the
+entry names it, otherwise on the first line with the same code, otherwise on
+the first line. *Pat Share* is for reading only: *Deduct* is what the claim
+line holds, and it is what the claim bills.
+
 At the bottom: **Save**, **Exit** and **Print**, and the claim's **tags**
 (see *Error tags*).
 
@@ -2651,9 +2675,11 @@ Data Grid* lists every claim.
 ## The columns
 
 *ClaimKey*, *Creation*, *MedRec*, *Encounter*, *SrvDate*, *Contract* (the member
-ID), *Insurance*, *BillDate*, *Name*, the charge (*Real Amt*), insurance paid,
-adjusted and balance, the deductible, patient paid, balance and adjustments,
-the user who last saved the claim and the performing physician.
+ID), *Insurance*, *BillDate*, *Name*, the charge (*Real Amt*), insurance paid
+and balance, patient paid and balance, the user who last saved the claim and
+the performing physician. The deductible and the adjustments are on the claim
+window's *Summary* tab (see *The claim window*). A grid layout saved before
+December 2026 no longer restores; save it again.
 
 The *ClaimKey* column shows the claim's **status flag** (next chapter).
 Right-click it, or press F9, to see the claim's status history.

@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-21" />
+  <meta name="dcterms.date" content="2026-12-22" />
   <title>Mp10 Patients, Billing and Payments — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -154,7 +154,7 @@ Guide</h1>
 <p class="subtitle">From the patient at the front desk to the payment on
 the claim</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">21 December 2026</p>
+<p class="date">22 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -2284,6 +2284,53 @@ type in them</td>
 </tr>
 </tbody>
 </table>
+<p><strong>The money fields.</strong> The insurance column shows
+<em>Co/Ins assignment</em>, <em>Ins/Payment</em>, <em>Ins/Adjust</em>
+and <em>Ins/Balance</em>. The patient column shows:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Deductible</em></td>
+<td>The patient’s share: the <em>Deduct</em> on the claim lines plus any
+share charged to the patient later, by a posted remittance or by an
+adjustment</td>
+</tr>
+<tr>
+<td><em>Pat Credits</em></td>
+<td>What came off the patient’s share: payments plus write-offs</td>
+</tr>
+<tr>
+<td><em>Pat Balance</em></td>
+<td><em>Deductible</em> minus <em>Pat Credits</em></td>
+</tr>
+</tbody>
+</table>
+<p>A share charged to the patient after the claim was made is not
+counted in <em>Ins/Adjust</em>: that field shows only what was written
+off. So <em>Ins/Payment</em> + <em>Ins/Adjust</em> + <em>Deductible</em>
++ <em>Co/Ins assignment</em> + <em>Ins/Balance</em> is always the
+claim’s total. For example, a claim of $332.38 where the insurance paid
+$176.17, wrote off $6.64 and put $149.57 on the patient shows
+<em>Ins/Payment</em> 176.17, <em>Ins/Adjust</em> 6.64 and
+<em>Deductible</em> 149.57. When the patient pays, it shows <em>Pat
+Credits</em> 149.57 and <em>Pat Balance</em> 0.00. The <em>Pymnts</em>
+tab still lists every entry as it was saved.</p>
+<p>On the lines, <em>Pat Share</em> is the line’s <em>Deduct</em> plus
+what was charged to the patient on that line later. A later charge goes
+on its own line when the entry names it, otherwise on the first line
+with the same code, otherwise on the first line. <em>Pat Share</em> is
+for reading only: <em>Deduct</em> is what the claim line holds, and it
+is what the claim bills.</p>
 <p>At the bottom: <strong>Save</strong>, <strong>Exit</strong> and
 <strong>Print</strong>, and the claim’s <strong>tags</strong> (see
 <em>Error tags</em>).</p>
@@ -4000,9 +4047,11 @@ claim.</p>
 <p><em>ClaimKey</em>, <em>Creation</em>, <em>MedRec</em>,
 <em>Encounter</em>, <em>SrvDate</em>, <em>Contract</em> (the member ID),
 <em>Insurance</em>, <em>BillDate</em>, <em>Name</em>, the charge
-(<em>Real Amt</em>), insurance paid, adjusted and balance, the
-deductible, patient paid, balance and adjustments, the user who last
-saved the claim and the performing physician.</p>
+(<em>Real Amt</em>), insurance paid and balance, patient paid and
+balance, the user who last saved the claim and the performing physician.
+The deductible and the adjustments are on the claim window’s
+<em>Summary</em> tab (see <em>The claim window</em>). A grid layout
+saved before December 2026 no longer restores; save it again.</p>
 <p>The <em>ClaimKey</em> column shows the claim’s <strong>status
 flag</strong> (next chapter). Right-click it, or press F9, to see the
 claim’s status history.</p>
