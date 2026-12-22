@@ -2325,12 +2325,14 @@ $176.17, wrote off $6.64 and put $149.57 on the patient shows
 <em>Deductible</em> 149.57. When the patient pays, it shows <em>Pat
 Credits</em> 149.57 and <em>Pat Balance</em> 0.00. The <em>Pymnts</em>
 tab still lists every entry as it was saved.</p>
-<p>On the lines, <em>Pat Share</em> is the line’s <em>Deduct</em> plus
-what was charged to the patient on that line later. A later charge goes
-on its own line when the entry names it, otherwise on the first line
-with the same code, otherwise on the first line. <em>Pat Share</em> is
-for reading only: <em>Deduct</em> is what the claim line holds, and it
-is what the claim bills.</p>
+<p>On the lines, when something was charged to the patient after the
+claim was made, the <em>Deduct</em> column shows the line’s whole share:
+what the line billed plus what was charged on it later. Hover over the
+amount to see the two parts. A later charge goes on its own line when
+the entry names it, otherwise on the first line with the same code,
+otherwise on the first line. That amount is for reading only and is not
+saved on the line. On a claim with nothing charged later,
+<em>Deduct</em> is the line’s own deductible and works as before.</p>
 <p>At the bottom: <strong>Save</strong>, <strong>Exit</strong> and
 <strong>Print</strong>, and the claim’s <strong>tags</strong> (see
 <em>Error tags</em>).</p>
