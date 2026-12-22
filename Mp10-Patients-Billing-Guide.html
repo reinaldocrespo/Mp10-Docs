@@ -2325,14 +2325,16 @@ $176.17, wrote off $6.64 and put $149.57 on the patient shows
 <em>Deductible</em> 149.57. When the patient pays, it shows <em>Pat
 Credits</em> 149.57 and <em>Pat Balance</em> 0.00. The <em>Pymnts</em>
 tab still lists every entry as it was saved.</p>
-<p>On the lines, when something was charged to the patient after the
-claim was made, the <em>Deduct</em> column shows the line’s whole share:
-what the line billed plus what was charged on it later. Hover over the
-amount to see the two parts. A later charge goes on its own line when
-the entry names it, otherwise on the first line with the same code,
-otherwise on the first line. That amount is for reading only and is not
-saved on the line. On a claim with nothing charged later,
-<em>Deduct</em> is the line’s own deductible and works as before.</p>
+<p>On the lines, the <em>PatShare</em> column (called <em>Deduct</em>
+before December 2026) is the line’s patient share: what the line billed,
+plus anything charged to the patient on that line after the claim was
+made. On a line with a later charge, hover over the amount to see the
+two parts. A later charge goes on its own line when the entry names it,
+otherwise on the first line with the same code, otherwise on the first
+line. The later part is for reading only and is not saved on the line:
+typing in <em>PatShare</em> on an open claim still sets the line’s own
+deductible. A layout of the procedure grid saved before December 2026 no
+longer restores; save it again.</p>
 <p>At the bottom: <strong>Save</strong>, <strong>Exit</strong> and
 <strong>Print</strong>, and the claim’s <strong>tags</strong> (see
 <em>Error tags</em>).</p>
