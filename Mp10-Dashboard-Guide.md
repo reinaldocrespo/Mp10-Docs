@@ -835,6 +835,11 @@ Refusals that are not really a refusal of the service are ignored: patient
 responsibility, duplicates, coordination of benefits, contractual
 adjustments and reporting-only codes. Remark codes never count on their own.
 
+A refused line that was charged one cent is ignored too. Quality-reporting
+codes are billed at $0.01 and come back unpaid by design, so they are not a
+refusal of a service. Mp10 learns nothing from them, and a claim that carries
+one is not tagged for it.
+
 **A diagnosis the payer refused and has never paid.** Some codes are paid
 almost every time and refused only with the wrong diagnosis. Their refusal
 rate is far below 20%, so the rules above never place the tag. For refusals
@@ -1021,7 +1026,8 @@ runs at the same time.
 
 It looks back as far as **BILLING / DENIAL-MONTHS** (24 months by default)
 and ignores the same reasons **BILLING / DENIAL-IGNORE-CODES** lists, the
-settings Denied Before uses.
+settings Denied Before uses. A refused line that was charged one cent never
+counts, as for Denied Before.
 
 ## The reference data keeps itself current
 

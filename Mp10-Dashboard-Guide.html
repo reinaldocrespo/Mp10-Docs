@@ -1344,6 +1344,10 @@ code</td>
 patient responsibility, duplicates, coordination of benefits,
 contractual adjustments and reporting-only codes. Remark codes never
 count on their own.</p>
+<p>A refused line that was charged one cent is ignored too.
+Quality-reporting codes are billed at $0.01 and come back unpaid by
+design, so they are not a refusal of a service. Mp10 learns nothing from
+them, and a claim that carries one is not tagged for it.</p>
 <p><strong>A diagnosis the payer refused and has never paid.</strong>
 Some codes are paid almost every time and refused only with the wrong
 diagnosis. Their refusal rate is far below 20%, so the rules above never
@@ -1535,7 +1539,9 @@ saved. The <strong>Mp10 Orders</strong> guide describes it, with the
 duplicate-order warning that runs at the same time.</p>
 <p>It looks back as far as <strong>BILLING / DENIAL-MONTHS</strong> (24
 months by default) and ignores the same reasons <strong>BILLING /
-DENIAL-IGNORE-CODES</strong> lists, the settings Denied Before uses.</p>
+DENIAL-IGNORE-CODES</strong> lists, the settings Denied Before uses. A
+refused line that was charged one cent never counts, as for Denied
+Before.</p>
 <h2 id="the-reference-data-keeps-itself-current">The reference data
 keeps itself current</h2>
 <p>AutoTasks, the background service, checks the CMS website once a day.
