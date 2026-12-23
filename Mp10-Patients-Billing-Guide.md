@@ -3159,7 +3159,8 @@ button, so Enter pressed by accident posts nothing.
 
 Post the difference. On the **Pymnts** tab, **Add New Payment to Claim**,
 then either a write-off on the line (*Substract* for the insurance part,
-*PSubstct* for the patient part) or the **Simple Adjust** tab to add to or
+*PSubstct* for the patient part), more for the patient on the line (*PAdd*),
+or the **Simple Adjust** tab to add to or
 subtract from the whole claim. See *A payment on one claim*.
 
 ## Changing a modifier
@@ -3669,6 +3670,7 @@ Date* (they are remembered for the next claim), then, on each procedure line:
 | *Substract* | The insurance write-off for the line |
 | *PtePaid* | What the patient paid |
 | *PSubstct* | The patient write-off |
+| *PAdd* | More charged to the patient on the line |
 | *CoIns* | What to bill to the complementary payer |
 | *AdjReason* | Why, from your list of adjustment reasons |
 
@@ -3679,10 +3681,26 @@ The buttons above the grid fill columns for you: the deductible as paid, the
 expected as paid, the insurance balance as coinsurance. The cell buttons do
 the same line by line.
 
+*PAdd* charges the patient more on one line, for example what the payer
+denied, or a private rate above it. Its cell button fills in what the payer
+still owes on the line. To move a denied line to the patient, press the
+*PAdd* button and then the *Substract* button on the same line: the first
+puts the amount on the patient, the second takes it off the payer. Type a
+larger *PAdd* to charge more than the payer owed. A line with *PAdd* needs
+an *AdjReason*, and **Save** asks for one when it is missing. In the claim
+window the amount shows in the line's *PatShare* and in *Deductible*.
+
+Before charging a denial to the patient, look at the group code on the EOB:
+*PR* is the patient's responsibility, while *CO* means that under the payer's
+contract the provider absorbs the amount, unless the patient agreed in
+writing beforehand to pay it.
+
 The **Simple Adjust** tab adds to or subtracts from the whole claim's
-insurance or patient balance in one entry, with a reason and a note. **Save
-simple adjustments separately**: when any Simple Adjust amount is filled in,
-the line payments on the New Payment tab are not saved in the same Save.
+insurance or patient balance in one entry, with a reason and a note. It can
+be saved together with line payments on the New Payment tab. A line with no
+amount is then not saved (without a Simple Adjust, such a line is kept to
+record a rejection under the check number). Before December 2026 a Simple
+Adjust amount kept the line payments of the same Save from being saved.
 
 The **Previous** tab lists everything already posted to the claim.
 

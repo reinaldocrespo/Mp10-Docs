@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-22" />
+  <meta name="dcterms.date" content="2026-12-23" />
   <title>Mp10 Patients, Billing and Payments — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -154,7 +154,7 @@ Guide</h1>
 <p class="subtitle">From the patient at the front desk to the payment on
 the claim</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">22 December 2026</p>
+<p class="date">23 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -4761,8 +4761,9 @@ posts nothing.</p>
 <p>Post the difference. On the <strong>Pymnts</strong> tab, <strong>Add
 New Payment to Claim</strong>, then either a write-off on the line
 (<em>Substract</em> for the insurance part, <em>PSubstct</em> for the
-patient part) or the <strong>Simple Adjust</strong> tab to add to or
-subtract from the whole claim. See <em>A payment on one claim</em>.</p>
+patient part), more for the patient on the line (<em>PAdd</em>), or the
+<strong>Simple Adjust</strong> tab to add to or subtract from the whole
+claim. See <em>A payment on one claim</em>.</p>
 <h2 id="changing-a-modifier">Changing a modifier</h2>
 <p>A modifier can still be corrected: the wrong side, a modifier left
 off, one that should not be there. Edit the <em>BillCode</em> cell and
@@ -5396,6 +5397,10 @@ the next claim), then, on each procedure line:</p>
 <td>The patient write-off</td>
 </tr>
 <tr>
+<td><em>PAdd</em></td>
+<td>More charged to the patient on the line</td>
+</tr>
+<tr>
 <td><em>CoIns</em></td>
 <td>What to bill to the complementary payer</td>
 </tr>
@@ -5410,11 +5415,27 @@ a date whose year is before 2000.</p>
 <p>The buttons above the grid fill columns for you: the deductible as
 paid, the expected as paid, the insurance balance as coinsurance. The
 cell buttons do the same line by line.</p>
+<p><em>PAdd</em> charges the patient more on one line, for example what
+the payer denied, or a private rate above it. Its cell button fills in
+what the payer still owes on the line. To move a denied line to the
+patient, press the <em>PAdd</em> button and then the <em>Substract</em>
+button on the same line: the first puts the amount on the patient, the
+second takes it off the payer. Type a larger <em>PAdd</em> to charge
+more than the payer owed. A line with <em>PAdd</em> needs an
+<em>AdjReason</em>, and <strong>Save</strong> asks for one when it is
+missing. In the claim window the amount shows in the line’s
+<em>PatShare</em> and in <em>Deductible</em>.</p>
+<p>Before charging a denial to the patient, look at the group code on
+the EOB: <em>PR</em> is the patient’s responsibility, while <em>CO</em>
+means that under the payer’s contract the provider absorbs the amount,
+unless the patient agreed in writing beforehand to pay it.</p>
 <p>The <strong>Simple Adjust</strong> tab adds to or subtracts from the
 whole claim’s insurance or patient balance in one entry, with a reason
-and a note. <strong>Save simple adjustments separately</strong>: when
-any Simple Adjust amount is filled in, the line payments on the New
-Payment tab are not saved in the same Save.</p>
+and a note. It can be saved together with line payments on the New
+Payment tab. A line with no amount is then not saved (without a Simple
+Adjust, such a line is kept to record a rejection under the check
+number). Before December 2026 a Simple Adjust amount kept the line
+payments of the same Save from being saved.</p>
 <p>The <strong>Previous</strong> tab lists everything already posted to
 the claim.</p>
 <p>When you save, the claim’s balances and flag are recalculated, and a
