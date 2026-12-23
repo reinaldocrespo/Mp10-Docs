@@ -2682,8 +2682,12 @@ Data Grid* lists every claim.
 ID), *Insurance*, *BillDate*, *Name*, the charge (*Real Amt*), insurance paid
 and balance, patient paid and balance, the user who last saved the claim and
 the performing physician. The deductible and the adjustments are on the claim
-window's *Summary* tab (see *The claim window*). A grid layout saved before
-December 2026 no longer restores; save it again.
+window's *Summary* tab (see *The claim window*).
+
+To keep a column order, widths and font, right-click the grid and choose
+**Save Current Grid State**: the grid opens that way from then on, for your
+login. **Reset Grid To Default** closes the grid and forgets the saved layout.
+A layout saved before December 2026 no longer restores; save it again.
 
 The *ClaimKey* column shows the claim's **status flag** (next chapter).
 Right-click it, or press F9, to see the claim's status history.
