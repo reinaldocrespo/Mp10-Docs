@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Structured Systems · www.structuredsystems.com" />
-  <meta name="dcterms.date" content="2026-12-23" />
+  <meta name="dcterms.date" content="2026-12-24" />
   <title>Mp10 Patients, Billing and Payments — User’s Guide</title>
   <style>
 code{white-space: pre-wrap;}
@@ -154,7 +154,7 @@ Guide</h1>
 <p class="subtitle">From the patient at the front desk to the payment on
 the claim</p>
 <p class="author">Structured Systems · www.structuredsystems.com</p>
-<p class="date">23 December 2026</p>
+<p class="date">24 December 2026</p>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -5572,7 +5572,11 @@ was when the payer answered: correcting the diagnosis afterwards does
 not move the refusal to the corrected one. When a new version of Mp10
 learns something new from the history, the administration module’s
 <strong>Update Data Dictionary</strong> rebuilds it, with a progress
-bar, and skips the rebuild when there is nothing new to learn.</p>
+bar, and skips the rebuild when there is nothing new to learn. After a
+rebuild, every claim tagged <strong>Denied Before</strong> or
+<strong>Refused For This Patient</strong> is checked again, and the tag
+is removed where the payer’s history no longer supports it. Nobody has
+to open and save those claims.</p>
 <p><strong>Reconciliation.</strong> The remittance must add up to the
 check: <em>Diff.</em> shows you, before you post, whether every cent is
 accounted for, and <em>PLB Adj</em> explains what the payer withheld.

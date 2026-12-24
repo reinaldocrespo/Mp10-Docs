@@ -434,6 +434,16 @@ what the tag means and what to do about it.
   Denial History** always rebuilds, and takes a few minutes. Where data is missing,
   the check does nothing and places no tag. A missing tag is not proof that
   a claim is clean.
+- **After a rebuild, old Denied Before and Refused For This Patient tags are
+  checked again.** Both tags are saved with the claim, so a change in the
+  rules would otherwise reach a tagged claim only when someone saves it. When
+  a rebuild finishes, every claim carrying either tag is checked again and
+  the tag is removed where the check no longer finds anything, as saving the
+  claim would. No tag is added and no other tag is touched. If the rebuild is
+  cancelled or does not finish, the tags are not checked. The rebuild's
+  closing message says how many claims were checked and how many tags were
+  removed. If such a claim also carries an error tag, the dashboard's
+  error-tag count includes it that week, as if it had been saved again.
 
 Secondary claims that Mp10 creates automatically after a primary payment are
 checked when someone opens and saves them.

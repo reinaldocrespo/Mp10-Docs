@@ -3817,6 +3817,9 @@ one.
 When a new version of Mp10 learns something new from the history, the
 administration module's **Update Data Dictionary** rebuilds it, with a
 progress bar, and skips the rebuild when there is nothing new to learn.
+After a rebuild, every claim tagged **Denied Before** or **Refused For This
+Patient** is checked again, and the tag is removed where the payer's history
+no longer supports it. Nobody has to open and save those claims.
 
 **Reconciliation.** The remittance must add up to the check: *Diff.* shows
 you, before you post, whether every cent is accounted for, and *PLB Adj*
